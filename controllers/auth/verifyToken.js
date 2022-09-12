@@ -16,7 +16,7 @@ module.exports = {
             .json({ auth: false, message: "Error de autenticación." });
         } else {
           next();
-
+          
         }
       });
     }
