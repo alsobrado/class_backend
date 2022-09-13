@@ -1,0 +1,170 @@
+
+const db = require("../config/db.js");
+
+
+
+module.exports = {
+  //CREAR
+  createEstrategia: (req, res) => {
+    const Estrategia = req.body.Estrategia;
+    const IdUsuarioCreador = req.body.CreadoPor;
+
+    if (Estrategia == null || /^[\s]*$/.test(Estrategia)) {
+      return res.status(409).send({
+        error: "Ingrese Estrategia",
+      });
+    } else {
+      db.query(`CALL sp_AgregarEstrategia('${Estrategia}', '${IdUsuarioCreador}')`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            return res.status(409).send({
+              result: data,
+            });
+          }
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+    }
+  },
+
+  //LISTADO COMPLETO
+  getEstrategiaInfo: (req, res) => {
+    db.query(`CALL sp_ListadoEstrategia()`, (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+
+      if (result.length) {
+        const data = result[0];
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  },
+
+  // DETALLE POR ID
+  getEstrategiaDetail: (req, res) => {
+    const EstrategiaId = req.body.IdEstrategia;
+    db.query(`CALL sp_DetalleEstrategia('${EstrategiaId}')`, (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0][0];
+        if (data.error) {
+          return res.status(409).send({
+            result: data,
+          });
+        }
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  },
+
+  //MODIFICA POR ID
+  modifyEstrategia: (req, res) => {
+    const EstrategiaId = req.body.IdEstrategia;
+    const NuevoEstrategia = req.body.NuevoEstrategia;
+    const IdUsuarioModificador = req.body.ModificadoPor;
+
+    if (EstrategiaId == null || /^[\s]*$/.test(EstrategiaId)) {
+      return res.status(409).send({
+        error: "Ingrese Id",
+      });
+    }
+    
+    if (NuevoEstrategia == null || /^[\s]*$/.test(NuevoEstrategia)) {
+      return res.status(409).send({
+        error: "Ingrese Nuevo Estrategia",
+      });
+    } else {
+      db.query(
+        `CALL sp_ModificaEstrategia('${EstrategiaId}','${NuevoEstrategia}','${IdUsuarioModificador}')`,
+        (err, result) => {
+          if (err) {
+            return res.status(500).send({
+              error: "Error",
+            });
+          }
+          if (result.length) {
+            const data = result[0][0];
+            if (data.error) {
+              return res.status(409).send({
+                result: data,
+              });
+            }
+            return res.status(200).send({
+              result: data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
+        }
+      );
+    }
+  },
+
+  //BORRADO LOGICO
+  deleteEstrategia: (req, res) => {
+    
+    const IdEstrategia = req.body.IdEstrategia;
+    const IdUsuarioModificador = req.body.IdUser;
+    
+    db.query(
+      `CALL sp_BajaLogicaEstrategia('${IdEstrategia}', '${IdUsuarioModificador}')`,
+      (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            
+            return res.status(409).send({
+              result: data,
+            });
+            
+          }
+          return res.status(200).send({
+            result: data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      }
+    );
+  },
+};

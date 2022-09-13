@@ -5,6 +5,19 @@ const verifyToken = require("../controllers/auth/verifyToken.js");
 const { createBeneficiario, getBeneficiarioDetail, modifyBeneficiario, getBeneficiarioInfo, deleteBeneficiario } = require("../controllers/Beneficiarios.js");
 const { createClasificacionProgramatica, getClasificacionProgramaticaDetail, modifyClasificacionProgramatica, getClasificacionProgramaticaInfo, deleteClasificacionProgramatica } = require("../controllers/ClasificacionesProgramaticas.js");
 const { createDimensionDelIndicador, getDimensionDelIndicadorInfo, getDimensionDelIndicadorDetail, modifyDimensionDelIndicador, deleteDimensionDelIndicador } = require("../controllers/DimensionesDelIndicador.js");
+const { createEje, getEjeInfo, getEjeDetail, modifyEje, deleteEje } = require("../controllers/Ejes.js");
+const { createEjePND, getEjePNDInfo, getEjePNDDetail, modifyEjePND, deleteEjePND } = require("../controllers/EjesPND.js");
+const { createEstrategia, getEstrategiaInfo, getEstrategiaDetail, modifyEstrategia, deleteEstrategia } = require("../controllers/Estrategias.js");
+const { createFechaDeCaptura, getFechaDeCapturaInfo, getFechaDeCapturaDetail, modifyFechaDeCaptura, deleteFechaDeCaptura } = require("../controllers/FechasDeCaptura.js");
+const { createFormula, getFormulaInfo, getFormulaDetail, modifyFormula, deleteFormula } = require("../controllers/Formulas.js");
+const { createFrecuencia, getFrecuenciaInfo, getFrecuenciaDetail, modifyFrecuencia, deleteFrecuencia } = require("../controllers/Frecuencias");
+const { createInstitucion, getInstitucionInfo, getInstitucionDetail, modifyInstitucion, deleteInstitucion } = require("../controllers/Instituciones");
+const { createLineaDeAccion, getLineaDeAccionInfo, getLineaDeAccionDetail, modifyLineaDeAccion, deleteLineaDeAccion } = require("../controllers/LineasDeAccion.js");
+const { createMetaODS, getMetaODSInfo, getMetaODSDetail, modifyMetaODS, deleteMetaODS } = require("../controllers/MetasODS.js");
+const { createModalidad, getModalidadInfo, getModalidadDetail, modifyModalidad, deleteModalidad } = require("../controllers/Modalidades.js");
+const { createObjetivo, getObjetivoInfo, getObjetivoDetail, modifyObjetivo, deleteObjetivo } = require("../controllers/Objetivos.js");
+const { createObjetivoDS, getObjetivoDSInfo, getObjetivoDSDetail, modifyObjetivoDS, deleteObjetivoDS } = require("../controllers/ObjetivosDS.js");
+const { createObjetivoPEENL, getObjetivoPEENLInfo, getObjetivoPEENLDetail, modifyObjetivoPEENL, deleteObjetivoPEENL } = require("../controllers/ObjetivosPEENL.js");
 
 const {
   getRolDetail,
@@ -38,7 +51,7 @@ router.delete("/rol", verifyToken.verifyJWT, (req, res) => {
 
 
 //Anios Fiscales
-router.post("/create-AnioFiscal",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-anioFiscal",  verifyToken.verifyJWT, (req, res, next) => {
   createAnioFiscal(req, res);
 });
 
@@ -121,4 +134,276 @@ router.delete("/dimensionDelIndicador", verifyToken.verifyJWT, (req, res) => {
   deleteDimensionDelIndicador(req, res);
 });
 
+//Ejes
+router.post("/create-eje",  verifyToken.verifyJWT, (req, res, next) => {
+  createEje(req, res);
+});
+
+router.get("/ejes", verifyToken.verifyJWT, (req, res) => {
+  getEjeInfo(req, res);
+});
+
+router.get("/eje-detail", verifyToken.verifyJWT, (req, res) => {
+  getEjeDetail(req, res);
+});
+
+router.put("/eje", verifyToken.verifyJWT, (req, res) => {
+  modifyEje(req, res);
+});
+
+router.delete("/eje", verifyToken.verifyJWT, (req, res) => {
+  deleteEje(req, res);
+});
+
+//EjesPND
+router.post("/create-ejePND",  verifyToken.verifyJWT, (req, res, next) => {
+  createEjePND(req, res);
+});
+
+router.get("/ejesPND", verifyToken.verifyJWT, (req, res) => {
+  getEjePNDInfo(req, res);
+});
+
+router.get("/ejePND-detail", verifyToken.verifyJWT, (req, res) => {
+  getEjePNDDetail(req, res);
+});
+
+router.put("/ejePND", verifyToken.verifyJWT, (req, res) => {
+  modifyEjePND(req, res);
+});
+
+router.delete("/ejePND", verifyToken.verifyJWT, (req, res) => {
+  deleteEjePND(req, res);
+});
+
+//Estrategias
+router.post("/create-estrategia",  verifyToken.verifyJWT, (req, res, next) => {
+  createEstrategia(req, res);
+});
+
+router.get("/estrategias", verifyToken.verifyJWT, (req, res) => {
+  getEstrategiaInfo(req, res);
+});
+
+router.get("/estrategia-detail", verifyToken.verifyJWT, (req, res) => {
+  getEstrategiaDetail(req, res);
+});
+
+router.put("/estrategia", verifyToken.verifyJWT, (req, res) => {
+  modifyEstrategia(req, res);
+});
+
+router.delete("/estrategia", verifyToken.verifyJWT, (req, res) => {
+  deleteEstrategia(req, res);
+});
+
+//Fechas de Caputra
+router.post("/create-fechaDeCaptura",  verifyToken.verifyJWT, (req, res, next) => {
+  createFechaDeCaptura(req, res);
+});
+
+router.get("/fechasDeCaptura", verifyToken.verifyJWT, (req, res) => {
+  getFechaDeCapturaInfo(req, res);
+});
+
+router.get("/fechaDeCaptura-detail", verifyToken.verifyJWT, (req, res) => {
+  getFechaDeCapturaDetail(req, res);
+});
+
+router.put("/fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
+  modifyFechaDeCaptura(req, res);
+});
+
+router.delete("/fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
+  deleteFechaDeCaptura(req, res);
+});
+
+//Formula
+router.post("/create-formula",  verifyToken.verifyJWT, (req, res, next) => {
+  createFormula(req, res);
+});
+
+router.get("/formulas", verifyToken.verifyJWT, (req, res) => {
+  getFormulaInfo(req, res);
+});
+
+router.get("/formula-detail", verifyToken.verifyJWT, (req, res) => {
+  getFormulaDetail(req, res);
+});
+
+router.put("/formula", verifyToken.verifyJWT, (req, res) => {
+  modifyFormula(req, res);
+});
+
+router.delete("/formula", verifyToken.verifyJWT, (req, res) => {
+  deleteFormula(req, res);
+});
+
+//Frecuencia
+router.post("/create-frecuencia",  verifyToken.verifyJWT, (req, res, next) => {
+  createFrecuencia(req, res);
+});
+
+router.get("/frecuencias", verifyToken.verifyJWT, (req, res) => {
+  getFrecuenciaInfo(req, res);
+});
+
+router.get("/frecuencia-detail", verifyToken.verifyJWT, (req, res) => {
+  getFrecuenciaDetail(req, res);
+});
+
+router.put("/frecuencia", verifyToken.verifyJWT, (req, res) => {
+  modifyFrecuencia(req, res);
+});
+
+router.delete("/frecuencia", verifyToken.verifyJWT, (req, res) => {
+  deleteFrecuencia(req, res);
+});
+
+//Instituciones
+router.post("/create-institucion",  verifyToken.verifyJWT, (req, res, next) => {
+  createInstitucion(req, res);
+});
+
+router.get("/instituciones", verifyToken.verifyJWT, (req, res) => {
+  getInstitucionInfo(req, res);
+});
+
+router.get("/institucion-detail", verifyToken.verifyJWT, (req, res) => {
+  getInstitucionDetail(req, res);
+});
+
+router.put("/institucion", verifyToken.verifyJWT, (req, res) => {
+  modifyInstitucion(req, res);
+});
+
+router.delete("/institucion", verifyToken.verifyJWT, (req, res) => {
+  deleteInstitucion(req, res);
+});
+
+//Lineas De Accion
+router.post("/create-lineaDeAccion",  verifyToken.verifyJWT, (req, res, next) => {
+  createLineaDeAccion(req, res);
+});
+
+router.get("/lineasDeAccion", verifyToken.verifyJWT, (req, res) => {
+  getLineaDeAccionInfo(req, res);
+});
+
+router.get("/lineaDeAccion-detail", verifyToken.verifyJWT, (req, res) => {
+  getLineaDeAccionDetail(req, res);
+});
+
+router.put("/lineaDeAccion", verifyToken.verifyJWT, (req, res) => {
+  modifyLineaDeAccion(req, res);
+});
+
+router.delete("/lineaDeAccion", verifyToken.verifyJWT, (req, res) => {
+  deleteLineaDeAccion(req, res);
+});
+
+//Metas ODS
+router.post("/create-metaODS",  verifyToken.verifyJWT, (req, res, next) => {
+  createMetaODS(req, res);
+});
+
+router.get("/metasODS", verifyToken.verifyJWT, (req, res) => {
+  getMetaODSInfo(req, res);
+});
+
+router.get("/metaODS-detail", verifyToken.verifyJWT, (req, res) => {
+  getMetaODSDetail(req, res);
+});
+
+router.put("/metaODS", verifyToken.verifyJWT, (req, res) => {
+  modifyMetaODS(req, res);
+});
+
+router.delete("/metaODS", verifyToken.verifyJWT, (req, res) => {
+  deleteMetaODS(req, res);
+});
+
+//Modalidad
+router.post("/create-modalidad",  verifyToken.verifyJWT, (req, res, next) => {
+  createModalidad(req, res);
+});
+
+router.get("/modalidades", verifyToken.verifyJWT, (req, res) => {
+  getModalidadInfo(req, res);
+});
+
+router.get("/modalidad-detail", verifyToken.verifyJWT, (req, res) => {
+  getModalidadDetail(req, res);
+});
+
+router.put("/modalidad", verifyToken.verifyJWT, (req, res) => {
+  modifyModalidad(req, res);
+});
+
+router.delete("/modalidad", verifyToken.verifyJWT, (req, res) => {
+  deleteModalidad(req, res);
+});
+
+//Objetivos
+router.post("/create-objetivo",  verifyToken.verifyJWT, (req, res, next) => {
+  createObjetivo(req, res);
+});
+
+router.get("/objetivos", verifyToken.verifyJWT, (req, res) => {
+  getObjetivoInfo(req, res);
+});
+
+router.get("/objetivo-detail", verifyToken.verifyJWT, (req, res) => {
+  getObjetivoDetail(req, res);
+});
+
+router.put("/objetivo", verifyToken.verifyJWT, (req, res) => {
+  modifyObjetivo(req, res);
+});
+
+router.delete("/objetivo", verifyToken.verifyJWT, (req, res) => {
+  deleteObjetivo(req, res);
+});
+
+//ObjetivosDS
+router.post("/create-objetivoDS",  verifyToken.verifyJWT, (req, res, next) => {
+  createObjetivoDS(req, res);
+});
+
+router.get("/objetivosDS", verifyToken.verifyJWT, (req, res) => {
+  getObjetivoDSInfo(req, res);
+});
+
+router.get("/objetivoDS-detail", verifyToken.verifyJWT, (req, res) => {
+  getObjetivoDSDetail(req, res);
+});
+
+router.put("/objetivoDS", verifyToken.verifyJWT, (req, res) => {
+  modifyObjetivoDS(req, res);
+});
+
+router.delete("/objetivoDS", verifyToken.verifyJWT, (req, res) => {
+  deleteObjetivoDS(req, res);
+});
+
+//ObjetivosPEENL
+router.post("/create-objetivoPEENL",  verifyToken.verifyJWT, (req, res, next) => {
+  createObjetivoPEENL(req, res);
+});
+
+router.get("/objetivosPEENL", verifyToken.verifyJWT, (req, res) => {
+  getObjetivoPEENLInfo(req, res);
+});
+
+router.get("/objetivoPEENL-detail", verifyToken.verifyJWT, (req, res) => {
+  getObjetivoPEENLDetail(req, res);
+});
+
+router.put("/objetivoPEENL", verifyToken.verifyJWT, (req, res) => {
+  modifyObjetivoPEENL(req, res);
+});
+
+router.delete("/objetivoPEENL", verifyToken.verifyJWT, (req, res) => {
+  deleteObjetivoPEENL(req, res);
+});
 module.exports = router;

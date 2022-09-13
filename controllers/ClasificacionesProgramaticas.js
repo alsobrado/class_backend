@@ -11,7 +11,7 @@ module.exports = {
 
     if (ClasificacionProgramatica == null || /^[\s]*$/.test(ClasificacionProgramatica)) {
       return res.status(409).send({
-        error: "Ingrese ClasificacionProgramatica",
+        error: "Ingrese Clasificacion Programatica",
       });
     } else {
       db.query(`CALL sp_AgregarClasificacionProgramatica('${ClasificacionProgramatica}', '${IdUsuarioCreador}')`, (err, result) => {

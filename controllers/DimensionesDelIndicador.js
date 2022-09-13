@@ -11,7 +11,7 @@ module.exports = {
 
     if (DimensionDelIndicador == null || /^[\s]*$/.test(DimensionDelIndicador)) {
       return res.status(409).send({
-        error: "Ingrese DimensionDelIndicador",
+        error: "Ingrese Dimension Del Indicador",
       });
     } else {
       db.query(`CALL sp_AgregarDimensionDelIndicador('${DimensionDelIndicador}', '${IdUsuarioCreador}')`, (err, result) => {
@@ -102,7 +102,7 @@ module.exports = {
     
     if (NuevoDimensionDelIndicador == null || /^[\s]*$/.test(NuevoDimensionDelIndicador)) {
       return res.status(409).send({
-        error: "Ingrese Nuevo Clasificacion Programatica",
+        error: "Ingrese Nuevo Dimension Del Indicador",
       });
     } else {
       db.query(

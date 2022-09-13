@@ -12,7 +12,7 @@ module.exports = {
 
     if (AnioFiscal == null || /^[\s]*$/.test(AnioFiscal)) {
       return res.status(409).send({
-        error: "Ingrese AnioFiscal",
+        error: "Ingrese Anio Fiscal",
       });
     } else {
       db.query(`CALL sp_AgregarAnioFiscal('${AnioFiscal}', '${IdUsuarioCreador}')`, (err, result) => {
@@ -103,7 +103,7 @@ module.exports = {
     
     if (NuevoAnioFiscal == null || /^[\s]*$/.test(NuevoAnioFiscal)) {
       return res.status(409).send({
-        error: "Ingrese Nuevo AnioFiscal",
+        error: "Ingrese Nuevo Anio Fiscal",
       });
     } else {
       db.query(
