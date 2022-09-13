@@ -1,0 +1,174 @@
+const db = require("../config/db.js");
+
+
+
+module.exports = {
+  //CREAR
+  createProgramagraPresupuestario: (req, res) => {
+    const NombrePrograma = req.body.NombrePrograma;
+    const IdInstitucion = req.body.IdInstitucion;
+    const IdUsuarioCreador = req.body.CreadoPor;
+  
+    if (NombrePrograma == null || /^[\s]*$/.test(NombrePrograma)) {
+        if (IdInstitucion == null || /^[\s]*$/.test(IdInstitucion))
+            return res.status(409).send({
+                error: "Ingrese nombre de programa e Id Institucion",
+      })
+    } else {
+      db.query(`CALL sp_AgregarProgramaPresupuestario('${NombrePrograma}','${IdInstitucion}', '${IdUsuarioCreador}')`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            return res.status(409).send({
+              result: data,
+            });
+          }
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+    }
+  },
+
+  //LISTADO COMPLETO
+  getProgramagrasPresupuestariosInfo: (req, res) => {
+    db.query(`CALL sp_ListadoProgramaPresupuestario()`, (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+
+      if (result.length) {
+        const data = result[0];
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  },
+
+  // DETALLE POR ID
+  getProgramagraPresupuestarioDetail: (req, res) => {
+    const idProgramaPresupuestario = req.body.idProgramaPresupuestario;
+    db.query(`CALL sp_DetalleProgramaPresupuestario('${idProgramaPresupuestario}')`, (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0][0];
+        if (data.error) {
+          return res.status(409).send({
+            result: data,
+          });
+        }
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  },
+
+  //MODIFICA POR ID
+  modifyProgramaPresupuestario: (req, res) => {
+    const IdProgramaPresupuestario = req.body.IdProgramaPresupuestario;
+    const NuevoProgramaPresupuestario = req.body.NuevoProgramaPresupuestario;
+    const IdInstitucion = req.body.IdInstitucion;
+    const IdUsuarioModificador = req.body.ModificadoPor;
+
+    if (IdProgramaPresupuestario == null || /^[\s]*$/.test(IdProgramaPresupuestario)) {
+      return res.status(409).send({
+        error: "Ingrese Id",
+      });
+    }
+
+
+    
+    if (NuevoProgramaPresupuestario == null || /^[\s]*$/.test(NuevoProgramaPresupuestario)) {
+      return res.status(409).send({
+        error: "Ingrese nombre de programa e Id Institucion",
+      });
+    } else {
+      db.query(
+        `CALL sp_ModificaProgramaPresupuestario('${IdProgramaPresupuestario}','${NuevoProgramaPresupuestario}','${IdUsuarioModificador}')`,
+        (err, result) => {
+          if (err) {
+            return res.status(500).send({
+              error: "Error",
+            });
+          }
+          if (result.length) {
+            const data = result[0][0];
+            if (data.error) {
+              return res.status(409).send({
+                result: data,
+              });
+            }
+            return res.status(200).send({
+              result: data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
+        }
+      );
+    }
+  },
+
+  //BORRADO LOGICO
+  deleteProgramaPresupuestario: (req, res) => {
+    
+    const IdProgramaPresupuestario = req.body.IdProgramaPresupuestario;
+    const IdUsuarioModificador = req.body.IdUser;
+    
+    db.query(
+      `CALL sp_BajaLogicaProgramaPresupuestario('${IdProgramaPresupuestario}', '${IdUsuarioModificador}')`,
+      (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            
+            return res.status(409).send({
+              result: data,
+            });
+            
+          }
+          return res.status(200).send({
+            result: data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      }
+    );
+  },
+};

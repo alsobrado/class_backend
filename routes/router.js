@@ -18,7 +18,10 @@ const { createModalidad, getModalidadInfo, getModalidadDetail, modifyModalidad, 
 const { createObjetivo, getObjetivoInfo, getObjetivoDetail, modifyObjetivo, deleteObjetivo } = require("../controllers/Objetivos.js");
 const { createObjetivoDS, getObjetivoDSInfo, getObjetivoDSDetail, modifyObjetivoDS, deleteObjetivoDS } = require("../controllers/ObjetivosDS.js");
 const { createObjetivoPEENL, getObjetivoPEENLInfo, getObjetivoPEENLDetail, modifyObjetivoPEENL, deleteObjetivoPEENL } = require("../controllers/ObjetivosPEENL.js");
-
+const { createTematica, getTematicaInfo, getTematicaDetail, modifyTematica, deleteTematica } = require("../controllers/Tematicas.js");
+const { getTiposDeFormulaInfo, getTipoDeFormulaDetail, modifyTipoDeFormula, deleteTipoDeFormula, createTipoDeFormula } = require("../controllers/TiposDeFormula.js");
+const { createTipoDeIndicador, getTiposDeIndicadorInfo, getTipoDeIndicadorDetail, modifyTipoDeIndicador, deleteTipoDeIndicador } = require("../controllers/TiposDeIndicador.js");
+const { createUnidadDeMedida, getUnidadesDeMedidaInfo, getUnidadDeMedidaDetail, deleteUnidadDeMedida, modifyUnidadDeMedida } = require("../controllers/UnidadDeMedida.js");
 const {
   getRolDetail,
   getRolInfo,
@@ -405,5 +408,107 @@ router.put("/objetivoPEENL", verifyToken.verifyJWT, (req, res) => {
 
 router.delete("/objetivoPEENL", verifyToken.verifyJWT, (req, res) => {
   deleteObjetivoPEENL(req, res);
+});
+
+//UnidadesDeMedida
+router.post("/create-unidadDeMedida",  verifyToken.verifyJWT, (req, res, next) => {
+  createUnidadDeMedida(req, res);
+});
+
+router.get("/unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
+  getUnidadesDeMedidaInfo(req, res);
+});
+
+router.get("/unidadDeMedida-detail", verifyToken.verifyJWT, (req, res) => {
+  getUnidadDeMedidaDetail(req, res);
+});
+
+router.put("/unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
+  modifyUnidadDeMedida(req, res);
+});
+router.delete("/unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
+  deleteUnidadDeMedida(req, res);
+});
+
+
+
+//TipoDeIndicador
+router.post("/create-tipoDeIndicador",  verifyToken.verifyJWT, (req, res, next) => {
+  createTipoDeIndicador(req, res);
+});
+
+router.get("/tipoDeIndicador", verifyToken.verifyJWT, (req, res) => {
+  getTiposDeIndicadorInfo(req, res);
+});
+
+router.get("/tipoDeIndicador-detail", verifyToken.verifyJWT, (req, res) => {
+  getTipoDeIndicadorDetail(req, res);
+});
+
+router.put("/tipoDeIndicador", verifyToken.verifyJWT, (req, res) => {
+  modifyTipoDeIndicador(req, res);
+});
+router.delete("/tipoDeIndicador", verifyToken.verifyJWT, (req, res) => {
+  deleteTipoDeIndicador(req, res);
+});
+
+//TipoDeFormula
+router.post("/create-tipoDeFormula",  verifyToken.verifyJWT, (req, res, next) => {
+  createTipoDeFormula(req, res);
+});
+
+router.get("/tipoDeFormula", verifyToken.verifyJWT, (req, res) => {
+  getTiposDeFormulaInfo(req, res);
+});
+
+router.get("/tipoDeFormula-detail", verifyToken.verifyJWT, (req, res) => {
+  getTipoDeFormulaDetail(req, res);
+});
+
+router.put("/tipoDeFormula", verifyToken.verifyJWT, (req, res) => {
+  modifyTipoDeFormula(req, res);
+});
+router.delete("/tipoDeFormula", verifyToken.verifyJWT, (req, res) => {
+  deleteTipoDeFormula(req, res);
+});
+
+//Tematica
+router.post("/create-tematica",  verifyToken.verifyJWT, (req, res, next) => {
+  createTematica(req, res);
+});
+
+router.get("/tematica", verifyToken.verifyJWT, (req, res) => {
+  getTematicaInfo(req, res);
+});
+
+router.get("/tematica-detail", verifyToken.verifyJWT, (req, res) => {
+  getTematicaDetail(req, res);
+});
+
+router.put("/tematica", verifyToken.verifyJWT, (req, res) => {
+  modifyTematica(req, res);
+});
+router.delete("/tematica", verifyToken.verifyJWT, (req, res) => {
+  deleteTematica(req, res);
+});
+
+//ProgramasPresupuestarios
+router.post("/create-programaPresupuestario",  verifyToken.verifyJWT, (req, res, next) => {
+  createProgramagraPresupuestario(req, res);
+});
+
+router.get("/programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
+  getProgramagrasPresupuestariosInfo(req, res);
+});
+
+router.get("/programaPresupuestario-detail", verifyToken.verifyJWT, (req, res) => {
+  getProgramagraPresupuestarioDetail(req, res);
+});
+
+router.put("/programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
+  modifyProgramaPresupuestario(req, res);
+});
+router.delete("/programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
+  deleteProgramaPresupuestario(req, res);
 });
 module.exports = router;
