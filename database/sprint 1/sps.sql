@@ -3623,4 +3623,30 @@ END IF;
 	
 END
 -------------------------------------------------------------------------------------------
+CREATE DEFINER=`SIEDNLAdmin`@`%` PROCEDURE `sp_ListadoUsuarios`()
+BEGIN 
+SELECT Us.Id,
+    Us.IdUsuarioTiCentral,
+    Ti.Nombre,
+    Ti.ApellidoPaterno,
+    Ti.ApellidoMaterno,
+    Us.Cargo,
+    Us.Telefono,
+    Us.Celular,
+    Ur.IdRol,
+    R.Rol,
+    Us.IdInstitucion,
+    I.NombreInstitucion,
+    Us.FechaCreacion,
+    Us.CreadoPor,
+    Us.UltimaModificacion,
+    Us.ModificadoPor
+FROM Usuarios Us
+    INNER JOIN TiCentral.Usuarios Ti ON Us.IdUsuarioTiCentral = Ti.Id
+    INNER JOIN UsuarioRol Ur ON Us.Id = Ur.IdUsuario
+    INNER JOIN Roles R ON Ur.IdRol = R.Id
+    INNER JOIN Instituciones I ON Us.IdInstitucion = I.Id;
+END
+-------------------------------------------------------------------------------------------
+
 
