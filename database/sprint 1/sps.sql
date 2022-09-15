@@ -2285,28 +2285,38 @@ END IF;
 
 END
 -------------------------------------------------------------------------------------------
-CREATE DEFINER=`SIEDNLAdmin`@`%` PROCEDURE `sp_DetalleUsuario`(
-	IN `ch_Id` CHAR(36)
-)
-LANGUAGE SQL
-NOT DETERMINISTIC
-CONTAINS SQL
-SQL SECURITY DEFINER
-COMMENT ''
-BEGIN
-	
-IF ((SELECT COUNT(*) FROM Usuarios WHERE Id = ch_Id ) = 1) THEN 
-
-	SELECT Id, IdUsuarioTiCentral,IdInstitucion,Cargo,Telefono,Celular,FechaCreacion,CreadoPor,UltimaModificacion,ModificadoPor 
-	FROM Usuarios 
-	WHERE Id = ch_Id;
-
-ELSE 
-
-	SELECT 'Verifica Id' AS error;
-	
+CREATE DEFINER = `SIEDNLAdmin` @`%` PROCEDURE `sp_DetalleUsuario`(IN `ch_Id` CHAR(36)) BEGIN IF (
+    (
+        SELECT COUNT(*)
+        FROM Usuarios
+        WHERE Id = ch_Id
+    ) = 1
+) THEN
+SELECT Us.Id,
+    Us.IdUsuarioTiCentral,
+    Ti.Nombre,
+    Ti.ApellidoPaterno,
+    Ti.ApellidoMaterno,
+    Us.Cargo,
+    Us.Telefono,
+    Us.Celular,
+    Ur.IdRol,
+    R.Rol,
+    Us.IdInstitucion,
+    I.NombreInstitucion,
+    Us.FechaCreacion,
+    Us.CreadoPor,
+    Us.UltimaModificacion,
+    Us.ModificadoPor
+FROM Usuarios Us
+    INNER JOIN TiCentral.Usuarios Ti ON Us.IdUsuarioTiCentral = Ti.Id
+    INNER JOIN UsuarioRol Ur ON Us.Id = Ur.IdUsuario
+    INNER JOIN Roles R ON Ur.IdRol = R.Id
+    INNER JOIN Instituciones I ON Us.IdInstitucion = I.Id
+WHERE Us.Id = ch_Id;
+ELSE
+SELECT 'Verifica Id' AS error;
 END IF;
-
 END
 -------------------------------------------------------------------------------------------
 CREATE DEFINER=`SIEDNLAdmin`@`%` PROCEDURE `sp_EliminarPED`(
