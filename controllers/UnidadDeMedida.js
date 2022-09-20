@@ -8,7 +8,6 @@ module.exports = {
   createUnidadDeMedida: (req, res) => {
     const UnidadDeMedida = req.body.UnidadDeMedida;
     const IdUsuarioCreador = req.body.CreadoPor;
-    console.log(UnidadDeMedida)
     
     if (UnidadDeMedida == null || /^[\s]*$/.test(UnidadDeMedida)) {
       return res.status(409).send({
