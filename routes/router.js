@@ -29,7 +29,12 @@ const {
   createRol,
   modifyRol,
 } = require("../controllers/Roles.js");
+<<<<<<< HEAD
 const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, modificaUsuario } = require("../controllers/Usuarios.js");
+=======
+const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario } = require("../controllers/Usuarios.js");
+const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario} = require("../controllers/ProgramasPresupuestarios");
+>>>>>>> 1b6a0d890d259d9d6b2eaab517ee78c6966770fb
 
 //Roles
 router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
