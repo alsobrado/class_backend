@@ -127,23 +127,23 @@ module.exports = {
   modificaUsuario: (req, res) => {
     const IdUsuarioTi = req.body.IdUsuarioTiCentral;
     const Nombre = req.body.Nombre;
-    const ApellidoPaterno = req.body.Nombre;
-    const ApellidoMaterno = req.body.Nombre;
-    const CorreoElectronico = req.body.Nombre;
-    const IdInstitucion = req.body.Nombre;
-    const Cargo = req.body.Nombre;
-    const Telefono = req.body.Nombre;
-    const Celular = req.body.Nombre;
+    const ApellidoPaterno = req.body.ApellidoPaterno;
+    const ApellidoMaterno = req.body.ApellidoMaterno;
+    const IdInstitucion = req.body.IdInstitucion;
+    const IdRol = req.body.IdRol;
+    const Cargo = req.body.Cargo;
+    const Telefono = req.body.Telefono;
+    const Celular = req.body.Celular;
     const ModificadoPor = req.body.ModificadoPor;
 
-    if (IdUsuario == null || /^[\s]*$/.test(IdUsuario)) {
+    if (IdUsuarioTi == null || /^[\s]*$/.test(IdUsuarioTi)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
     }
 
     db.query(
-      `CALL sp_ModificaUsuario('${IdUsuarioTi}','${Nombre}','${ApellidoPaterno}','${ApellidoMaterno}','${CorreoElectronico}','${IdInstitucion}','${Cargo}','${Telefono}','${Celular}','${ModificadoPor}')`,
+      `CALL sp_ModificaUsuario('${IdUsuarioTi}','${Nombre}','${ApellidoPaterno}','${ApellidoMaterno}','${IdInstitucion}','${IdRol}','${Cargo}','${Telefono}','${Celular}','${ModificadoPor}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
