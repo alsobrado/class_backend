@@ -29,7 +29,7 @@ const {
   createRol,
   modifyRol,
 } = require("../controllers/Roles.js");
-const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, deleteUsuario } = require("../controllers/Usuarios.js");
+const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, deleteUsuario, modificaUsuario } = require("../controllers/Usuarios.js");
 const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario} = require("../controllers/ProgramasPresupuestarios");
 
 //Roles
