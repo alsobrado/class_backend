@@ -29,7 +29,7 @@ const {
   createRol,
   modifyRol,
 } = require("../controllers/Roles.js");
-const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario } = require("../controllers/Usuarios.js");
+const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, deleteUsuario } = require("../controllers/Usuarios.js");
 const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario} = require("../controllers/ProgramasPresupuestarios");
 
 //Roles
@@ -533,6 +533,10 @@ router.post("/user-exist", verifyToken.verifyJWT, (req, res) => {
 
 router.post("/user-add", verifyToken.verifyJWT, (req, res) => {
   registrarUsuario(req, res);
+});
+
+router.delete("/deleteUser", verifyToken.verifyJWT, (req, res) => {
+  deleteUsuario(req, res);
 });
 
 
