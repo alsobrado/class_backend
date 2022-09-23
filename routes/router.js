@@ -541,7 +541,6 @@ router.delete("/deleteUser", verifyToken.verifyJWT, (req, res) => {
   deleteUsuario(req, res);
 });
 
-<<<<<<< HEAD
 //PEDs
 router.get("/ped-detail", verifyToken.verifyJWT, (req, res) => {
   getPEDDetail(req, res);
@@ -563,7 +562,6 @@ router.delete("/deletePED", verifyToken.verifyJWT, (req, res) => {
   deletePED(req, res);
 });
 
-=======
 //Catalogos
 router.post("/create-catalogos", verifyToken.verifyJWT, (req, res) => {
   createCatalogos(req, res);
@@ -571,7 +569,6 @@ router.post("/create-catalogos", verifyToken.verifyJWT, (req, res) => {
   router.put("/catalogos", verifyToken.verifyJWT, (req, res) => {
   modifyCatalogos(req, res);
 });
->>>>>>> dev_pedro
 
 router.delete("/catalogos", verifyToken.verifyJWT, (req, res) => {
   deleteCatalogos(req, res);
