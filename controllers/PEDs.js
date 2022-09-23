@@ -1,15 +1,21 @@
+
+
+const db = require("../config/db.js");
+
 module.exports = {
     //CREAR
-    createRol: (req, res) => {
-      const ObjetivoPEENL = req.body.ObjetivoPEENL;
-      const IdUsuarioCreador = req.body.CreadoPor;
-  
-      if (ObjetivoPEENL == null || /^[\s]*$/.test(ObjetivoPEENL)) {
-        return res.status(409).send({
-          error: "Ingrese Rol",
-        });
-      } else {
-        db.query(`CALL sp_AgregarRol('${Rol}', '${IdUsuarioCreador}')`, (err, result) => {
+    createPED: (req, res) => {
+      const IdEje = req.body.IdEje;
+      const IdTematicas = req.body.IdTematicas;
+      const IdObjetivos = req.body.IdObjetivos;
+      const IdEstrategias = req.body.IdEstrategias;
+      const IdLineasDeAccion = req.body.IdLineasDeAccion;
+      const IdObjetivosDS = req.body.IdObjetivosDS;
+      const IdMetasODS = req.body.IdMetasODS;
+      const IdEjesPND = req.body.IdEjesPND;
+      const IdObjetivosPEENL = req.body.IdObjetivosPEENL;
+      
+        db.query(`CALL sp_AgregarPED('${IdEje}', '${IdTematicas}', '${IdObjetivos}', '${IdEstrategias}', '${IdLineasDeAccion}', '${IdObjetivosDS}', '${IdMetasODS}', '${IdEjesPND}', '${IdObjetivosPEENL}')`, (err, result) => {
           if (err) {
             return res.status(500).send({
               error: "Error",
@@ -31,13 +37,12 @@ module.exports = {
             });
           }
         });
-      }
     },
   
     // DETALLE POR ID
-    getRolDetail: (req, res) => {
-      const RolId = req.body.IdRol;
-      db.query(`CALL sp_DetalleRol('${RolId}')`, (err, result) => {
+    getPEDDetail: (req, res) => {
+      const PEDId = req.body.Id;
+      db.query(`CALL sp_DetallePED('${PEDId}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -62,8 +67,8 @@ module.exports = {
     },
   
     //LISTADO COMPLETO
-    getRolInfo: (req, res) => {
-      db.query(`CALL sp_ListadoRol()`, (err, result) => {
+    getPEDInfo: (req, res) => {
+      db.query(`CALL sp_ListadoPED()`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -84,24 +89,24 @@ module.exports = {
     },
   
     //MODIFICA POR ID
-    modifyRol: (req, res) => {
-      const rolId = req.body.IdRol;
-      const NuevoRol = req.body.NuevoRol;
+    modifyPED: (req, res) => {
+      const pedId = req.body.IdPED;
+      const NuevoPED = req.body.NuevoPED;
       const IdUsuarioModificador = req.body.ModificadoPor;
   
-      if (rolId == null || /^[\s]*$/.test(rolId)) {
+      if (pedId == null || /^[\s]*$/.test(pedId)) {
         return res.status(409).send({
           error: "Ingrese Id",
         });
       }
       
-      if (NuevoRol == null || /^[\s]*$/.test(NuevoRol)) {
+      if (NuevoPED == null || /^[\s]*$/.test(NuevoPED)) {
         return res.status(409).send({
-          error: "Ingrese Nuevo Rol",
+          error: "Ingrese Nuevo PED",
         });
       } else {
         db.query(
-          `CALL sp_ModificaRol('${rolId}','${NuevoRol}','${IdUsuarioModificador}')`,
+          `CALL sp_ModificaPED('${pedId}','${NuevoPED}','${IdUsuarioModificador}')`,
           (err, result) => {
             if (err) {
               return res.status(500).send({
@@ -129,11 +134,10 @@ module.exports = {
     },
   
     //BORRADO LOGICO
-    deleteRol: (req, res) => {
-      const IdRol = req.body.IdRol;
-      const IdUsuarioModificador = req.body.IdUser;
+    deletePED: (req, res) => {
+      const IdPED = req.body.Id;
       db.query(
-        `CALL sp_BajaLogicaRol('${IdRol}', '${IdUsuarioModificador}')`,
+        `CALL sp_EliminarPED('${IdPED}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
