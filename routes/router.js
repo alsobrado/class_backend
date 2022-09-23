@@ -31,6 +31,7 @@ const {
 } = require("../controllers/Roles.js");
 const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, deleteUsuario, modificaUsuario } = require("../controllers/Usuarios.js");
 const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario} = require("../controllers/ProgramasPresupuestarios");
+const { getPEDDetail, getPEDInfo, createPED, deletePED } = require("../controllers/PEDs.js");
 
 //Roles
 router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
@@ -537,6 +538,27 @@ router.post("/user-add", verifyToken.verifyJWT, (req, res) => {
 
 router.delete("/deleteUser", verifyToken.verifyJWT, (req, res) => {
   deleteUsuario(req, res);
+});
+
+//PEDs
+router.get("/ped-detail", verifyToken.verifyJWT, (req, res) => {
+  getPEDDetail(req, res);
+});
+
+// router.post("/ped-modify", verifyToken.verifyJWT, (req, res) => {
+//   modifyPED(req, res);
+// });
+
+router.get("/ped", verifyToken.verifyJWT, (req, res) => {
+  getPEDInfo(req, res);
+});
+
+router.post("/ped-add", verifyToken.verifyJWT, (req, res) => {
+  createPED(req, res);
+});
+
+router.delete("/deletePED", verifyToken.verifyJWT, (req, res) => {
+  deletePED(req, res);
 });
 
 
