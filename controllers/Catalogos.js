@@ -1,0 +1,136 @@
+const express = require("express");
+const db = require("../config/db.js");
+const jwt = require("jsonwebtoken");
+
+
+
+module.exports = {
+  //CREAR 
+  createCatalogos: (req, res) => {
+    const Descripcion = req.body.Descripcion;
+    const Tabla = req.body.Tabla;
+    const IdUsuarioCreador = req.body.IdUser;
+
+    
+    if (Tabla == null || /^[\s]*$/.test(Tabla)) {
+      return res.status(409).send({
+        error: "Ingrese Id",
+      });
+    }
+
+    if (Descripcion == null || /^[\s]*$/.test(Descripcion)) {
+      return res.status(409).send({
+        error: "Ingrese Beneficiario",
+      });
+    } else {
+      db.query(`CALL sp_AgregarPorCatalogo('${Tabla}', '${Descripcion}','${IdUsuarioCreador}')`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            return res.status(409).send({
+              result: data,
+            });
+          }
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+    }
+  },
+  //Eliminar
+    deleteCatalogos: (req, res) => {
+        const Id = req.body.Id;
+        const Tabla = req.body.Tabla;
+        const IdModificadoPor = req.body.IdUser;
+        db.query(
+          `CALL sp_BajaLogicaPorCatalogos('${Id}', '${Tabla}','${IdModificadoPor}')`,
+          (err, result) => {
+            if (err) {
+              return res.status(500).send({
+                error: "Error",
+              });
+            }
+            if (result.length) {
+              const data = result[0][0];
+              if (data.error) {
+                
+                return res.status(409).send({
+                  result: data,
+                });
+                
+              }
+              return res.status(200).send({
+                result: data,
+              });
+            } else {
+              return res.status(409).send({
+                error: "¡Sin Información!",
+              });
+            }
+          }
+        );
+      },
+
+      //MODIFICAR
+  modifyCatalogos: (req, res) => {
+    const Id = req.body.Id;
+    const Descripcion = req.body.NuevaDescripcion;
+    const Tabla = req.body.Tabla;
+    const IdModificadoPor = req.body.IdUser;
+
+    if (Id == null || /^[\s]*$/.test(Id)) {
+      return res.status(409).send({
+        error: "Ingrese Id",
+      });
+    }
+    if (Tabla == null || /^[\s]*$/.test(Tabla)) {
+      return res.status(409).send({
+        error: "Ingrese Tabla",
+      });
+    }
+    
+    if (Descripcion == null || /^[\s]*$/.test(Descripcion)) {
+      return res.status(409).send({
+        error: "Ingrese NuevaDescripcion",
+      });
+    } else {
+      db.query(
+        `CALL sp_ModificaPorCatalogo('${Id}','${Descripcion}','${Tabla}','${IdModificadoPor}')`,
+        (err, result) => {
+          if (err) {
+            return res.status(500).send({
+              error: "Error",
+            });
+          }
+          if (result.length) {
+            const data = result[0][0];
+            if (data.error) {
+              return res.status(409).send({
+                result: data,
+              });
+            }
+            return res.status(200).send({
+              result: data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
+        }
+      );
+    }
+  },
+
+
+};

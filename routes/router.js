@@ -32,6 +32,7 @@ const {
 const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, deleteUsuario, modificaUsuario } = require("../controllers/Usuarios.js");
 const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario} = require("../controllers/ProgramasPresupuestarios");
 const { getPEDDetail, getPEDInfo, createPED, deletePED } = require("../controllers/PEDs.js");
+const { deleteCatalogos, modifyCatalogos, createCatalogos } = require("../controllers/Catalogos.js");
 
 //Roles
 router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
@@ -561,6 +562,15 @@ router.delete("/deletePED", verifyToken.verifyJWT, (req, res) => {
   deletePED(req, res);
 });
 
+//Catalogos
+router.post("/create-catalogos", verifyToken.verifyJWT, (req, res) => {
+  createCatalogos(req, res);
+});
+  router.put("/catalogos", verifyToken.verifyJWT, (req, res) => {
+  modifyCatalogos(req, res);
+});
 
-
+router.delete("/catalogos", verifyToken.verifyJWT, (req, res) => {
+  deleteCatalogos(req, res);
+});
 module.exports = router;
