@@ -1,0 +1,3 @@
+INSERT INTO EjesPND (EjePND, CreadoPor, ModificadoPor, FechaCreacion, UltimaModificacion) VALUES ("1. Política y Gobierno.", "e15c0fea-32be-11ed-aed0-040300000000", "e15c0fea-32be-11ed-aed0-040300000000", "2022-09-26 13:00:00", "2022-09-26 13:00:00");
+INSERT INTO EjesPND (EjePND, CreadoPor, ModificadoPor, FechaCreacion, UltimaModificacion) VALUES ("2. Política Social.", "e15c0fea-32be-11ed-aed0-040300000000", "e15c0fea-32be-11ed-aed0-040300000000", "2022-09-26 13:00:00", "2022-09-26 13:00:00");
+INSERT INTO EjesPND (EjePND, CreadoPor, ModificadoPor, FechaCreacion, UltimaModificacion) VALUES ("3. Economía.", "e15c0fea-32be-11ed-aed0-040300000000", "e15c0fea-32be-11ed-aed0-040300000000", "2022-09-26 13:00:00", "2022-09-26 13:00:00");
