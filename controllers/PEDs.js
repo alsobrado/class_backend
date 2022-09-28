@@ -6,16 +6,16 @@ module.exports = {
     //CREAR
     createPED: (req, res) => {
       const IdEje = req.body.IdEje;
-      const IdTematicas = req.body.IdTematicas;
-      const IdObjetivos = req.body.IdObjetivos;
+      const IdEjesPND = req.body.IdEjePND;
       const IdEstrategias = req.body.IdEstrategias;
       const IdLineasDeAccion = req.body.IdLineasDeAccion;
-      const IdObjetivosDS = req.body.IdObjetivosDS;
       const IdMetasODS = req.body.IdMetasODS;
-      const IdEjesPND = req.body.IdEjesPND;
+      const IdObjetivos = req.body.IdObjetivos;
+      const IdObjetivosDS = req.body.IdObjetivosDS;
       const IdObjetivosPEENL = req.body.IdObjetivosPEENL;
+      const IdTematicas = req.body.IdTematicas;
       
-        db.query(`CALL sp_AgregarPED('${IdEje}', '${IdTematicas}', '${IdObjetivos}', '${IdEstrategias}', '${IdLineasDeAccion}', '${IdObjetivosDS}', '${IdMetasODS}', '${IdEjesPND}', '${IdObjetivosPEENL}')`, (err, result) => {
+        db.query(`CALL sp_AgregarPED('${IdEje}', '${IdEjesPND}', '${IdEstrategias}', '${IdLineasDeAccion}', '${IdMetasODS}', '${IdObjetivos}', '${IdObjetivosDS}', '${IdObjetivosPEENL}', '${IdTematicas}')`, (err, result) => {
           if (err) {
             return res.status(500).send({
               error: "Error",
@@ -136,8 +136,9 @@ module.exports = {
     //BORRADO LOGICO
     deletePED: (req, res) => {
       const IdPED = req.body.Id;
+      const IdUsuarioModificador = req.body.ModificadoPor;
       db.query(
-        `CALL sp_EliminarPED('${IdPED}')`,
+        `CALL sp_EliminarPED('${IdPED}','${IdUsuarioModificador}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
