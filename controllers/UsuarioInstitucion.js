@@ -1,0 +1,123 @@
+const db = require("../config/db.js");
+
+module.exports = {
+ //CREAR 
+ vincularUsuarioInsitucion: (req, res) => {
+    const IdUsuario = req.body.IdUsuario;
+    const IdInstitucion = req.body.IdInstitucion;
+    const IdUsuarioCreador = req.body.CreadoPor;
+
+    
+    if (IdInstitucion == null || /^[\s]*$/.test(IdInstitucion)) {
+      return res.status(409).send({
+        error: "Ingrese Id Usuario",
+      });
+    }
+
+    if (IdUsuario == null || /^[\s]*$/.test(IdUsuario)) {
+      return res.status(409).send({
+        error: "Ingrese Id Institucion",
+      });
+    } else {
+      db.query(`CALL sp_VincularUsuarioInstitucion('${IdUsuario}', '${IdInstitucion}','${IdUsuarioCreador}')`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            return res.status(409).send({
+              result: data,
+            });
+          }
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+    }
+  },
+  //Eliminar
+    deleteUsuarioInsitucion: (req, res) => {
+        const IdUsuario = req.body.IdUsuario;
+        const IdInstitucion = req.body.IdInstitucion;
+        const IdUser = req.body.IdUser;
+    
+        
+        if (IdUsuario == null || /^[\s]*$/.test(IdUsuario)) {
+          return res.status(409).send({
+            error: "Ingrese Id Usuario",
+          });
+        }
+    
+        if (IdInstitucion == null || /^[\s]*$/.test(IdInstitucion)) {
+          return res.status(409).send({
+            error: "Ingrese Id Institucion",
+          });
+        } else {
+        db.query(`CALL sp_EliminaUsuarioInstitucion('${IdUsuario}', '${IdInstitucion}','${IdUser}')`,
+          (err, result) => {
+            if (err) {
+              return res.status(500).send({
+                error: "Error",
+              });
+            }
+            if (result.length) {
+              const data = result[0][0];
+              if (data.error) {
+                
+                return res.status(409).send({
+                  result: data,
+                });
+                
+              }
+              return res.status(200).send({
+                result: data,
+              });
+            } else {
+              return res.status(409).send({
+                error: "¡Sin Información!",
+              });
+            }
+          }
+        );
+        }
+      },
+
+    // DETALLE POR ID
+    getUsuarioInstituciones: (req, res) => {
+    const IdUsuario = req.body.IdUsuario;
+    
+    if (IdUsuario == null || /^[\s]*$/.test(IdUsuario)) {
+          return res.status(409).send({
+            error: "Ingrese Id Usuario",
+          });
+        }else {
+    db.query(`CALL sp_DetalleUsuarioInstituciones('${IdUsuario}')`, (err, result) => {
+        if (err) {
+            return res.status(500).send({
+              error: "Error",
+            });
+          }
+    
+          if (result.length) {
+            const data = result[0];
+            return res.status(200).send({
+              data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
+    });
+    }
+  },
+    
+    }
