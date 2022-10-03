@@ -136,11 +136,7 @@ module.exports = {
     const Celular = req.body.Celular;
     const ModificadoPor = req.body.ModificadoPor;
 
-    if (IdUsuarioTi == null || /^[\s]*$/.test(IdUsuarioTi)) {
-      return res.status(409).send({
-        error: "Ingrese Id",
-      });
-    }
+    
 
     db.query(
       `CALL sp_ModificaUsuario('${IdUsuarioTi}','${Nombre}','${ApellidoPaterno}','${ApellidoMaterno}','${IdInstitucion}','${IdRol}','${Cargo}','${Telefono}','${Celular}','${ModificadoPor}')`,

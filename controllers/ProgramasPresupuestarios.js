@@ -101,8 +101,6 @@ module.exports = {
         error: "Ingrese Id",
       });
     }
-
-
     
     if (NuevoProgramaPresupuestario == null || /^[\s]*$/.test(NuevoProgramaPresupuestario)) {
       return res.status(409).send({
@@ -110,7 +108,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaProgramaPresupuestario('${IdProgramaPresupuestario}','${NuevoProgramaPresupuestario}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaProgramaPresupuestario('${IdProgramaPresupuestario}','${NuevoProgramaPresupuestario}','${IdInstitucion}','${IdUsuarioModificador}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
