@@ -30,7 +30,7 @@ const {
   modifyRol,
 } = require("../controllers/Roles.js");
 const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, deleteUsuario, modificaUsuario } = require("../controllers/Usuarios.js");
-const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario} = require("../controllers/ProgramasPresupuestarios");
+const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario, getProgramaInstitucionDetail} = require("../controllers/ProgramasPresupuestarios");
 const { getPEDDetail, getPEDInfo, createPED, deletePED } = require("../controllers/PEDs.js");
 const { deleteCatalogos, modifyCatalogos, createCatalogos } = require("../controllers/Catalogos.js");
 const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstituciones } = require("../controllers/UsuarioInstitucion.js");
@@ -504,6 +504,10 @@ router.post("/create-programaPresupuestario",  verifyToken.verifyJWT, (req, res,
 
 router.get("/programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
   getProgramagrasPresupuestariosInfo(req, res);
+});
+
+router.get("/programaInstitucion", verifyToken.verifyJWT, (req, res) => {
+  getProgramaInstitucionDetail(req, res);
 });
 
 router.get("/programaPresupuestario-detail", verifyToken.verifyJWT, (req, res) => {

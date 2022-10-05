@@ -89,6 +89,33 @@ module.exports = {
     });
   },
 
+  // DETALLE POR ID Institucion
+  getProgramaInstitucionDetail: (req, res) => {
+    const IdInstitucion = req.query.IdInstitucion;
+    db.query(`CALL sp_DetalleProgramaPorInstitucion('${IdInstitucion}')`, (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0][0];
+        if (data.error) {
+          return res.status(409).send({
+            result: data,
+          });
+        }
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  },
+
   //MODIFICA POR ID
   modifyProgramaPresupuestario: (req, res) => {
     const IdProgramaPresupuestario = req.body.IdProgramaPresupuestario;
