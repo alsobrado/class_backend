@@ -101,6 +101,38 @@ module.exports = {
     });
   },
 
+  // LISTADO COLUMNAS
+  getPEDColumns: (req, res) => {
+    const Col = req.query.Col;
+    const Id = req.query.Id;
+    // const Col = req.body.Col;
+    // const Id = req.body.Id;
+    db.query(`CALL sp_ListadoColumnasPED('${Col}','${Id}')`, (err, result) => {
+      console.log(err);
+      console.log(result);
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0];
+        if (data[0].error) {
+          return res.status(409).send({
+            result: data,
+          });
+        }
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  },
+
   //LISTADO COMPLETO
   getPEDInfo: (req, res) => {
     db.query(`CALL sp_ListadoPED()`, (err, result) => {
