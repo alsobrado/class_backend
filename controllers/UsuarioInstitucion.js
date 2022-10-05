@@ -92,7 +92,7 @@ module.exports = {
 
     // DETALLE POR ID
     getUsuarioInstituciones: (req, res) => {
-    const IdUsuario = req.body.IdUsuario;
+    const IdUsuario = req.query.IdUsuario;
     
     if (IdUsuario == null || /^[\s]*$/.test(IdUsuario)) {
           return res.status(409).send({
