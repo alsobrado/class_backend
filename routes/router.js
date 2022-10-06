@@ -34,7 +34,7 @@ const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getP
 const { getPEDDetail, getPEDInfo, createPED, deletePED } = require("../controllers/PEDs.js");
 const { deleteCatalogos, modifyCatalogos, createCatalogos } = require("../controllers/Catalogos.js");
 const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstituciones } = require("../controllers/UsuarioInstitucion.js");
-const { crearNotificacion, getNotificaciones, borraNotificacion } = require("../controllers/Notificaciones.js");
+const { crearNotificacion, getNotificaciones, borraNotificacion, getNotificacionesEnviadas } = require("../controllers/Notificaciones.js");
 
 //Roles
 router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
@@ -600,6 +600,10 @@ router.post("/obtener-notif", verifyToken.verifyJWT, (req, res) => {
 
 router.delete("/borra-notif", verifyToken.verifyJWT, (req, res) => {
   borraNotificacion(req, res);
+});
+
+router.post("/notif-enviadas", verifyToken.verifyJWT, (req, res) => {
+  getNotificacionesEnviadas(req, res);
 });
 
 
