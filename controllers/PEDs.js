@@ -108,8 +108,6 @@ module.exports = {
     // const Col = req.body.Col;
     // const Id = req.body.Id;
     db.query(`CALL sp_ListadoColumnasPED('${Col}','${Id}')`, (err, result) => {
-      console.log(err);
-      console.log(result);
       if (err) {
         return res.status(500).send({
           error: "Error",
