@@ -15,7 +15,8 @@ module.exports = {
         });
       }
       if (result.length) {
-        if (data.error || null || data[0] == undefined) {
+        const data = result[0];
+        if (data.error || null || data == undefined) {
           return res.status(409).send({
             result: 'Sin coincidencias',
           });
