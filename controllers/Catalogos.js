@@ -88,6 +88,7 @@ module.exports = {
     const Tabla = req.body.Tabla;
     const IdModificadoPor = req.body.IdUser;
 
+
     if (Id == null || /^[\s]*$/.test(Id)) {
       return res.status(409).send({
         error: "Ingrese Id",
