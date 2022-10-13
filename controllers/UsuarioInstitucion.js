@@ -20,8 +20,11 @@ module.exports = {
         error: "Ingrese Id Institucion",
       });
     } else {
+      let i = '1';
+
       IdInstitucion.forEach(element => {
-         db.query(`CALL sp_VincularUsuarioInstitucion('${IdUsuario}', '${element.IdInstitucion}','${IdUsuarioCreador}')`);
+         db.query(`CALL sp_VincularUsuarioInstitucion('${IdUsuario}', '${element.IdInstitucion}','${IdUsuarioCreador}','${i}')`);
+         i = '2';
       });
 
       return res.status(200).send({
