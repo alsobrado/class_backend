@@ -35,7 +35,7 @@ const { getPEDDetail, getPEDInfo, createPED, deletePED, getPEDColumns } = requir
 const { deleteCatalogos, modifyCatalogos, createCatalogos } = require("../controllers/Catalogos.js");
 const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstituciones } = require("../controllers/UsuarioInstitucion.js");
 const { crearNotificacion, getNotificaciones, borraNotificacion, getNotificacionesEnviadas } = require("../controllers/Notificaciones.js");
-const { getMIRId, createMIR } = require("../controllers/MIR.js");
+const { getMIRId, createMIR, getMIRInfo } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
 
 //Roles
@@ -616,10 +616,13 @@ router.post("/notif-enviadas", verifyToken.verifyJWT, (req, res) => {
   getNotificacionesEnviadas(req, res);
 });
 
-//MIR ID
+//MIR 
 router.get("/mir-id", verifyToken.verifyJWT, (req, res) => {
   getMIRId(req, res);
+});
 
+router.get("/mir", verifyToken.verifyJWT, (req, res) => {
+  getMIRInfo(req, res);
 });
 
 router.post("/create-mir", verifyToken.verifyJWT, (req, res) => {

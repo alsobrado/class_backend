@@ -7,6 +7,11 @@ module.exports = {
     const MIR = req.body.MIR;
     const Estado = req.body.Estado;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const Anio = req.body.AnioFiscal;
+    const Institucion = req.body.Institucion;
+    const Programa = req.body.Programa;
+    const Eje = req.body.Eje;
+    const Tematica = req.body.Tematica;
 
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
@@ -19,7 +24,7 @@ module.exports = {
         error: "Ingrese MIR",
       });
     } else {
-      db.query(`CALL sp_AgregarMIR('${MIR}','${Estado}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarMIR('${MIR}','${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}')`,  (err, result) => {
         if (err) {
           console.log(err)
           return res.status(500).send({
@@ -45,9 +50,31 @@ module.exports = {
     }
   },
 
+    //LISTADO COMPLETO
+    getMIRInfo: (req, res) => {
+      db.query(`CALL sp_ListadoMIRs()`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+  
+        if (result.length) {
+          const data = result[0];
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+    },
 
 
-  // LISTADO COLUMNAS
+
+  // LISTADO ID
   getMIRId: (req, res) => {
     const Col = req.query.Col;
     const Descripcion = req.query.Descripcion;
