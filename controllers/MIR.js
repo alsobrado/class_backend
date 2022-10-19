@@ -4,6 +4,9 @@ module.exports = {
 
   //CREAR
   createMIR: (req, res) => {
+    console.log(req.body);
+    console.log(req.query);
+    
     const MIR = req.body.MIR;
     const Estado = req.body.Estado;
     const IdUsuarioCreador = req.body.CreadoPor;
@@ -102,6 +105,44 @@ module.exports = {
         });
       }
     });
+  },
+
+
+  //BORRADO LOGICO
+  deleteMir: (req, res) => {
+    console.log(req.body);
+    console.log(req.query);
+    
+    const Id = req.body.Id;
+    const IdUsuarioModificador = req.body.ModificadoPor;
+    
+    db.query(
+      `CALL sp_BajaLogicaMir('${Id}', '${IdUsuarioModificador}')`,
+      (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            
+            return res.status(409).send({
+              result: data,
+            });
+            
+          }
+          return res.status(200).send({
+            result: data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      }
+    );
   },
 
   
