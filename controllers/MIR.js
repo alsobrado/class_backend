@@ -1,8 +1,9 @@
+const { now } = require("moment");
 const db = require("../config/db.js");
 
 module.exports = {
 
-  //CREAR
+  //CREAR 2
   createMIR: (req, res) => {
     console.log(req.body);
     console.log(req.query);
@@ -13,8 +14,9 @@ module.exports = {
     const Anio = req.body.AnioFiscal;
     const Institucion = req.body.Institucion;
     const Programa = req.body.Programa;
-    const Eje = req.body.Eje;
-    const Tematica = req.body.Tematica;
+    const Tematica = req.body.Eje;
+    const Eje = req.body.Tematica;
+    const IdMir = req.body.IdMir;
 
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
@@ -27,7 +29,7 @@ module.exports = {
         error: "Ingrese MIR",
       });
     } else {
-      db.query(`CALL sp_AgregarMIR('${MIR}','${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarMIR2('${MIR}', '${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}')`,  (err, result) => {
         if (err) {
           console.log(err)
           return res.status(500).send({
@@ -55,7 +57,8 @@ module.exports = {
 
     //LISTADO COMPLETO
     getMIRInfo: (req, res) => {
-      db.query(`CALL sp_ListadoMIRs()`, (err, result) => {
+      const Id = req.body.IdUsuario;
+      db.query(`CALL sp_ListadoMIRs('${Id}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -74,7 +77,6 @@ module.exports = {
         }
       });
     },
-
 
 
   // LISTADO ID
@@ -110,8 +112,6 @@ module.exports = {
 
   //BORRADO LOGICO
   deleteMir: (req, res) => {
-    console.log(req.body);
-    console.log(req.query);
     
     const Id = req.body.Id;
     const IdUsuarioModificador = req.body.ModificadoPor;
