@@ -57,8 +57,7 @@ module.exports = {
 
     //LISTADO COMPLETO
     getMIRInfo: (req, res) => {
-      const Id = req.body.IdUsuario;
-      db.query(`CALL sp_ListadoMIRs('${Id}')`, (err, result) => {
+      db.query(`CALL sp_ListadoMIRs()`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
