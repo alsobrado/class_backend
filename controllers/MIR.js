@@ -29,7 +29,7 @@ module.exports = {
         error: "Ingrese MIR",
       });
     } else {
-      db.query(`CALL sp_AgregarMIR2('${MIR}', '${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}')`,  (err, result) => {
         if (err) {
           console.log(err)
           return res.status(500).send({
