@@ -29,7 +29,6 @@ module.exports = {
     } else {
       db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}')`,  (err, result) => {
         if (err) {
-          console.log(err)
           return res.status(500).send({
             error: "Error",
           });
@@ -55,7 +54,9 @@ module.exports = {
 
     //LISTADO COMPLETO
     getMIRInfo: (req, res) => {
-      db.query(`CALL sp_ListadoMIRs()`, (err, result) => {
+      const IdUsuario = req.query.IdUsuario;
+      const IdInstitucion = req.query.IdInstitucion;
+      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
