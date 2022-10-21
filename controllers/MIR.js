@@ -5,8 +5,6 @@ module.exports = {
 
   //CREAR 2
   createMIR: (req, res) => {
-    console.log(req.body);
-    console.log(req.query);
     
     const MIR = req.body.MIR;
     const Estado = req.body.Estado;
@@ -82,8 +80,6 @@ module.exports = {
   getMIRId: (req, res) => {
     const Col = req.query.Col;
     const Descripcion = req.query.Descripcion;
-    // const Col = req.body.Col;
-    // const Descripcion = req.body.Descripcion;
     db.query(`CALL sp_IdPorColumna('${Col}','${Descripcion}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
@@ -147,8 +143,6 @@ module.exports = {
 
   //CREAR COMENTARIO
   createCommentMIR: (req, res) => {
-    console.log(req.body);
-    console.log(req.query);
     
     const IdMir = req.body.IdMir;
     const Coment = req.body.Coment;
@@ -189,6 +183,35 @@ module.exports = {
         }
       });
     }
+  },
+
+  // LISTADO COMENTARIOS ID
+  getComentMir: (req, res) => {
+    console.log(req.query.IdMir);
+    const IdMir = req.query.IdMir;
+    db.query(`CALL sp_ComentariosMirPorId('${IdMir}')`, (err, result) => {
+      
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0];
+        if (data.error || null || data == undefined) {
+          return res.status(409).send({
+            result: 'Sin coincidencias',
+          });
+        }
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
   },
 
   
