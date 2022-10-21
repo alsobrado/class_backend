@@ -120,6 +120,12 @@ module.exports = {
     
           if (result.length) {
             const data = result[0];
+            const error = result[0][0].error;
+            if(error){
+              return res.status(409).send({
+                error: error,
+              });
+            }
             return res.status(200).send({
               data,
             });
