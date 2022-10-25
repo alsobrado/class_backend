@@ -33,7 +33,7 @@ const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario,
 const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario, getProgramaInstitucionDetail} = require("../controllers/ProgramasPresupuestarios");
 const { getPEDDetail, getPEDInfo, createPED, deletePED, getPEDColumns } = require("../controllers/PEDs.js");
 const { deleteCatalogos, modifyCatalogos, createCatalogos } = require("../controllers/Catalogos.js");
-const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstituciones } = require("../controllers/UsuarioInstitucion.js");
+const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstituciones, usuarioXInstitucion } = require("../controllers/UsuarioInstitucion.js");
 const { crearNotificacion, getNotificaciones, borraNotificacion, getNotificacionesEnviadas } = require("../controllers/Notificaciones.js");
 const { getMIRId, createMIR, getMIRInfo, deleteMir, createCommentMIR, getComentMir } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
@@ -597,6 +597,12 @@ router.delete("/usuarioInsitucion", verifyToken.verifyJWT, (req, res) => {
 router.get("/usuarioInsitucion", verifyToken.verifyJWT, (req, res) => {
   getUsuarioInstituciones(req, res);
 });
+
+router.get("/usuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
+  usuarioXInstitucion(req, res);
+});
+
+
 
 //Notificaciones
 
