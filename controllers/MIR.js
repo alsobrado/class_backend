@@ -162,7 +162,6 @@ module.exports = {
     } else {
       db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${IdUsuarioCreador}')`,  (err, result) => {
         if (err) {
-          console.log(err)
           return res.status(500).send({
             error: "Error",
           });
@@ -188,7 +187,6 @@ module.exports = {
 
   // LISTADO COMENTARIOS ID
   getComentMir: (req, res) => {
-    console.log(req.query.IdMir);
     const IdMir = req.query.IdMir;
     db.query(`CALL sp_ComentariosMirPorId('${IdMir}')`, (err, result) => {
       
