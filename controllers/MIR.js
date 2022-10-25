@@ -15,6 +15,8 @@ module.exports = {
     const Eje = req.body.Tematica;
     const IdMir = req.body.IdMir;
 
+
+
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
         error: "Ingrese Estado",
