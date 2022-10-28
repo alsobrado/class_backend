@@ -92,7 +92,7 @@ module.exports = {
   // DETALLE POR ID Institucion
   getProgramaInstitucionDetail: (req, res) => {
     
-    const IdInstitucion = req.query.IdInstitucion;
+    const IdInstitucion = req.body.IdInstitucion;
     db.query(`CALL sp_DetalleProgramaPorInstitucion('${IdInstitucion}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
