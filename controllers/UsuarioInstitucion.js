@@ -4,7 +4,6 @@ module.exports = {
   usuarioXInstitucion: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
     const Institucion = req.query.Institucion;
-    console.log(req.query)
     if (Institucion == null || /^[\s]*$/.test(Institucion)) {
       return res.status(409).send({
         error: "Ingrese Id Usuario",
