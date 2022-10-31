@@ -30,7 +30,10 @@ module.exports = {
 
   // Listado Usuarios
   getListadoUsuarios: (req, res) => {
-    db.query(`CALL sp_ListadoUsuarios()`, (err, result) => {
+    const IdUsuario = req.query.IdUsuario;
+    const IdInstitucion = req.query.IdInstitucion;
+    console.log(req.query)
+    db.query(`CALL sp_ListadoUsuarios('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",

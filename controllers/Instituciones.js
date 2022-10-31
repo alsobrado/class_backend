@@ -41,7 +41,9 @@ module.exports = {
 
   //LISTADO COMPLETO
   getInstitucionInfo: (req, res) => {
-    db.query(`CALL sp_ListadoInstitucion()`, (err, result) => {
+    const IdUsuario = req.query.IdUsuario;
+    const IdInstitucion = req.query.IdInstitucion;
+    db.query(`CALL sp_ListadoInstitucion('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
