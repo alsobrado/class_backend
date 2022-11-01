@@ -11,6 +11,8 @@ module.exports = {
     const Mensaje = req.body.Mensaje;
     const IdUsuarioCreador = req.body.IdUsuarioCreador;
 
+    console.log(req.body)
+
     if (Titulo == null || /^[\s]*$/.test(Titulo)) {
       return res.status(409).send({
         error: "Ingrese Titulo",

@@ -33,9 +33,9 @@ const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario,
 const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario, getProgramaInstitucionDetail} = require("../controllers/ProgramasPresupuestarios");
 const { getPEDDetail, getPEDInfo, createPED, deletePED, getPEDColumns } = require("../controllers/PEDs.js");
 const { deleteCatalogos, modifyCatalogos, createCatalogos } = require("../controllers/Catalogos.js");
-const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstituciones } = require("../controllers/UsuarioInstitucion.js");
+const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstituciones, usuarioXInstitucion } = require("../controllers/UsuarioInstitucion.js");
 const { crearNotificacion, getNotificaciones, borraNotificacion, getNotificacionesEnviadas } = require("../controllers/Notificaciones.js");
-const { getMIRId, createMIR, getMIRInfo } = require("../controllers/MIR.js");
+const { getMIRId, createMIR, getMIRInfo, deleteMir, createCommentMIR, getComentMir } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
 const { createUnidaesAdministrativas, createUnidadesAdministrativas, getUnidadesAdminDetail, getUnidadesAdminInfo, modifyUnidadAdmin, deleteUnidadAdmin } = require("../controllers/UnidadesAdministrativas.js");
 const { createProgramaInstitucion, deleteProgramaInstitucion, getProgramasInstitucionesInfo } = require("../controllers/ProgramaInstituciones.js");
@@ -601,6 +601,12 @@ router.get("/usuarioInsitucion", verifyToken.verifyJWT, (req, res) => {
   getUsuarioInstituciones(req, res);
 });
 
+router.get("/usuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
+  usuarioXInstitucion(req, res);
+});
+
+
+
 //Notificaciones
 
 router.post("/create-notif", verifyToken.verifyJWT, (req, res) => {
@@ -632,10 +638,22 @@ router.post("/create-mir", verifyToken.verifyJWT, (req, res) => {
   createMIR(req, res);
 });
 
+router.delete("/delete-mir",verifyToken.verifyJWT, (req, res) => {
+  deleteMir(req, res);
+});
 
 router.post("/send-email",verifyToken.verifyJWT, (req, res) => {
   sendEmail(req, res);
 });
+
+router.post("/coment-mir", verifyToken.verifyJWT, (req, res) => {
+  createCommentMIR(req, res);
+});
+
+router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
+  getComentMir(req, res);
+});
+
 
 
 //Unidades Administrativas

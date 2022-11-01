@@ -1,17 +1,22 @@
+const { now } = require("moment");
 const db = require("../config/db.js");
 
 module.exports = {
 
-  //CREAR
+  //CREAR 2
   createMIR: (req, res) => {
+    
     const MIR = req.body.MIR;
     const Estado = req.body.Estado;
     const IdUsuarioCreador = req.body.CreadoPor;
     const Anio = req.body.AnioFiscal;
     const Institucion = req.body.Institucion;
     const Programa = req.body.Programa;
-    const Eje = req.body.Eje;
-    const Tematica = req.body.Tematica;
+    const Tematica = req.body.Eje;
+    const Eje = req.body.Tematica;
+    const IdMir = req.body.IdMir;
+
+
 
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
@@ -24,9 +29,8 @@ module.exports = {
         error: "Ingrese MIR",
       });
     } else {
-      db.query(`CALL sp_AgregarMIR('${MIR}','${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}')`,  (err, result) => {
         if (err) {
-          console.log(err)
           return res.status(500).send({
             error: "Error",
           });
@@ -52,7 +56,9 @@ module.exports = {
 
     //LISTADO COMPLETO
     getMIRInfo: (req, res) => {
-      db.query(`CALL sp_ListadoMIRs()`, (err, result) => {
+      const IdUsuario = req.query.IdUsuario;
+      const IdInstitucion = req.query.IdInstitucion;
+      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -73,14 +79,119 @@ module.exports = {
     },
 
 
-
   // LISTADO ID
   getMIRId: (req, res) => {
     const Col = req.query.Col;
     const Descripcion = req.query.Descripcion;
-    // const Col = req.body.Col;
-    // const Descripcion = req.body.Descripcion;
     db.query(`CALL sp_IdPorColumna('${Col}','${Descripcion}')`, (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0];
+        if (data.error || null || data == undefined) {
+          return res.status(409).send({
+            result: 'Sin coincidencias',
+          });
+        }
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  },
+
+
+  //BORRADO LOGICO
+  deleteMir: (req, res) => {
+    
+    const Id = req.body.Id;
+    const IdUsuarioModificador = req.body.ModificadoPor;
+    
+    db.query(
+      `CALL sp_BajaLogicaMir('${Id}', '${IdUsuarioModificador}')`,
+      (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            
+            return res.status(409).send({
+              result: data,
+            });
+            
+          }
+          return res.status(200).send({
+            result: data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      }
+    );
+  },
+
+
+  //CREAR COMENTARIO
+  createCommentMIR: (req, res) => {
+    
+    const IdMir = req.body.IdMir;
+    const Coment = req.body.Coment;
+    const IdUsuarioCreador = req.body.CreadoPor;
+
+    if (Coment == null || /^[\s]*$/.test(Coment)) {
+      return res.status(409).send({
+        error: "Ingrese Coment",
+      });
+    } 
+
+    if (IdMir == null || /^[\s]*$/.test(IdMir)) {
+      return res.status(409).send({
+        error: "Ingrese IdMir",
+      });
+    } else {
+      db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${IdUsuarioCreador}')`,  (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            return res.status(409).send({
+              result: data,
+            });
+          }
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+    }
+  },
+
+  // LISTADO COMENTARIOS ID
+  getComentMir: (req, res) => {
+    const IdMir = req.query.IdMir;
+    db.query(`CALL sp_ComentariosMirPorId('${IdMir}')`, (err, result) => {
+      
       if (err) {
         return res.status(500).send({
           error: "Error",
