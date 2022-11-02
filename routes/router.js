@@ -37,6 +37,9 @@ const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstitucio
 const { crearNotificacion, getNotificaciones, borraNotificacion, getNotificacionesEnviadas } = require("../controllers/Notificaciones.js");
 const { getMIRId, createMIR, getMIRInfo, deleteMir, createCommentMIR, getComentMir } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
+const { createUnidaesAdministrativas, createUnidadesAdministrativas, getUnidadesAdminDetail, getUnidadesAdminInfo, modifyUnidadAdmin, deleteUnidadAdmin } = require("../controllers/UnidadesAdministrativas.js");
+const { createProgramaInstitucion, deleteProgramaInstitucion, getProgramasInstitucionesInfo } = require("../controllers/ProgramaInstituciones.js");
+const { createInstitucionUnidad, deleteInstitucionUnidad, getInstitucionesUnidad, getInstitucionesUnidadDetail } = require("../controllers/InstitucionUnidades.js");
 
 //Roles
 router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
@@ -652,5 +655,69 @@ router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
 });
 
 
+
+//Unidades Administrativas
+router.post("/create-unidadAdministrativa", verifyToken.verifyJWT, (req, res) => {
+  createUnidadesAdministrativas(req, res);
+});
+
+router.get("/unidadAdmin-detail", verifyToken.verifyJWT, (req, res) => {
+  getUnidadesAdminDetail(req, res);
+});
+
+router.get("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
+  getUnidadesAdminInfo(req, res);
+});
+
+
+router.put("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
+  modifyUnidadAdmin(req, res);
+});
+
+
+router.delete("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
+  deleteUnidadAdmin(req, res);
+});
+
+
+// Programas institucuion
+router.post("/create-programaInstitucion", verifyToken.verifyJWT, (req, res) => {
+  createProgramaInstitucion(req, res);
+});
+
+
+
+router.get("/programasInstituciones", verifyToken.verifyJWT, (req, res) => {
+  getProgramasInstitucionesInfo(req, res);
+});
+
+
+
+
+router.delete("/deleteProgramaInstitucion", verifyToken.verifyJWT, (req, res) => {
+  deleteProgramaInstitucion(req, res);
+});
+
+
+//Institucion Unidad
+
+router.post("/create-institucionUnidad", verifyToken.verifyJWT, (req, res) => {
+  createInstitucionUnidad(req, res);
+});
+
+
+
+router.get("/institucionesUnidad", verifyToken.verifyJWT, (req, res) => {
+  getInstitucionesUnidad(req, res);
+});
+
+router.get("/institucionesUnidad-detail", verifyToken.verifyJWT, (req, res) => {
+  getInstitucionesUnidadDetail(req, res);
+});
+
+
+router.delete("/delete-institucionUnidad", verifyToken.verifyJWT, (req, res) => {
+  deleteInstitucionUnidad(req, res);
+});
 
 module.exports = router;
