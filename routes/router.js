@@ -29,7 +29,7 @@ const {
   createRol,
   modifyRol,
 } = require("../controllers/Roles.js");
-const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, deleteUsuario, modificaUsuario } = require("../controllers/Usuarios.js");
+const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, deleteUsuario, modificaUsuario, updateRegistroDeSesion } = require("../controllers/Usuarios.js");
 const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario, getProgramaInstitucionDetail} = require("../controllers/ProgramasPresupuestarios");
 const { getPEDDetail, getPEDInfo, createPED, deletePED, getPEDColumns } = require("../controllers/PEDs.js");
 const { deleteCatalogos, modifyCatalogos, createCatalogos } = require("../controllers/Catalogos.js");
@@ -40,6 +40,7 @@ const { sendEmail } = require("../controllers/mail/sendMail.js");
 const { createUnidaesAdministrativas, createUnidadesAdministrativas, getUnidadesAdminDetail, getUnidadesAdminInfo, modifyUnidadAdmin, deleteUnidadAdmin } = require("../controllers/UnidadesAdministrativas.js");
 const { createProgramaInstitucion, deleteProgramaInstitucion, getProgramasInstitucionesInfo } = require("../controllers/ProgramaInstituciones.js");
 const { createInstitucionUnidad, deleteInstitucionUnidad, getInstitucionesUnidad, getInstitucionesUnidadDetail } = require("../controllers/InstitucionUnidades.js");
+const { consultaTutorialBox, creaTutorialBox } = require("../controllers/TutorialBox.js");
 
 //Roles
 router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
@@ -532,6 +533,10 @@ router.get("/usuario", verifyToken.verifyJWT, (req, res) => {
   getDetallesUsuario(req, res);
 });
 
+router.post("/actualizaPrimerInicio", verifyToken.verifyJWT, (req, res) => {
+  updateRegistroDeSesion(req, res);
+});
+
 router.post("/user-modify", verifyToken.verifyJWT, (req, res) => {
   modificaUsuario(req, res);
 });
@@ -719,5 +724,16 @@ router.get("/institucionesUnidad-detail", verifyToken.verifyJWT, (req, res) => {
 router.delete("/delete-institucionUnidad", verifyToken.verifyJWT, (req, res) => {
   deleteInstitucionUnidad(req, res);
 });
+
+//Tutorial Box
+router.get("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
+  consultaTutorialBox(req, res);
+});
+
+router.post("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
+  creaTutorialBox(req, res);
+});
+
+
 
 module.exports = router;
