@@ -37,6 +37,7 @@ const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstitucio
 const { crearNotificacion, getNotificaciones, borraNotificacion, getNotificacionesEnviadas } = require("../controllers/Notificaciones.js");
 const { getMIRId, createMIR, getMIRInfo, deleteMir, createCommentMIR, getComentMir } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
+const { createMetaAnual, getListaMetaAnual, getMetaAnualDetail, deleteMetaAnual } = require("../controllers/MetaAnual.js");
 
 //Roles
 router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
@@ -651,6 +652,25 @@ router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
   getComentMir(req, res);
 });
 
+//MetaAnual
 
+router.post("/create-MetaAnual", verifyToken.verifyJWT, (req, res) => {
+  createMetaAnual(req, res);
+  //validar si esta autorizada o no
+});
+
+router.get("/Lista-MetaAnual", verifyToken.verifyJWT, (req, res) => {
+  getListaMetaAnual(req, res);
+});
+
+router.get("/Detalle-MetaAnual", verifyToken.verifyJWT, (req, res) => {
+  getMetaAnualDetail(req, res);
+});
+
+router.delete("/Delete-MetaAnual", verifyToken.verifyJWT, (req, res) => {
+  deleteMetaAnual(req, res);
+});
+
+// Tu carpeta
 
 module.exports = router;
