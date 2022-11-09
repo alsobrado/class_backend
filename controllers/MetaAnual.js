@@ -17,7 +17,7 @@ module.exports = {
     console.log(res);
     if (MetaAnual == null || /^[\s]*$/.test(MetaAnual)) {
       return res.status(409).send({
-        error: "Ingrese MetaAnual valida",
+        error: "Ingrese Meta Anual valida",
       });
 
     } else {
@@ -51,24 +51,28 @@ module.exports = {
 
   //LISTADO COMPLETO
   getListaMetaAnual: (req, res) => {
-    db.query(`CALL sp_ListadoMetaAnual()`, (err, result) => {
-      if (err) {
-        return res.status(500).send({
-          error: "Error",
-        });
-      }
-
-      if (result.length) {
-        const data = result[0];
-        return res.status(200).send({
-          data,
-        });
-      } else {
-        return res.status(409).send({
-          error: "¡Sin Información!",
-        });
-      }
-    });
+    const IdUsuario = req.query.IdUsuario;
+      const IdInstitucion = req.query.IdInstitucion;
+      console.log(req.query);
+      db.query(`CALL sp_ListadoMetaAnual('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+  
+        if (result.length) {
+          const data = result[0];
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          console.log(result);
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
   },
   
   getMetaAnualDetail: (req, res) => {
