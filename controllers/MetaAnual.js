@@ -6,21 +6,14 @@ module.exports = {
   //CREAR
   //Pendiente agregar validacion
   createMetaAnual: (req, res) => {
+    console.log(req.body);
+    console.log(req.query);
     const IdMir = req.body.IdMir;
     const Estado = req.body.Estado;
     const MetaAnual = req.body.MetaAnual ;
     const IdUsuarioCreador = req.body.CreadoPor;
     const Id = req.body.Id;
     
-    //const FechaModificacion = req.body.FechaModificacion;
-    
-    console.log(res);
-    if (MetaAnual == null || /^[\s]*$/.test(MetaAnual)) {
-      return res.status(409).send({
-        error: "Ingrese Meta Anual valida",
-      });
-
-    } else {
       db.query(`CALL sp_AgregarMetaAnual('${MetaAnual}', '${IdUsuarioCreador}', '${IdMir}', '${Estado}', '${Id}' )`, (err, result) => {
         console.log(err);
         if (err) {
@@ -46,7 +39,7 @@ module.exports = {
           });
         }
       });
-    }
+    
   },
 
   //LISTADO COMPLETO
