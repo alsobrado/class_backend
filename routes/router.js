@@ -754,6 +754,8 @@ router.post("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
   creaTutorialBox(req, res);
 });
 
-
-
+//Tutorial Ficha Tecnica
+router.get("/Lista-Ficha-tecnica", verifyToken.verifyJWT, (req, res) => {
+  getListaFichaTecnica(req, res);
+});
 module.exports = router;
