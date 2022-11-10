@@ -152,11 +152,6 @@ module.exports = {
     const IdUsuarioCreador = req.body.CreadoPor;
     const MIR_MA = req.body.MIR_MA;
 
-    if (Coment == null || /^[\s]*$/.test(Coment)) {
-      return res.status(409).send({
-        error: "Ingrese Coment",
-      });
-    } 
 
     if (IdMir == null || /^[\s]*$/.test(IdMir)) {
       return res.status(409).send({

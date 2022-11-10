@@ -6,7 +6,6 @@ module.exports = {
 getListaFichaTecnica: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
       const IdInstitucion = req.query.IdInstitucion;
-      console.log(req.query);
       db.query(`sp_ListadoFichaTecnica('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
@@ -20,8 +19,6 @@ getListaFichaTecnica: (req, res) => {
             data,
           });
         } else {
-            
-          console.log(result);
           return res.status(409).send({
             error: "¡Sin Información!",
           });
