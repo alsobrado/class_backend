@@ -53,7 +53,6 @@ module.exports = {
         const Tabla = req.body.Tabla;
         const IdModificadoPor = req.body.IdUser;
 
-        console.log(req.body);
         db.query(
           `CALL sp_BajaLogicaPorCatalogos('${Id}', '${Tabla}','${IdModificadoPor}')`,
           (err, result) => {

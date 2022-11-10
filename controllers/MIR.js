@@ -164,7 +164,6 @@ module.exports = {
       });
     } else {
       db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${IdUsuarioCreador}', '${MIR_MA}')`,  (err, result) => {
-        console.log(err);
         if (err) {
           return res.status(500).send({
             error: "Error",

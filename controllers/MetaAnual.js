@@ -6,16 +6,14 @@ module.exports = {
   //CREAR
   //Pendiente agregar validacion
   createMetaAnual: (req, res) => {
-    console.log(req.body);
-    console.log(req.query);
     const IdMir = req.body.IdMir;
     const Estado = req.body.Estado;
     const MetaAnual = req.body.MetaAnual ;
     const IdUsuarioCreador = req.body.CreadoPor;
     const Id = req.body.Id;
+    console.log(req.body);
     
-      db.query(`CALL sp_AgregarMetaAnual('${MetaAnual}', '${IdUsuarioCreador}', '${IdMir}', '${Estado}', '${Id}' )`, (err, result) => {
-        console.log(err);
+      db.query(`CALL sp_AgregarMetaAnual('${MetaAnual}', '${IdUsuarioCreador}', '${IdMir}', '${Estado}', '${Id}' )`, (err, result) => {;
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -46,7 +44,6 @@ module.exports = {
   getListaMetaAnual: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
       const IdInstitucion = req.query.IdInstitucion;
-      console.log(req.query);
       db.query(`CALL sp_ListadoMetaAnual('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
@@ -60,7 +57,6 @@ module.exports = {
             data,
           });
         } else {
-          console.log(result);
           return res.status(409).send({
             error: "¡Sin Información!",
           });
