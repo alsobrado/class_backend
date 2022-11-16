@@ -42,6 +42,7 @@ const { createProgramaInstitucion, deleteProgramaInstitucion, getProgramasInstit
 const { createInstitucionUnidad, deleteInstitucionUnidad, getInstitucionesUnidad, getInstitucionesUnidadDetail } = require("../controllers/InstitucionUnidades.js");
 const { consultaTutorialBox, creaTutorialBox } = require("../controllers/TutorialBox.js");
 const { createMetaAnual, getListaMetaAnual, getMetaAnualDetail, deleteMetaAnual } = require("../controllers/MetaAnual.js");
+const { getListaFichaTecnica, createFichaTecnica, getFichaTecnicaDetail } = require("../controllers/FichaTecnica.js");
 
 //Roles
 router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
@@ -754,8 +755,19 @@ router.post("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
   creaTutorialBox(req, res);
 });
 
-//Tutorial Ficha Tecnica
+
+//Ficha Tecnica
 router.get("/Lista-Ficha-tecnica", verifyToken.verifyJWT, (req, res) => {
   getListaFichaTecnica(req, res);
 });
+
+router.post("/create-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
+  createFichaTecnica(req, res);
+  //validar si esta autorizada o no
+});
+
+router.get("/Detalle-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
+  getFichaTecnicaDetail(req, res);
+});
+
 module.exports = router;
