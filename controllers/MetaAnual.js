@@ -48,6 +48,7 @@ module.exports = {
       const IdInstitucion = req.query.IdInstitucion;
       console.log(req.query);
       db.query(`CALL sp_ListadoMetaAnual('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
+        
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -74,7 +75,7 @@ module.exports = {
 
     if (idMA == null || /^[\s]*$/.test(idMA)) {
             return res.status(409).send({
-                error: "Ingrese  Id MIR",
+                error: "Ingrese  Id MA",
       })
     } else {
     db.query(`CALL sp_DetalleMetaAnual('${idMA}')`, (err, result) => {
