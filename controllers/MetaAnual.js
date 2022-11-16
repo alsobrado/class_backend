@@ -8,10 +8,10 @@ module.exports = {
   createMetaAnual: (req, res) => {
     const IdMir = req.body.IdMir;
     const Estado = req.body.Estado;
-    const MetaAnual = req.body.MetaAnual ;
+    const MetaAnual = req.body.MetaAnual;
     const IdUsuarioCreador = req.body.CreadoPor;
     const Id = req.body.Id;
-    
+
       db.query(`CALL sp_AgregarMetaAnual('${MetaAnual}', '${IdUsuarioCreador}', '${IdMir}', '${Estado}', '${Id}' )`, (err, result) => {;
 
         if (err) {
