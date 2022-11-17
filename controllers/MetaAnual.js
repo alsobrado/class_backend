@@ -12,7 +12,12 @@ module.exports = {
     const IdUsuarioCreador = req.body.CreadoPor;
     const Id = req.body.Id;
 
-      db.query(`CALL sp_AgregarMetaAnual('${MetaAnual}', '${IdUsuarioCreador}', '${IdMir}', '${Estado}', '${Id}' )`, (err, result) => {;
+    console.log(req.body);
+
+      db.query(`CALL sp_AgregarMetaAnual('${MetaAnual}', '${IdUsuarioCreador}', '${IdMir}', '${Estado}', '${Id}' )`, (err, result) => {
+
+        console.log(err);
+        console.log(result);
 
         if (err) {
           return res.status(500).send({

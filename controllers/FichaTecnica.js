@@ -4,18 +4,16 @@ module.exports = {
 
 //Crea Ficha Tecnica
   createFichaTecnica: (req, res) => {
-    //console.log(req.body);
-    //console.log(req.query);
     const IdMir = req.body.IdMir;
     const IdMa = req.body.IdMa;
     const FichaTecnica = req.body.FichaTecnica ;
     const IdUsuarioCreador = req.body.CreadoPor;
     const Id = req.body.Id;
+
     
       db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}' )`, (err, result) => {
         console.log(err);
-        console.log(result)
-        
+        console.log(result);
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -45,11 +43,6 @@ module.exports = {
     const idFT = req.body.IdFichaTecnica;
 
 
-    if (idFT == null || /^[\s]*$/.test(idFT)) {
-            return res.status(409).send({
-                error: "Ingrese Id Ficha Tecnica",
-      })
-    } else {
     db.query(`CALL sp_DetalleFichaTecnica('${idFT}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
@@ -72,7 +65,7 @@ module.exports = {
         });
       }
     });
-  }
+  
 },
 
 
