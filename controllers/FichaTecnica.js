@@ -4,14 +4,15 @@ module.exports = {
 
 //Crea Ficha Tecnica
   createFichaTecnica: (req, res) => {
+    const FichaTecnica = req.body.FichaT;
+    const IdUsuarioCreador = req.body.CreadoPor;
     const IdMir = req.body.IdMir;
     const IdMa = req.body.IdMa;
-    const FichaTecnica = req.body.FichaTecnica ;
-    const IdUsuarioCreador = req.body.CreadoPor;
     const Id = req.body.Id;
+    const Estado = req.body.Estado;
 
     
-      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}' )`, (err, result) => {
+      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}' )`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -39,8 +40,6 @@ module.exports = {
 //detalle ficha tecnica
   getFichaTecnicaDetail: (req, res) => {
     const idFT = req.body.IdFichaTecnica;
-
-
     db.query(`CALL sp_DetalleFichaTecnica('${idFT}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
@@ -73,7 +72,6 @@ getListaFichaTecnica: (req, res) => {
       const IdInstitucion = req.query.IdInstitucion;
 
       db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
-        
 
         if (err) {
           return res.status(500).send({
