@@ -150,19 +150,15 @@ module.exports = {
     const IdMir = req.body.IdMir;
     const Coment = req.body.Coment;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const MIR_MA = req.body.MIR_MA;
 
-    if (Coment == null || /^[\s]*$/.test(Coment)) {
-      return res.status(409).send({
-        error: "Ingrese Coment",
-      });
-    } 
 
     if (IdMir == null || /^[\s]*$/.test(IdMir)) {
       return res.status(409).send({
         error: "Ingrese IdMir",
       });
     } else {
-      db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${IdUsuarioCreador}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${IdUsuarioCreador}', '${MIR_MA}')`,  (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
