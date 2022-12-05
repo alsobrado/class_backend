@@ -37,7 +37,7 @@ const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstitucio
 const { crearNotificacion, getNotificaciones, borraNotificacion, getNotificacionesEnviadas } = require("../controllers/Notificaciones.js");
 const { getMIRId, createMIR, getMIRInfo, deleteMir, createCommentMIR, getComentMir } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
-const { createUnidaesAdministrativas, createUnidadesAdministrativas, getUnidadesAdminDetail, getUnidadesAdminInfo, modifyUnidadAdmin, deleteUnidadAdmin } = require("../controllers/UnidadesAdministrativas.js");
+const { createUnidaesAdministrativas, createUnidadesAdministrativas, getUnidadesAdminDetail, getUnidadesAdminInfo, modifyUnidadAdmin, deleteUnidadAdmin, getUnidadesXInstitucion } = require("../controllers/UnidadesAdministrativas.js");
 const { createProgramaInstitucion, deleteProgramaInstitucion, getProgramasInstitucionesInfo } = require("../controllers/ProgramaInstituciones.js");
 const { createInstitucionUnidad, deleteInstitucionUnidad, getInstitucionesUnidad, getInstitucionesUnidadDetail } = require("../controllers/InstitucionUnidades.js");
 
@@ -678,6 +678,10 @@ router.put("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
 router.delete("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
   deleteUnidadAdmin(req, res);
 });
+
+router.get("/listadoUnidadesInst", verifyToken.verifyJWT, (req, res) => {
+  getUnidadesXInstitucion(req, res);
+})
 
 
 // Programas institucuion

@@ -11,28 +11,31 @@ module.exports = {
         error: "Ingrese Unidad",
       });
     } else {
-      db.query(`CALL sp_AgregarUnidadAdmin('${Unidad}', '${IdUsuarioCreador}')`, (err, result) => {
-        if (err) {
-          return res.status(500).send({
-            error: "Error",
-          });
-        }
-        if (result.length) {
-          const data = result[0][0];
-          if (data.error) {
-            return res.status(409).send({
-              result: data,
+      db.query(
+        `CALL sp_AgregarUnidadAdmin('${Unidad}', '${IdUsuarioCreador}')`,
+        (err, result) => {
+          if (err) {
+            return res.status(500).send({
+              error: "Error",
             });
           }
-          return res.status(200).send({
-            data,
-          });
-        } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
-          });
+          if (result.length) {
+            const data = result[0][0];
+            if (data.error) {
+              return res.status(409).send({
+                result: data,
+              });
+            }
+            return res.status(200).send({
+              data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
         }
-      });
+      );
     }
   },
 
@@ -61,6 +64,32 @@ module.exports = {
         });
       }
     });
+  },
+
+  //LISTADO X Institucion
+  getUnidadesXInstitucion: (req, res) => {
+    const Institucion = req.query.Institucion;
+    db.query(
+      `CALL sp_ListadoUnidadesXInstitucion('${Institucion}')`,
+      (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+
+        if (result.length) {
+          const data = result[0];
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      }
+    );
   },
 
   //LISTADO COMPLETO
@@ -96,7 +125,7 @@ module.exports = {
         error: "Ingrese Id",
       });
     }
-    
+
     if (NuevaUnidad == null || /^[\s]*$/.test(NuevaUnidad)) {
       return res.status(409).send({
         error: "Ingrese Nueva Unidad Adminstrativa",
