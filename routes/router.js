@@ -43,6 +43,7 @@ const { createInstitucionUnidad, deleteInstitucionUnidad, getInstitucionesUnidad
 const { consultaTutorialBox, creaTutorialBox } = require("../controllers/TutorialBox.js");
 const { createMetaAnual, getListaMetaAnual, getMetaAnualDetail, deleteMetaAnual } = require("../controllers/MetaAnual.js");
 const { getListaFichaTecnica, createFichaTecnica, getFichaTecnicaDetail } = require("../controllers/FichaTecnica.js");
+const { getRFC } = require("../controllers/firma.js");
 
 //Roles
 router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
@@ -769,5 +770,6 @@ router.post("/create-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
 router.get("/Detalle-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
   getFichaTecnicaDetail(req, res);
 });
+
 
 module.exports = router;

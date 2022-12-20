@@ -11,8 +11,10 @@ module.exports = {
     const Id = req.body.Id;
     const Estado = req.body.Estado;
 
-      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}' )`, (err, result) => {
 
+      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}' )`, (err, result) => {
+        console.log(err);
+        console.log(result);
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -20,11 +22,6 @@ module.exports = {
         }
         if (result.length) {
           const data = result[0][0];
-          if (data.error) {
-            return res.status(409).send({
-              result: data,
-            });
-          }
           return res.status(200).send({
             data,
           });
