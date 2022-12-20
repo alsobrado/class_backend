@@ -34,7 +34,6 @@ module.exports = {
 
     getCorreo().then((r) => {
       CorreoElectronico = r;
-
       var mailOptions = {
         from: process.env.SIEDNL_B_APP_EMAIL_USER,
         to: CorreoElectronico,
@@ -77,4 +76,6 @@ module.exports = {
       });
     });
   },
+
+  enviarCorreo: {},
 };
