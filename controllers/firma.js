@@ -6,8 +6,6 @@ module.exports = {
   getRFC: (req, res) => {
     const IdUsuario = req.body.IdUsuario;
     db.query(`CALL DocCentral.sp_ObtenRfc('${IdUsuario}')`, (err, result) => {
-      console.log(err);
-      console.log(result);
       if (err) {
         return res.status(500).send({
           error: "Error",

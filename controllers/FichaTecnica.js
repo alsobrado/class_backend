@@ -13,8 +13,6 @@ module.exports = {
 
 
       db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}' )`, (err, result) => {
-        console.log(err);
-        console.log(result);
         if (err) {
           return res.status(500).send({
             error: "Error",
