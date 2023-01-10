@@ -118,13 +118,11 @@ module.exports = {
     const IdUsuarioCentral = req.body.IdUsuarioCentral;
     const IdInstitucion = req.body.IdInstitucion;
     const Cargo = req.body.Cargo;
-    const Telefono = req.body.Telefono;
-    const Celular = req.body.Celular;
-    const CreadoPor = req.body.CreadoPor;
     const IdRol = req.body.IdRol;
+    const CreadoPor = req.body.CreadoPor;
 
     db.query(
-      `CALL sp_AgregarUsuario('${IdUsuarioCentral}','${IdInstitucion}','${Cargo}','${Telefono}','${Celular}','${CreadoPor}', '${IdRol}')`,
+      `CALL sp_AgregarUsuario('${IdUsuarioCentral}','${IdInstitucion}','${Cargo}', '${IdRol}','${CreadoPor}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
