@@ -6,13 +6,13 @@ module.exports = {
     const Institucion = req.query.Institucion;
     if (Institucion == null || /^[\s]*$/.test(Institucion)) {
       return res.status(409).send({
-        error: "Ingrese Id Usuario",
+        error: "Ingrese una Institucion",
       });
     }
 
     if (IdUsuario == null || /^[\s]*$/.test(IdUsuario)) {
       return res.status(409).send({
-        error: "Ingrese Id Institucion",
+        error: "Ingrese Id Usuario",
       });
     }else {
       db.query(`CALL sp_UsuariosXInstitucion('${IdUsuario}', '${Institucion}')`,
