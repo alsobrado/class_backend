@@ -1,27 +1,153 @@
 const express = require("express");
-const { createAnioFiscal, getAnioFiscalDetail, modifyAnioFiscal, getAnioFiscalInfo, deleteAnioFiscal } = require("../controllers/AniosFiscales.js");
+const {
+  createAnioFiscal,
+  getAnioFiscalDetail,
+  modifyAnioFiscal,
+  getAnioFiscalInfo,
+  deleteAnioFiscal,
+} = require("../controllers/AniosFiscales.js");
 const router = express.Router();
 const verifyToken = require("../controllers/auth/verifyToken.js");
-const { createBeneficiario, getBeneficiarioDetail, modifyBeneficiario, getBeneficiarioInfo, deleteBeneficiario } = require("../controllers/Beneficiarios.js");
-const { createClasificacionProgramatica, getClasificacionProgramaticaDetail, modifyClasificacionProgramatica, getClasificacionProgramaticaInfo, deleteClasificacionProgramatica } = require("../controllers/ClasificacionesProgramaticas.js");
-const { createDimensionDelIndicador, getDimensionDelIndicadorInfo, getDimensionDelIndicadorDetail, modifyDimensionDelIndicador, deleteDimensionDelIndicador } = require("../controllers/DimensionesDelIndicador.js");
-const { createEje, getEjeInfo, getEjeDetail, modifyEje, deleteEje } = require("../controllers/Ejes.js");
-const { createEjePND, getEjePNDInfo, getEjePNDDetail, modifyEjePND, deleteEjePND } = require("../controllers/EjesPND.js");
-const { createEstrategia, getEstrategiaInfo, getEstrategiaDetail, modifyEstrategia, deleteEstrategia } = require("../controllers/Estrategias.js");
-const { createFechaDeCaptura, getFechaDeCapturaInfo, getFechaDeCapturaDetail, modifyFechaDeCaptura, deleteFechaDeCaptura } = require("../controllers/FechasDeCaptura.js");
-const { createFormula, getFormulaInfo, getFormulaDetail, modifyFormula, deleteFormula } = require("../controllers/Formulas.js");
-const { createFrecuencia, getFrecuenciaInfo, getFrecuenciaDetail, modifyFrecuencia, deleteFrecuencia } = require("../controllers/Frecuencias");
-const { createInstitucion, getInstitucionInfo, getInstitucionDetail, modifyInstitucion, deleteInstitucion } = require("../controllers/Instituciones");
-const { createLineaDeAccion, getLineaDeAccionInfo, getLineaDeAccionDetail, modifyLineaDeAccion, deleteLineaDeAccion } = require("../controllers/LineasDeAccion.js");
-const { createMetaODS, getMetaODSInfo, getMetaODSDetail, modifyMetaODS, deleteMetaODS } = require("../controllers/MetasODS.js");
-const { createModalidad, getModalidadInfo, getModalidadDetail, modifyModalidad, deleteModalidad } = require("../controllers/Modalidades.js");
-const { createObjetivo, getObjetivoInfo, getObjetivoDetail, modifyObjetivo, deleteObjetivo } = require("../controllers/Objetivos.js");
-const { createObjetivoDS, getObjetivoDSInfo, getObjetivoDSDetail, modifyObjetivoDS, deleteObjetivoDS } = require("../controllers/ObjetivosDS.js");
-const { createObjetivoPEENL, getObjetivoPEENLInfo, getObjetivoPEENLDetail, modifyObjetivoPEENL, deleteObjetivoPEENL } = require("../controllers/ObjetivosPEENL.js");
-const { createTematica, getTematicaInfo, getTematicaDetail, modifyTematica, deleteTematica } = require("../controllers/Tematicas.js");
-const { getTiposDeFormulaInfo, getTipoDeFormulaDetail, modifyTipoDeFormula, deleteTipoDeFormula, createTipoDeFormula } = require("../controllers/TiposDeFormula.js");
-const { createTipoDeIndicador, getTiposDeIndicadorInfo, getTipoDeIndicadorDetail, modifyTipoDeIndicador, deleteTipoDeIndicador } = require("../controllers/TiposDeIndicador.js");
-const { createUnidadDeMedida, getUnidadesDeMedidaInfo, getUnidadDeMedidaDetail, deleteUnidadDeMedida, modifyUnidadDeMedida } = require("../controllers/UnidadDeMedida.js");
+const {
+  createBeneficiario,
+  getBeneficiarioDetail,
+  modifyBeneficiario,
+  getBeneficiarioInfo,
+  deleteBeneficiario,
+} = require("../controllers/Beneficiarios.js");
+const {
+  createClasificacionProgramatica,
+  getClasificacionProgramaticaDetail,
+  modifyClasificacionProgramatica,
+  getClasificacionProgramaticaInfo,
+  deleteClasificacionProgramatica,
+} = require("../controllers/ClasificacionesProgramaticas.js");
+const {
+  createDimensionDelIndicador,
+  getDimensionDelIndicadorInfo,
+  getDimensionDelIndicadorDetail,
+  modifyDimensionDelIndicador,
+  deleteDimensionDelIndicador,
+} = require("../controllers/DimensionesDelIndicador.js");
+const {
+  createEje,
+  getEjeInfo,
+  getEjeDetail,
+  modifyEje,
+  deleteEje,
+} = require("../controllers/Ejes.js");
+const {
+  createEjePND,
+  getEjePNDInfo,
+  getEjePNDDetail,
+  modifyEjePND,
+  deleteEjePND,
+} = require("../controllers/EjesPND.js");
+const {
+  createEstrategia,
+  getEstrategiaInfo,
+  getEstrategiaDetail,
+  modifyEstrategia,
+  deleteEstrategia,
+} = require("../controllers/Estrategias.js");
+const {
+  createFechaDeCaptura,
+  getFechaDeCapturaInfo,
+  getFechaDeCapturaDetail,
+  modifyFechaDeCaptura,
+  deleteFechaDeCaptura,
+} = require("../controllers/FechasDeCaptura.js");
+const {
+  createFormula,
+  getFormulaInfo,
+  getFormulaDetail,
+  modifyFormula,
+  deleteFormula,
+} = require("../controllers/Formulas.js");
+const {
+  createFrecuencia,
+  getFrecuenciaInfo,
+  getFrecuenciaDetail,
+  modifyFrecuencia,
+  deleteFrecuencia,
+} = require("../controllers/Frecuencias");
+const {
+  createInstitucion,
+  getInstitucionInfo,
+  getInstitucionDetail,
+  modifyInstitucion,
+  deleteInstitucion,
+} = require("../controllers/Instituciones");
+const {
+  createLineaDeAccion,
+  getLineaDeAccionInfo,
+  getLineaDeAccionDetail,
+  modifyLineaDeAccion,
+  deleteLineaDeAccion,
+} = require("../controllers/LineasDeAccion.js");
+const {
+  createMetaODS,
+  getMetaODSInfo,
+  getMetaODSDetail,
+  modifyMetaODS,
+  deleteMetaODS,
+} = require("../controllers/MetasODS.js");
+const {
+  createModalidad,
+  getModalidadInfo,
+  getModalidadDetail,
+  modifyModalidad,
+  deleteModalidad,
+} = require("../controllers/Modalidades.js");
+const {
+  createObjetivo,
+  getObjetivoInfo,
+  getObjetivoDetail,
+  modifyObjetivo,
+  deleteObjetivo,
+} = require("../controllers/Objetivos.js");
+const {
+  createObjetivoDS,
+  getObjetivoDSInfo,
+  getObjetivoDSDetail,
+  modifyObjetivoDS,
+  deleteObjetivoDS,
+} = require("../controllers/ObjetivosDS.js");
+const {
+  createObjetivoPEENL,
+  getObjetivoPEENLInfo,
+  getObjetivoPEENLDetail,
+  modifyObjetivoPEENL,
+  deleteObjetivoPEENL,
+} = require("../controllers/ObjetivosPEENL.js");
+const {
+  createTematica,
+  getTematicaInfo,
+  getTematicaDetail,
+  modifyTematica,
+  deleteTematica,
+} = require("../controllers/Tematicas.js");
+const {
+  getTiposDeFormulaInfo,
+  getTipoDeFormulaDetail,
+  modifyTipoDeFormula,
+  deleteTipoDeFormula,
+  createTipoDeFormula,
+} = require("../controllers/TiposDeFormula.js");
+const {
+  createTipoDeIndicador,
+  getTiposDeIndicadorInfo,
+  getTipoDeIndicadorDetail,
+  modifyTipoDeIndicador,
+  deleteTipoDeIndicador,
+} = require("../controllers/TiposDeIndicador.js");
+const {
+  createUnidadDeMedida,
+  getUnidadesDeMedidaInfo,
+  getUnidadDeMedidaDetail,
+  deleteUnidadDeMedida,
+  modifyUnidadDeMedida,
+} = require("../controllers/UnidadDeMedida.js");
 const {
   getRolDetail,
   getRolInfo,
@@ -29,24 +155,94 @@ const {
   createRol,
   modifyRol,
 } = require("../controllers/Roles.js");
-const { getDetallesUsuario, getListadoUsuarios, existeUsuario, registrarUsuario, deleteUsuario, modificaUsuario, updateRegistroDeSesion } = require("../controllers/Usuarios.js");
-const {getProgramagrasPresupuestariosInfo, createProgramagraPresupuestario, getProgramagraPresupuestarioDetail, modifyProgramaPresupuestario, deleteProgramaPresupuestario, getProgramaInstitucionDetail} = require("../controllers/ProgramasPresupuestarios");
-const { getPEDDetail, getPEDInfo, createPED, deletePED, getPEDColumns } = require("../controllers/PEDs.js");
-const { deleteCatalogos, modifyCatalogos, createCatalogos } = require("../controllers/Catalogos.js");
-const { vincularUsuarioInsitucion, deleteUsuarioInsitucion, getUsuarioInstituciones, usuarioXInstitucion } = require("../controllers/UsuarioInstitucion.js");
-const { crearNotificacion, getNotificaciones, borraNotificacion, getNotificacionesEnviadas } = require("../controllers/Notificaciones.js");
-const { getMIRId, createMIR, getMIRInfo, deleteMir, createCommentMIR, getComentMir } = require("../controllers/MIR.js");
+const {
+  getDetallesUsuario,
+  getListadoUsuarios,
+  existeUsuario,
+  registrarUsuario,
+  deleteUsuario,
+  modificaUsuario,
+  updateRegistroDeSesion,
+} = require("../controllers/Usuarios.js");
+const {
+  getProgramagrasPresupuestariosInfo,
+  createProgramagraPresupuestario,
+  getProgramagraPresupuestarioDetail,
+  modifyProgramaPresupuestario,
+  deleteProgramaPresupuestario,
+  getProgramaInstitucionDetail,
+} = require("../controllers/ProgramasPresupuestarios");
+const {
+  getPEDDetail,
+  getPEDInfo,
+  createPED,
+  deletePED,
+  getPEDColumns,
+} = require("../controllers/PEDs.js");
+const {
+  deleteCatalogos,
+  modifyCatalogos,
+  createCatalogos,
+} = require("../controllers/Catalogos.js");
+const {
+  vincularUsuarioInsitucion,
+  deleteUsuarioInsitucion,
+  getUsuarioInstituciones,
+  usuarioXInstitucion,
+} = require("../controllers/UsuarioInstitucion.js");
+const {
+  crearNotificacion,
+  getNotificaciones,
+  borraNotificacion,
+  getNotificacionesEnviadas,
+} = require("../controllers/Notificaciones.js");
+const {
+  getMIRId,
+  createMIR,
+  getMIRInfo,
+  deleteMir,
+  createCommentMIR,
+  getComentMir,
+} = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
-const { createUnidaesAdministrativas, createUnidadesAdministrativas, getUnidadesAdminDetail, getUnidadesAdminInfo, modifyUnidadAdmin, deleteUnidadAdmin, getUnidadesXInstitucion } = require("../controllers/UnidadesAdministrativas.js");
-const { createProgramaInstitucion, deleteProgramaInstitucion, getProgramasInstitucionesInfo } = require("../controllers/ProgramaInstituciones.js");
-const { createInstitucionUnidad, deleteInstitucionUnidad, getInstitucionesUnidad, getInstitucionesUnidadDetail } = require("../controllers/InstitucionUnidades.js");
-const { consultaTutorialBox, creaTutorialBox } = require("../controllers/TutorialBox.js");
-const { createMetaAnual, getListaMetaAnual, getMetaAnualDetail, deleteMetaAnual } = require("../controllers/MetaAnual.js");
-const { getListaFichaTecnica, createFichaTecnica, getFichaTecnicaDetail } = require("../controllers/FichaTecnica.js");
-const { getRFC } = require("../controllers/firma.js");
+const {
+  createUnidaesAdministrativas,
+  createUnidadesAdministrativas,
+  getUnidadesAdminDetail,
+  getUnidadesAdminInfo,
+  modifyUnidadAdmin,
+  deleteUnidadAdmin,
+  getUnidadesXInstitucion,
+} = require("../controllers/UnidadesAdministrativas.js");
+const {
+  createProgramaInstitucion,
+  deleteProgramaInstitucion,
+  getProgramasInstitucionesInfo,
+} = require("../controllers/ProgramaInstituciones.js");
+const {
+  createInstitucionUnidad,
+  deleteInstitucionUnidad,
+  getInstitucionesUnidad,
+  getInstitucionesUnidadDetail,
+} = require("../controllers/InstitucionUnidades.js");
+const {
+  consultaTutorialBox,
+  creaTutorialBox,
+} = require("../controllers/TutorialBox.js");
+const {
+  createMetaAnual,
+  getListaMetaAnual,
+  getMetaAnualDetail,
+  deleteMetaAnual,
+} = require("../controllers/MetaAnual.js");
+const {
+  getListaFichaTecnica,
+  createFichaTecnica,
+  getFichaTecnicaDetail,
+} = require("../controllers/FichaTecnica.js");
 
 //Roles
-router.post("/create-rol",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-rol", verifyToken.verifyJWT, (req, res, next) => {
   createRol(req, res);
 });
 
@@ -56,7 +252,6 @@ router.get("/rol-detail", verifyToken.verifyJWT, (req, res) => {
 
 router.put("/rol", verifyToken.verifyJWT, (req, res) => {
   modifyRol(req, res);
-  
 });
 
 router.get("/roles", verifyToken.verifyJWT, (req, res) => {
@@ -67,9 +262,8 @@ router.delete("/rol", verifyToken.verifyJWT, (req, res) => {
   deleteRol(req, res);
 });
 
-
 //Anios Fiscales
-router.post("/create-anioFiscal",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-anioFiscal", verifyToken.verifyJWT, (req, res, next) => {
   createAnioFiscal(req, res);
 });
 
@@ -90,7 +284,7 @@ router.delete("/anioFiscal", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Beneficiarios
-router.post("/create-beneficiario",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-beneficiario", verifyToken.verifyJWT, (req, res, next) => {
   createBeneficiario(req, res);
 });
 
@@ -111,38 +305,62 @@ router.delete("/beneficiario", verifyToken.verifyJWT, (req, res) => {
 });
 
 //ClasificacionesProgramaticas
-router.post("/create-clasificacionProgramatica",  verifyToken.verifyJWT, (req, res, next) => {
-  createClasificacionProgramatica(req, res);
-});
+router.post(
+  "/create-clasificacionProgramatica",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createClasificacionProgramatica(req, res);
+  }
+);
 
-router.get("/clasificacionesProgramaticas", verifyToken.verifyJWT, (req, res) => {
-  getClasificacionProgramaticaInfo(req, res);
-});
+router.get(
+  "/clasificacionesProgramaticas",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    getClasificacionProgramaticaInfo(req, res);
+  }
+);
 
-router.get("/clasificacionProgramatica-detail", verifyToken.verifyJWT, (req, res) => {
-  getClasificacionProgramaticaDetail(req, res);
-});
+router.get(
+  "/clasificacionProgramatica-detail",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    getClasificacionProgramaticaDetail(req, res);
+  }
+);
 
 router.put("/clasificacionProgramatica", verifyToken.verifyJWT, (req, res) => {
   modifyClasificacionProgramatica(req, res);
 });
 
-router.delete("/clasificacionProgramatica", verifyToken.verifyJWT, (req, res) => {
-  deleteClasificacionProgramatica(req, res);
-});
+router.delete(
+  "/clasificacionProgramatica",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    deleteClasificacionProgramatica(req, res);
+  }
+);
 
 //DimensionesDelIndicador
-router.post("/create-dimensionDelIndicador",  verifyToken.verifyJWT, (req, res, next) => {
-  createDimensionDelIndicador(req, res);
-});
+router.post(
+  "/create-dimensionDelIndicador",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createDimensionDelIndicador(req, res);
+  }
+);
 
 router.get("/dimensionesDelIndicador", verifyToken.verifyJWT, (req, res) => {
   getDimensionDelIndicadorInfo(req, res);
 });
 
-router.get("/dimensionDelIndicador-detail", verifyToken.verifyJWT, (req, res) => {
-  getDimensionDelIndicadorDetail(req, res);
-});
+router.get(
+  "/dimensionDelIndicador-detail",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    getDimensionDelIndicadorDetail(req, res);
+  }
+);
 
 router.put("/dimensionDelIndicador", verifyToken.verifyJWT, (req, res) => {
   modifyDimensionDelIndicador(req, res);
@@ -153,7 +371,7 @@ router.delete("/dimensionDelIndicador", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Ejes
-router.post("/create-eje",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-eje", verifyToken.verifyJWT, (req, res, next) => {
   createEje(req, res);
 });
 
@@ -174,7 +392,7 @@ router.delete("/eje", verifyToken.verifyJWT, (req, res) => {
 });
 
 //EjesPND
-router.post("/create-ejePND",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-ejePND", verifyToken.verifyJWT, (req, res, next) => {
   createEjePND(req, res);
 });
 
@@ -195,7 +413,7 @@ router.delete("/ejePND", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Estrategias
-router.post("/create-estrategia",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-estrategia", verifyToken.verifyJWT, (req, res, next) => {
   createEstrategia(req, res);
 });
 
@@ -216,9 +434,13 @@ router.delete("/estrategia", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Fechas de Caputra
-router.post("/create-fechaDeCaptura",  verifyToken.verifyJWT, (req, res, next) => {
-  createFechaDeCaptura(req, res);
-});
+router.post(
+  "/create-fechaDeCaptura",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createFechaDeCaptura(req, res);
+  }
+);
 
 router.get("/fechasDeCaptura", verifyToken.verifyJWT, (req, res) => {
   getFechaDeCapturaInfo(req, res);
@@ -237,7 +459,7 @@ router.delete("/fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Formula
-router.post("/create-formula",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-formula", verifyToken.verifyJWT, (req, res, next) => {
   createFormula(req, res);
 });
 
@@ -258,7 +480,7 @@ router.delete("/formula", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Frecuencia
-router.post("/create-frecuencia",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-frecuencia", verifyToken.verifyJWT, (req, res, next) => {
   createFrecuencia(req, res);
 });
 
@@ -279,7 +501,7 @@ router.delete("/frecuencia", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Instituciones
-router.post("/create-institucion",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-institucion", verifyToken.verifyJWT, (req, res, next) => {
   createInstitucion(req, res);
 });
 
@@ -300,9 +522,13 @@ router.delete("/institucion", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Lineas De Accion
-router.post("/create-lineaDeAccion",  verifyToken.verifyJWT, (req, res, next) => {
-  createLineaDeAccion(req, res);
-});
+router.post(
+  "/create-lineaDeAccion",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createLineaDeAccion(req, res);
+  }
+);
 
 router.get("/lineasDeAccion", verifyToken.verifyJWT, (req, res) => {
   getLineaDeAccionInfo(req, res);
@@ -321,7 +547,7 @@ router.delete("/lineaDeAccion", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Metas ODS
-router.post("/create-metaODS",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-metaODS", verifyToken.verifyJWT, (req, res, next) => {
   createMetaODS(req, res);
 });
 
@@ -342,7 +568,7 @@ router.delete("/metaODS", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Modalidad
-router.post("/create-modalidad",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-modalidad", verifyToken.verifyJWT, (req, res, next) => {
   createModalidad(req, res);
 });
 
@@ -363,7 +589,7 @@ router.delete("/modalidad", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Objetivos
-router.post("/create-objetivo",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-objetivo", verifyToken.verifyJWT, (req, res, next) => {
   createObjetivo(req, res);
 });
 
@@ -384,7 +610,7 @@ router.delete("/objetivo", verifyToken.verifyJWT, (req, res) => {
 });
 
 //ObjetivosDS
-router.post("/create-objetivoDS",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-objetivoDS", verifyToken.verifyJWT, (req, res, next) => {
   createObjetivoDS(req, res);
 });
 
@@ -405,9 +631,13 @@ router.delete("/objetivoDS", verifyToken.verifyJWT, (req, res) => {
 });
 
 //ObjetivosPEENL
-router.post("/create-objetivoPEENL",  verifyToken.verifyJWT, (req, res, next) => {
-  createObjetivoPEENL(req, res);
-});
+router.post(
+  "/create-objetivoPEENL",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createObjetivoPEENL(req, res);
+  }
+);
 
 router.get("/objetivosPEENL", verifyToken.verifyJWT, (req, res) => {
   getObjetivoPEENLInfo(req, res);
@@ -426,9 +656,13 @@ router.delete("/objetivoPEENL", verifyToken.verifyJWT, (req, res) => {
 });
 
 //UnidadesDeMedida
-router.post("/create-unidadDeMedida",  verifyToken.verifyJWT, (req, res, next) => {
-  createUnidadDeMedida(req, res);
-});
+router.post(
+  "/create-unidadDeMedida",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createUnidadDeMedida(req, res);
+  }
+);
 
 router.get("/unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
   getUnidadesDeMedidaInfo(req, res);
@@ -445,12 +679,14 @@ router.delete("/unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
   deleteUnidadDeMedida(req, res);
 });
 
-
-
 //TipoDeIndicador
-router.post("/create-tipoDeIndicador",  verifyToken.verifyJWT, (req, res, next) => {
-  createTipoDeIndicador(req, res);
-});
+router.post(
+  "/create-tipoDeIndicador",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createTipoDeIndicador(req, res);
+  }
+);
 
 router.get("/tipoDeIndicador", verifyToken.verifyJWT, (req, res) => {
   getTiposDeIndicadorInfo(req, res);
@@ -468,9 +704,13 @@ router.delete("/tipoDeIndicador", verifyToken.verifyJWT, (req, res) => {
 });
 
 //TipoDeFormula
-router.post("/create-tipoDeFormula",  verifyToken.verifyJWT, (req, res, next) => {
-  createTipoDeFormula(req, res);
-});
+router.post(
+  "/create-tipoDeFormula",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createTipoDeFormula(req, res);
+  }
+);
 
 router.get("/tipoDeFormula", verifyToken.verifyJWT, (req, res) => {
   getTiposDeFormulaInfo(req, res);
@@ -488,7 +728,7 @@ router.delete("/tipoDeFormula", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Tematica
-router.post("/create-tematica",  verifyToken.verifyJWT, (req, res, next) => {
+router.post("/create-tematica", verifyToken.verifyJWT, (req, res, next) => {
   createTematica(req, res);
 });
 
@@ -508,9 +748,13 @@ router.delete("/tematica", verifyToken.verifyJWT, (req, res) => {
 });
 
 //ProgramasPresupuestarios
-router.post("/create-programaPresupuestario",  verifyToken.verifyJWT, (req, res, next) => {
-  createProgramagraPresupuestario(req, res);
-});
+router.post(
+  "/create-programaPresupuestario",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createProgramagraPresupuestario(req, res);
+  }
+);
 
 router.get("/programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
   getProgramagrasPresupuestariosInfo(req, res);
@@ -520,9 +764,13 @@ router.get("/programaInstitucion", verifyToken.verifyJWT, (req, res) => {
   getProgramaInstitucionDetail(req, res);
 });
 
-router.get("/programaPresupuestario-detail", verifyToken.verifyJWT, (req, res) => {
-  getProgramagraPresupuestarioDetail(req, res);
-});
+router.get(
+  "/programaPresupuestario-detail",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    getProgramagraPresupuestarioDetail(req, res);
+  }
+);
 
 router.put("/programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
   modifyProgramaPresupuestario(req, res);
@@ -589,7 +837,7 @@ router.delete("/deletePED", verifyToken.verifyJWT, (req, res) => {
 router.post("/create-catalogos", verifyToken.verifyJWT, (req, res) => {
   createCatalogos(req, res);
 });
-  router.put("/catalogos", verifyToken.verifyJWT, (req, res) => {
+router.put("/catalogos", verifyToken.verifyJWT, (req, res) => {
   modifyCatalogos(req, res);
 });
 
@@ -598,9 +846,13 @@ router.delete("/catalogos", verifyToken.verifyJWT, (req, res) => {
 });
 
 //UsuarioInstitucion
-router.post("/vincular-usuarioInsitucion", verifyToken.verifyJWT, (req, res) => {
-  vincularUsuarioInsitucion(req, res);
-});
+router.post(
+  "/vincular-usuarioInsitucion",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    vincularUsuarioInsitucion(req, res);
+  }
+);
 router.delete("/usuarioInsitucion", verifyToken.verifyJWT, (req, res) => {
   deleteUsuarioInsitucion(req, res);
 });
@@ -612,8 +864,6 @@ router.get("/usuarioInsitucion", verifyToken.verifyJWT, (req, res) => {
 router.get("/usuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
   usuarioXInstitucion(req, res);
 });
-
-
 
 //Notificaciones
 
@@ -633,7 +883,7 @@ router.post("/notif-enviadas", verifyToken.verifyJWT, (req, res) => {
   getNotificacionesEnviadas(req, res);
 });
 
-//MIR 
+//MIR
 router.get("/mir-id", verifyToken.verifyJWT, (req, res) => {
   getMIRId(req, res);
 });
@@ -646,11 +896,11 @@ router.post("/create-mir", verifyToken.verifyJWT, (req, res) => {
   createMIR(req, res);
 });
 
-router.delete("/delete-mir",verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-mir", verifyToken.verifyJWT, (req, res) => {
   deleteMir(req, res);
 });
 
-router.post("/send-email",verifyToken.verifyJWT, (req, res) => {
+router.post("/send-email", verifyToken.verifyJWT, (req, res) => {
   sendEmail(req, res);
 });
 
@@ -684,9 +934,13 @@ router.delete("/Delete-MetaAnual", verifyToken.verifyJWT, (req, res) => {
 // Tu carpeta
 
 //Unidades Administrativas
-router.post("/create-unidadAdministrativa", verifyToken.verifyJWT, (req, res) => {
-  createUnidadesAdministrativas(req, res);
-});
+router.post(
+  "/create-unidadAdministrativa",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    createUnidadesAdministrativas(req, res);
+  }
+);
 
 router.get("/unidadAdmin-detail", verifyToken.verifyJWT, (req, res) => {
   getUnidadesAdminDetail(req, res);
@@ -696,11 +950,9 @@ router.get("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
   getUnidadesAdminInfo(req, res);
 });
 
-
 router.put("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
   modifyUnidadAdmin(req, res);
 });
-
 
 router.delete("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
   deleteUnidadAdmin(req, res);
@@ -708,35 +960,34 @@ router.delete("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
 
 router.get("/listadoUnidadesInst", verifyToken.verifyJWT, (req, res) => {
   getUnidadesXInstitucion(req, res);
-})
-
-
-// Programas institucuion
-router.post("/create-programaInstitucion", verifyToken.verifyJWT, (req, res) => {
-  createProgramaInstitucion(req, res);
 });
 
-
+// Programas institucuion
+router.post(
+  "/create-programaInstitucion",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    createProgramaInstitucion(req, res);
+  }
+);
 
 router.get("/programasInstituciones", verifyToken.verifyJWT, (req, res) => {
   getProgramasInstitucionesInfo(req, res);
 });
 
-
-
-
-router.delete("/deleteProgramaInstitucion", verifyToken.verifyJWT, (req, res) => {
-  deleteProgramaInstitucion(req, res);
-});
-
+router.delete(
+  "/deleteProgramaInstitucion",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    deleteProgramaInstitucion(req, res);
+  }
+);
 
 //Institucion Unidad
 
 router.post("/create-institucionUnidad", verifyToken.verifyJWT, (req, res) => {
   createInstitucionUnidad(req, res);
 });
-
-
 
 router.get("/institucionesUnidad", verifyToken.verifyJWT, (req, res) => {
   getInstitucionesUnidad(req, res);
@@ -746,10 +997,13 @@ router.get("/institucionesUnidad-detail", verifyToken.verifyJWT, (req, res) => {
   getInstitucionesUnidadDetail(req, res);
 });
 
-
-router.delete("/delete-institucionUnidad", verifyToken.verifyJWT, (req, res) => {
-  deleteInstitucionUnidad(req, res);
-});
+router.delete(
+  "/delete-institucionUnidad",
+  verifyToken.verifyJWT,
+  (req, res) => {
+    deleteInstitucionUnidad(req, res);
+  }
+);
 
 //Tutorial Box
 router.get("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
@@ -759,7 +1013,6 @@ router.get("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
 router.post("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
   creaTutorialBox(req, res);
 });
-
 
 //Ficha Tecnica
 router.get("/Lista-Ficha-tecnica", verifyToken.verifyJWT, (req, res) => {
@@ -774,6 +1027,5 @@ router.post("/create-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
 router.get("/Detalle-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
   getFichaTecnicaDetail(req, res);
 });
-
 
 module.exports = router;
