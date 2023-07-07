@@ -867,7 +867,7 @@ router.get("/usuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
 
 //Notificaciones
 
-router.post("/create-notif", verifyToken.verifyJWT, (req, res) => {
+router.post("/create-notif",  (req, res) => {
   crearNotificacion(req, res);
 });
 
