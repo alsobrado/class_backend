@@ -13,6 +13,7 @@
                 "SIEDNL_B_APP_PORT": "8000",
                 "SIEDNL_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE433",
                 "SIEDNL_B_APP_TOKEN_HEADER_KEY": "authorization",
+                "SRPU_B_APP_REFRESH_TOKEN_KEY": "4ebd020883285d698c44ec50939c8567",
                 "SIEDNL_B_APP_EMAIL_USER": "noreply.cecapmex@gmail.com",
                 "SIEDNL_B_APP_EMAIL_PASSWORD": "hpffapcifkvkfuey"
             },
