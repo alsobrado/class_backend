@@ -9,7 +9,7 @@
                 "SIEDNL_B_APP_DB_HOST": "10.200.4.161",
                 "SIEDNL_B_APP_DB_USER": "root",
                 "SIEDNL_B_APP_DB_DATABASE": "SIEDNL",
-                "SIEDNL_B_APP_DB_PASSWORD": "Cg98Z6222",
+                "SIEDNL_B_APP_DB_PASSWORD": "xQRA0xBC87Gs",
                 "SIEDNL_B_APP_PORT": "3000",
                 "SIEDNL_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE568",
                 "SIEDNL_B_APP_TOKEN_HEADER_KEY": "authorization",
