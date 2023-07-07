@@ -28,10 +28,6 @@
                 "SIEDNL_B_APP_EMAIL_USER": "noreply.cecapmex@gmail.com",
                 "SIEDNL_B_APP_EMAIL_PASSWORD": "hpffapcifkvkfuey"
             }
-        },
-        {
-            "name": "Worker",
-            "script": "./worker.js"
         }
     ]
 }
