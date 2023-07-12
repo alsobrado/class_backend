@@ -189,6 +189,7 @@ const {
   deleteUsuarioInsitucion,
   getUsuarioInstituciones,
   usuarioXInstitucion,
+  usuarioXInstitucionCapturadorVerificador,
 } = require("../controllers/UsuarioInstitucion.js");
 const {
   crearNotificacion,
@@ -864,6 +865,13 @@ router.get("/usuarioInsitucion", verifyToken.verifyJWT, (req, res) => {
 router.get("/usuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
   usuarioXInstitucion(req, res);
 });
+
+router.get("/usuarioXInstitucionCapturadorVerificador",  (req, res) => {
+  usuarioXInstitucionCapturadorVerificador(req, res);
+});
+
+
+
 
 //Notificaciones
 
