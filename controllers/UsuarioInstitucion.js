@@ -186,7 +186,7 @@ module.exports = {
 
     if (IdUsuario == null || /^[\s]*$/.test(TipoUsuario)) {
       return res.status(409).send({
-        error: "Ingrese Id Usuario",
+        error: "Ingrese el Usuario",
       });
     }else {
       db.query(`CALL sp_UsuariosXInstitucion('${TipoUsuario}', '${Institucion}')`,
