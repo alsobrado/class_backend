@@ -174,5 +174,46 @@ module.exports = {
     });
     }
   },
+
+  tipoDeUsuarioXInstitucion: (req, res) => {
+    
+    const Institucion = req.body.Institucion;
+    const TipoUsuario = req.body.TipoUsuario;
+    console.log(req.body);
+    
+    if (TipoUsuario == null || /^[\s]*$/.test(TipoUsuario)) {
+    
+      return res.status(409).send({
+        error: "Ingrese el TipoUsuario",
+      });
+    }
+    if (Institucion == null || /^[\s]*$/.test(Institucion)) {
+      return res.status(409).send({
+        error: "Ingrese una Institucion",
+      })
+    }else {
+      db.query(`CALL sp_Institucion_capturador_verificador('${TipoUsuario}', '${Institucion}')`,
+        (err, result) => {
+          if (err) {
+            return res.status(500).send({
+              error: "Error",
+            });
+          }
+          if (result.length) {
+            const data = result[0];
+        
+            return res.status(200).send({
+              data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
+        }
+      );
+      }
+
+  },
     
     }
