@@ -866,8 +866,8 @@ router.get("/usuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
   usuarioXInstitucion(req, res);
 });
 
-router.get("/usuarioXInstitucionCapturadorVerificador",  (req, res) => {
-  usuarioXInstitucionCapturadorVerificador(req, res);
+router.get("/tipoDeUsuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
+  tipoDeUsuarioXInstitucion(req, res);
 });
 
 
