@@ -189,7 +189,7 @@ const {
   deleteUsuarioInsitucion,
   getUsuarioInstituciones,
   usuarioXInstitucion,
-  usuarioXInstitucionCapturadorVerificador,
+  tipoDeUsuarioXInstitucion,
 } = require("../controllers/UsuarioInstitucion.js");
 const {
   crearNotificacion,

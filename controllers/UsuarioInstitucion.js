@@ -177,8 +177,8 @@ module.exports = {
 
   tipoDeUsuarioXInstitucion: (req, res) => {
     
-    const Institucion = req.body.Institucion;
-    const TipoUsuario = req.body.TipoUsuario;
+    const Institucion = req.query.Institucion;
+    const TipoUsuario = req.query.TipoUsuario;
     console.log(req.body);
     
     if (TipoUsuario == null || /^[\s]*$/.test(TipoUsuario)) {
