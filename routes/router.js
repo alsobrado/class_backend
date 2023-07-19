@@ -241,6 +241,7 @@ const {
   createFichaTecnica,
   getFichaTecnicaDetail,
 } = require("../controllers/FichaTecnica.js");
+const { createRaffi, getRaffiDetail, getListaRaffi } = require("../controllers/Raffi.js");
 
 //Roles
 router.post("/create-rol", verifyToken.verifyJWT, (req, res, next) => {
@@ -1036,4 +1037,17 @@ router.get("/Detalle-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
   getFichaTecnicaDetail(req, res);
 });
 
+//Raffi
+router.get("/Lista-Raffi", verifyToken.verifyJWT, (req, res) => {
+  getListaRaffi(req, res);
+});
+
+router.post("/create-Raffi", verifyToken.verifyJWT, (req, res) => {
+  createRaffi(req, res);
+  //validar si esta autorizada o no
+});
+
+router.get("/Detalle-Raffi", verifyToken.verifyJWT, (req, res) => {
+  getRaffiDetail(req, res);
+});
 module.exports = router;

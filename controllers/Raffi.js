@@ -1,0 +1,91 @@
+const { now } = require("moment");
+const db = require("../config/db.js");
+
+module.exports = {
+
+//Crea Raffi
+createRaffi: (req, res) => {
+        const Raffi = req.body.Raffi;
+        const IdUsuarioCreador = req.body.CreadoPor;
+        const IdMir = req.body.IdMir;
+        const IdMa = req.body.IdMa;
+        const Id = req.body.Id;
+        const Estado = req.body.Estado;
+    
+    
+          db.query(`('${Raffi}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}' )`, (err, result) => {
+            if (err) {
+              return res.status(500).send({
+                error: "Error",
+              });
+            }
+            if (result.length) {
+              const data = result[0][0];
+              return res.status(200).send({
+                data,
+              });
+            } else {
+              return res.status(409).send({
+                error: "¡Sin Información!",
+              });
+            }
+          });
+        
+},
+
+//detalle ficha tecnica
+getRaffiDetail: (req, res) => {
+    const idRF = req.body.IdFichaTecnica;
+    db.query(`('${idRF}')`, (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0][0];
+        if (data.error) {
+          return res.status(409).send({
+            result: data,
+          });
+        }
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  
+},
+     
+//LISTADO COMPLETO
+getListaRaffi: (req, res) => {
+    const IdUsuario = req.query.IdUsuario;
+      const IdInstitucion = req.query.IdInstitucion;
+
+      db.query(`('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
+
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+  
+        if (result.length) {
+          const data = result[0];
+          return res.status(200).send({
+            data,
+          });
+        } else {
+            
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+  }
+
+}
