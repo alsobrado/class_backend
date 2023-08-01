@@ -1038,7 +1038,7 @@ router.get("/Detalle-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
 });
 
 //Raffi
-router.get("/Lista-Raffi", verifyToken.verifyJWT, (req, res) => {
+router.get("/lista-raffis",  (req, res) => {
   getListaRaffi(req, res);
 });
 

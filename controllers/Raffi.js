@@ -65,16 +65,17 @@ getRaffiDetail: (req, res) => {
 getListaRaffi: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
       const IdInstitucion = req.query.IdInstitucion;
-
-      db.query(`('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
+     const Rol =req.query.Rol
+     console.log(req.query);
+      db.query(`CALL sp_ListadoRAFFI('${IdUsuario}', '${IdInstitucion}' , '${Rol}')`, (err, result) => {
 
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
   
-        if (result.length) {
+        if (result.length ) {
           const data = result[0];
           return res.status(200).send({
             data,
