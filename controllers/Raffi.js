@@ -66,7 +66,7 @@ getListaRaffi: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
       const IdInstitucion = req.query.IdInstitucion;
      const Rol =req.query.Rol
-     console.log(req.query);
+     
       db.query(`CALL sp_ListadoRAFFI('${IdUsuario}', '${IdInstitucion}' , '${Rol}')`, (err, result) => {
 
         if (err) {
@@ -77,6 +77,7 @@ getListaRaffi: (req, res) => {
   
         if (result.length ) {
           const data = result[0];
+          console.log(data);
           return res.status(200).send({
             data,
           });
