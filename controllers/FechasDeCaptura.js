@@ -4,20 +4,30 @@ module.exports = {
   //CREAR
   createFechaDeCaptura: (req, res) => {
     const Descripcion = req.body.Descripcion;
-    const FechaDeCaptura = req.body.FechaDeCaptura;
+    const FechaCapturaInicio = req.body.FechaCapturaInicio;
+    const FechaCapturaFinal = req.body.FechaCapturaFinal;
+    const Modulo = req.body.Modulo;
     const IdUsuarioCreador = req.body.CreadoPor;
 
     if (Descripcion == null || /^[\s]*$/.test(Descripcion)) {
       return res.status(409).send({
         error: "Ingrese Descripcion",
       });
-    } else if (FechaDeCaptura == null || /^[\s]*$/.test(FechaDeCaptura)) {
+    } else if (FechaCapturaInicio == null || /^[\s]*$/.test(FechaCapturaInicio)) {
       return res.status(409).send({
-        error: "Ingrese FechaDeCaptura",
+        error: "Ingrese FechaCapturaInicio",
+      });
+    } else if (FechaCapturaFinal == null || /^[\s]*$/.test(FechaCapturaFinal)) {
+      return res.status(409).send({
+        error: "Ingrese FechaCapturaFinal",
+      });
+    } else if (Modulo == null || /^[\s]*$/.test(Modulo)) {
+      return res.status(409).send({
+        error: "Ingrese Modulo",
       });
     } else {
       db.query(
-        `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaDeCaptura}', '${IdUsuarioCreador}')`,
+        `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaCapturaInicio}', '${FechaCapturaFinal}','${Modulo}', '${IdUsuarioCreador}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -100,7 +110,9 @@ module.exports = {
   modifyFechaDeCaptura: (req, res) => {
     const NuevoDescripcion = req.body.NuevoDescripcion;
     const FechaDeCapturaId = req.body.IdFechaDeCaptura;
-    const NuevoFechaDeCaptura = req.body.NuevoFechaDeCaptura;
+    const NuevoFechaCapturaInicio = req.body.NuevoFechaCapturaInicio;
+    const NuevoFechaCapturaFinal = req.body.NuevoFechaCapturaFinal;
+    const NuevoModulo = req.body.NuevoModulo;
     const IdUsuarioModificador = req.body.ModificadoPor;
 
     if (FechaDeCapturaId == null || /^[\s]*$/.test(FechaDeCapturaId)) {
@@ -113,13 +125,21 @@ module.exports = {
       return res.status(409).send({
         error: "Ingrese Nuevo Descripcion",
       });
-    } else if (NuevoFechaDeCaptura == null || /^[\s]*$/.test(NuevoFechaDeCaptura)) {
+    } else if (NuevoFechaCapturaInicio == null || /^[\s]*$/.test(NuevoFechaCapturaInicio)) {
         return res.status(409).send({
-          error: "Ingrese Nuevo Fecha De Captura",
+          error: "Ingrese Nueva Fecha De Captura Inicial",
+        });
+      } else if (NuevoFechaCapturaFinal == null || /^[\s]*$/.test(NuevoFechaCapturaFinal)) {
+        return res.status(409).send({
+          error: "Ingrese Nueva Fecha De Captura Final",
+        });
+      } else if (NuevoModulo == null || /^[\s]*$/.test(NuevoModulo)) {
+        return res.status(409).send({
+          error: "Ingrese Nuevo Modulo",
         });
       } else {
       db.query(
-        `CALL sp_ModificaFechaDeCaptura('${FechaDeCapturaId}','${NuevoDescripcion}','${NuevoFechaDeCaptura}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaFechaDeCaptura('${FechaDeCapturaId}','${NuevoDescripcion}','${NuevoFechaCapturaInicio}','${NuevoFechaCapturaFinal}','${NuevoModulo}','${IdUsuarioModificador}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
