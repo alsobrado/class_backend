@@ -13,7 +13,7 @@ createRaffi: (req, res) => {
         const Estado = req.body.Estado;
     
     
-          db.query(`('${Raffi}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}' )`, (err, result) => {
+          db.query(`CALL sp_AgregarRAFFI('${Raffi}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}' )`, (err, result) => {
             if (err) {
               return res.status(500).send({
                 error: "Error",
@@ -31,6 +31,32 @@ createRaffi: (req, res) => {
             }
           });
         
+},
+
+modifyRaffi: (req, res) => {
+  const Raffi = req.body.Raffi;
+  const Id = req.body.Id;
+  const IdUsuarioModificador = req.body.ModificadoPor;
+
+
+    db.query(`CALL sp_ModificaRAFFI('${Id}','${Raffi}', '${IdUsuarioModificador}' )`, (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0][0];
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  
 },
 
 //detalle ficha tecnica
