@@ -455,7 +455,7 @@ router.delete("/estrategia", verifyToken.verifyJWT, (req, res) => {
 // #########################################################
 router.post(
   "/create-fechaDeCaptura",
-  verifyToken.verifyJWT,
+  //verifyToken.verifyJWT,
   (req, res, next) => {
     createFechaDeCaptura(req, res);
   }
