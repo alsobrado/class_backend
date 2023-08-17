@@ -52,7 +52,7 @@ module.exports = {
         }
 
         if (result.length) {
-          console.log(result[0]);
+          // console.log(result[0]);
           const data = result[0];
           return res.status(200).send({
             data,

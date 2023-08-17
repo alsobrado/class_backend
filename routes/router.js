@@ -56,6 +56,7 @@ const {
   getFechaDeCapturaDetail,
   modifyFechaDeCaptura,
   deleteFechaDeCaptura,
+  getValidacionFechaCapt,
 } = require("../controllers/FechasDeCaptura.js");
 const {
   createFormula,
@@ -475,6 +476,10 @@ router.put("/fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
 
 router.delete("/fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
   deleteFechaDeCaptura(req, res);
+});
+
+router.get("/valida-fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
+  getValidacionFechaCapt(req, res);
 });
 
 // ###############################################
@@ -1128,11 +1133,5 @@ router.put("/Raffi", verifyToken.verifyJWT, (req, res) => {
   modifyRaffi(req, res);
 });
 
-// #############################################
-// ########## Fechas captura ###################
-// #############################################
-router.get("/lista-raffis",  (req, res) => {
-  getListaRaffi(req, res);
-});
 
 module.exports = router;
