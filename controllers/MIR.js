@@ -12,8 +12,8 @@ module.exports = {
     const Anio = req.body.AnioFiscal;
     const Institucion = req.body.Institucion;
     const Programa = req.body.Programa;
-    const Tematica = req.body.Eje;
-    const Eje = req.body.Tematica;
+    const Tematica = req.body.Tematica;
+    const Eje = req.body.Eje;
     const IdMir = req.body.IdMir;
 
 

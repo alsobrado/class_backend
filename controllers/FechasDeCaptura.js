@@ -7,13 +7,16 @@ module.exports = {
     const FechaCapturaInicio = req.body.FechaCapturaInicio;
     const FechaCapturaFinal = req.body.FechaCapturaFinal;
     const Modulo = req.body.Modulo;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const IdUsuarioCreador = req.body.IdUsuarioCreador;
+
+    
 
     if (Descripcion == null || /^[\s]*$/.test(Descripcion)) {
       return res.status(409).send({
         error: "Ingrese Descripcion",
       });
     } else if (FechaCapturaInicio == null || /^[\s]*$/.test(FechaCapturaInicio)) {
+
       return res.status(409).send({
         error: "Ingrese FechaCapturaInicio",
       });
