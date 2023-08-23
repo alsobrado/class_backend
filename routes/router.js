@@ -166,6 +166,12 @@ const {
   updateRegistroDeSesion,
 } = require("../controllers/Usuarios.js");
 const {
+  createPAE,
+  getAniosPae,
+  getNumeroPae,
+  getListaPae,
+} = require("../controllers/PAE");
+const {
   getProgramagrasPresupuestariosInfo,
   createProgramagraPresupuestario,
   getProgramagraPresupuestarioDetail,
@@ -1133,5 +1139,25 @@ router.put("/Raffi", verifyToken.verifyJWT, (req, res) => {
   modifyRaffi(req, res);
 });
 
+
+// #############################################
+// ################### PAE #####################
+// #############################################
+
+router.post("/create-Pae", verifyToken.verifyJWT, (req, res) => {
+  createPAE(req, res);
+});
+
+router.get("/anio-pae", verifyToken.verifyJWT, (req, res) => {
+  getAniosPae(req, res);
+});
+
+router.get("/numero-pae", verifyToken.verifyJWT, (req, res) => {
+  getNumeroPae(req, res);
+});
+
+router.get("/lista-pae", verifyToken.verifyJWT, (req, res) => {
+  getListaPae(req, res);
+});
 
 module.exports = router;

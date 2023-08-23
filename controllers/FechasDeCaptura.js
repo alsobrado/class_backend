@@ -200,9 +200,8 @@ module.exports = {
 
   //Validación Fecha Captura
   getValidacionFechaCapt: (req, res) => {
-    const Rol = req.query.Rol;
-    const Modulo= req.query.Modulo;
-    
+    const Rol = req.body.Rol || req.query.Rol;
+    const Modulo= req.body.Modulo || req.query.Modulo;
     db.query(
       `CALL sp_ValidaFechaCaptura('${Rol}','${Modulo}')`,
       (err, result) => {
