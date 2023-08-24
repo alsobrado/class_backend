@@ -103,7 +103,7 @@ getListaRaffi: (req, res) => {
   
         if (result.length ) {
           const data = result[0];
-          console.log(data);
+         // console.log(data);
           return res.status(200).send({
             data,
           });

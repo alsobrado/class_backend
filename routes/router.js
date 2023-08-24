@@ -249,6 +249,7 @@ const {
   getFichaTecnicaDetail,
 } = require("../controllers/FichaTecnica.js");
 const { createRaffi, getRaffiDetail, getListaRaffi } = require("../controllers/Raffi.js");
+const { getListaActividadInstitucional } = require("../controllers/ActividadesInstitucionales.js");
 
 // #############################################
 // ################### Roles ###################
@@ -1159,5 +1160,14 @@ router.get("/numero-pae", verifyToken.verifyJWT, (req, res) => {
 router.get("/lista-pae", verifyToken.verifyJWT, (req, res) => {
   getListaPae(req, res);
 });
+
+// #############################################
+// ###### Actividad Institucional ##############
+// #############################################
+
+router.get("/lista-actividadesinstitucionales",  (req, res) => {
+  getListaActividadInstitucional(req, res);
+});
+
 
 module.exports = router;
