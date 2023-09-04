@@ -93,6 +93,7 @@ module.exports = {
     const ObjetivoDSId = req.body.IdObjetivoDS;
     const NuevoObjetivoDS = req.body.NuevoObjetivoDS;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (ObjetivoDSId == null || /^[\s]*$/.test(ObjetivoDSId)) {
       return res.status(409).send({
@@ -106,7 +107,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaObjetivoDS('${ObjetivoDSId}','${NuevoObjetivoDS}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaObjetivoDS('${ObjetivoDSId}','${NuevoObjetivoDS}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

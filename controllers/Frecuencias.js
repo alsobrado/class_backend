@@ -93,6 +93,7 @@ module.exports = {
     const FrecuenciaId = req.body.IdFrecuencia;
     const NuevoFrecuencia = req.body.NuevoFrecuencia;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (FrecuenciaId == null || /^[\s]*$/.test(FrecuenciaId)) {
       return res.status(409).send({
@@ -106,7 +107,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaFrecuencia('${FrecuenciaId}','${NuevoFrecuencia}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaFrecuencia('${FrecuenciaId}','${NuevoFrecuencia}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

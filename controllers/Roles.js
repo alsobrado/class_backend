@@ -90,6 +90,7 @@ module.exports = {
     const rolId = req.body.IdRol;
     const NuevoRol = req.body.NuevoRol;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    
 
     if (rolId == null || /^[\s]*$/.test(rolId)) {
       return res.status(409).send({

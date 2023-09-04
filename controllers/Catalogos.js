@@ -88,6 +88,7 @@ module.exports = {
     const Descripcion = req.body.NuevaDescripcion;
     const Tabla = req.body.Tabla;
     const IdModificadoPor = req.body.IdUser;
+    const Rol = req.body.Rol;
 
 
     if (Id == null || /^[\s]*$/.test(Id)) {
@@ -107,7 +108,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaPorCatalogo('${Id}','${Descripcion}','${Tabla}','${IdModificadoPor}')`,
+        `CALL sp_ModificaPorCatalogo('${Id}','${Descripcion}','${Tabla}','${IdModificadoPor}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

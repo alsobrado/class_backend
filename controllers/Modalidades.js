@@ -93,6 +93,7 @@ module.exports = {
     const ModalidadId = req.body.IdModalidad;
     const NuevoModalidad = req.body.NuevoModalidad;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (ModalidadId == null || /^[\s]*$/.test(ModalidadId)) {
       return res.status(409).send({
@@ -106,7 +107,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaModalidad('${ModalidadId}','${NuevoModalidad}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaModalidad('${ModalidadId}','${NuevoModalidad}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

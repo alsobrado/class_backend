@@ -92,6 +92,7 @@ module.exports = {
     const IdTipoDeIndicador = req.body.IdTipoDeIndicador;
     const NuevoTipoDeIndicador = req.body.NuevoTipoDeIndicador;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (IdTipoDeIndicador == null || /^[\s]*$/.test(IdTipoDeIndicador)) {
       return res.status(409).send({
@@ -105,7 +106,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaTipoDeIndicador('${IdTipoDeIndicador}','${NuevoTipoDeIndicador}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaTipoDeIndicador('${IdTipoDeIndicador}','${NuevoTipoDeIndicador}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

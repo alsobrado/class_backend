@@ -94,6 +94,7 @@ module.exports = {
     const AnioFiscalId = req.body.IdAnioFiscal;
     const NuevoAnioFiscal = req.body.NuevoAnioFiscal;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (AnioFiscalId == null || /^[\s]*$/.test(AnioFiscalId)) {
       return res.status(409).send({
@@ -107,7 +108,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaAnioFiscal('${AnioFiscalId}','${NuevoAnioFiscal}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaAnioFiscal('${AnioFiscalId}','${NuevoAnioFiscal}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

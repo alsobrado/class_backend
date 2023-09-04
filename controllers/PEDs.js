@@ -159,6 +159,7 @@ module.exports = {
     const pedId = req.body.IdPED;
     const NuevoPED = req.body.NuevoPED;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (pedId == null || /^[\s]*$/.test(pedId)) {
       return res.status(409).send({
@@ -172,7 +173,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaPED('${pedId}','${NuevoPED}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaPED('${pedId}','${NuevoPED}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

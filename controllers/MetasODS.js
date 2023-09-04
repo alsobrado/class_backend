@@ -93,6 +93,7 @@ module.exports = {
     const MetaODSId = req.body.IdMetaODS;
     const NuevoMetaODS = req.body.NuevoMetaODS;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (MetaODSId == null || /^[\s]*$/.test(MetaODSId)) {
       return res.status(409).send({
@@ -106,7 +107,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaMetaODS('${MetaODSId}','${NuevoMetaODS}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaMetaODS('${MetaODSId}','${NuevoMetaODS}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
