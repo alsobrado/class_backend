@@ -142,13 +142,14 @@ module.exports = {
     // DETALLE POR ID
     getUsuarioInstituciones: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
+    const Rol = req.body.Rol;
     
     if (IdUsuario == null || /^[\s]*$/.test(IdUsuario)) {
           return res.status(409).send({
             error: "Ingrese Id Usuario",
           });
         }else {
-    db.query(`CALL sp_DetalleUsuarioInstituciones('${IdUsuario}')`, (err, result) => {
+    db.query(`CALL sp_DetalleUsuarioInstituciones('${IdUsuario}','${Rol}')`, (err, result) => {
         if (err) {
             return res.status(500).send({
               error: "Error",
@@ -179,6 +180,7 @@ module.exports = {
     
     const Institucion = req.query.Institucion;
     const TipoUsuario = req.query.TipoUsuario;
+    const Rol = req.body.Rol;
     console.log(req.body);
     
     if (TipoUsuario == null || /^[\s]*$/.test(TipoUsuario)) {
@@ -192,7 +194,7 @@ module.exports = {
         error: "Ingrese una Institucion",
       })
     }else {
-      db.query(`CALL sp_Institucion_capturador_verificador('${TipoUsuario}', '${Institucion}')`,
+      db.query(`CALL sp_Institucion_capturador_verificador('${TipoUsuario}', '${Institucion}' , '${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

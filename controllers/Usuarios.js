@@ -4,7 +4,8 @@ module.exports = {
   // DETALLE POR ID
   getDetallesUsuario: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
-    db.query(`CALL sp_DetalleUsuario('${IdUsuario}')`, (err, result) => {
+    const Rol = req.body.Rol;
+    db.query(`CALL sp_DetalleUsuario('${IdUsuario}','${Rol}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",

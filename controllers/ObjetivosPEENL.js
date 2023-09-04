@@ -64,7 +64,8 @@ module.exports = {
   // DETALLE POR ID
   getObjetivoPEENLDetail: (req, res) => {
     const ObjetivoPEENLId = req.body.IdObjetivoPEENL;
-    db.query(`CALL sp_DetalleObjetivoPEENL('${ObjetivoPEENLId}')`, (err, result) => {
+    const Rol = req.body.Rol;
+    db.query(`CALL sp_DetalleObjetivoPEENL('${ObjetivoPEENLId}', '${Rol}' )`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",

@@ -204,8 +204,9 @@ module.exports = {
   deletePED: (req, res) => {
     const IdPED = req.body.Id;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
     db.query(
-      `CALL sp_EliminarPED('${IdPED}','${IdUsuarioModificador}')`,
+      `CALL sp_EliminarPED('${IdPED}','${IdUsuarioModificador}' ,'${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
