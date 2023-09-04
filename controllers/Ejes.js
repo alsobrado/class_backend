@@ -98,6 +98,7 @@ module.exports = {
     const EjeId = req.body.IdEje;
     const NuevoEje = req.body.NuevoEje;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (EjeId == null || /^[\s]*$/.test(EjeId)) {
       return res.status(409).send({
@@ -111,7 +112,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaEje('${EjeId}','${NuevoEje}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaEje('${EjeId}','${NuevoEje}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

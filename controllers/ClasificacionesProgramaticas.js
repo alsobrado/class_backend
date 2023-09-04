@@ -98,6 +98,7 @@ module.exports = {
     const ClasificacionProgramaticaId = req.body.IdClasificacionProgramatica;
     const NuevoClasificacionProgramatica = req.body.NuevoClasificacionProgramatica;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (ClasificacionProgramaticaId == null || /^[\s]*$/.test(ClasificacionProgramaticaId)) {
       return res.status(409).send({
@@ -111,7 +112,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaClasificacionProgramatica('${ClasificacionProgramaticaId}','${NuevoClasificacionProgramatica}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaClasificacionProgramatica('${ClasificacionProgramaticaId}','${NuevoClasificacionProgramatica}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

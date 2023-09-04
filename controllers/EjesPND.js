@@ -98,6 +98,8 @@ module.exports = {
     const EjePNDId = req.body.IdEjePND;
     const NuevoEjePND = req.body.NuevoEjePND;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
+
 
     if (EjePNDId == null || /^[\s]*$/.test(EjePNDId)) {
       return res.status(409).send({
@@ -111,7 +113,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaEjePND('${EjePNDId}','${NuevoEjePND}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaEjePND('${EjePNDId}','${NuevoEjePND}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

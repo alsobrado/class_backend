@@ -97,6 +97,7 @@ module.exports = {
     const IdTematica = req.body.IdTematica;
     const NuevoTematica = req.body.NuevoTematica;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (IdTematica == null || /^[\s]*$/.test(IdTematica)) {
       return res.status(409).send({
@@ -110,7 +111,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaTematica('${IdTematica}','${NuevoTematica}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaTematica('${IdTematica}','${NuevoTematica}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

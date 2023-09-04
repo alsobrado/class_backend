@@ -93,6 +93,7 @@ module.exports = {
     const IdUnidadDeMedida = req.body.IdUnidadDeMedida;
     const NuevoUnidadDeMedida = req.body.NuevoUnidadDeMedida;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (IdUnidadDeMedida == null || /^[\s]*$/.test(IdUnidadDeMedida)) {
       return res.status(409).send({
@@ -106,7 +107,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaUnidadDeMedida('${IdUnidadDeMedida}','${NuevoUnidadDeMedida}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaUnidadDeMedida('${IdUnidadDeMedida}','${NuevoUnidadDeMedida}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

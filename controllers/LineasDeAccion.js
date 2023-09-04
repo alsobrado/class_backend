@@ -97,6 +97,7 @@ module.exports = {
     const LineaDeAccionId = req.body.IdLineaDeAccion;
     const NuevoLineaDeAccion = req.body.NuevoLineaDeAccion;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (LineaDeAccionId == null || /^[\s]*$/.test(LineaDeAccionId)) {
       return res.status(409).send({
@@ -110,7 +111,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaLineaDeAccion('${LineaDeAccionId}','${NuevoLineaDeAccion}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaLineaDeAccion('${LineaDeAccionId}','${NuevoLineaDeAccion}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

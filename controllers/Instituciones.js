@@ -47,7 +47,8 @@ module.exports = {
   getInstitucionInfo: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
     const IdInstitucion = req.query.IdInstitucion;
-    db.query(`CALL sp_ListadoInstitucion('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
+    const Rol = req.body.Rol;
+    db.query(`CALL sp_ListadoInstitucion('${IdUsuario}', '${IdInstitucion}' , '${Rol}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -99,6 +100,7 @@ module.exports = {
     const InstitucionId = req.body.IdInstitucion;
     const NuevoInstitucion = req.body.NuevoInstitucion;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (InstitucionId == null || /^[\s]*$/.test(InstitucionId)) {
       return res.status(409).send({
@@ -112,7 +114,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaInstitucion('${InstitucionId}','${NuevoInstitucion}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaInstitucion('${InstitucionId}','${NuevoInstitucion}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

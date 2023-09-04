@@ -42,8 +42,9 @@ module.exports = {
   getListaMetaAnual: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
     const IdInstitucion = req.query.IdInstitucion;
+    const Rol = req.body.Rol;
     db.query(
-      `CALL sp_ListadoMetaAnual('${IdUsuario}', '${IdInstitucion}')`,
+      `CALL sp_ListadoMetaAnual('${IdUsuario}', '${IdInstitucion}') , '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

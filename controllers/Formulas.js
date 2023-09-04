@@ -97,6 +97,7 @@ module.exports = {
     const FormulaId = req.body.IdFormula;
     const NuevoFormula = req.body.NuevoFormula;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (FormulaId == null || /^[\s]*$/.test(FormulaId)) {
       return res.status(409).send({
@@ -110,7 +111,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaFormulas('${FormulaId}','${NuevoFormula}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaFormulas('${FormulaId}','${NuevoFormula}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
