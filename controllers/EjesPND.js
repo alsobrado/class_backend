@@ -8,13 +8,18 @@ module.exports = {
   createEjePND: (req, res) => {
     const EjePND = req.body.EjePND;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const Rol= req.body.Rol;
 
     if (EjePND == null || /^[\s]*$/.test(EjePND)) {
       return res.status(409).send({
         error: "Ingrese Eje PND",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarEjePND('${EjePND}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarEjePND('${EjePND}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -140,9 +145,10 @@ module.exports = {
     
     const IdEjePND = req.body.IdEjePND;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaEjePND('${IdEjePND}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaEjePND('${IdEjePND}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

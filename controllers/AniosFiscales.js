@@ -9,13 +9,19 @@ module.exports = {
   createAnioFiscal: (req, res) => {
     const AnioFiscal = req.body.AnioFiscal;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const Rol = req.body.Rol;
 
     if (AnioFiscal == null || /^[\s]*$/.test(AnioFiscal)) {
       return res.status(409).send({
         error: "Ingrese Anio Fiscal",
       });
+    } else
+    if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarAnioFiscal('${AnioFiscal}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarAnioFiscal('${AnioFiscal}', '${IdUsuarioCreador}','${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -139,8 +145,9 @@ module.exports = {
   deleteAnioFiscal: (req, res) => {
     const IdAnioFiscal = req.body.IdAnioFiscal;
     const IdUsuarioModificador = req.body.IdUser;
+    const Rol= req.body.Rol;
     db.query(
-      `CALL sp_BajaLogicaAnioFiscal('${IdAnioFiscal}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaAnioFiscal('${IdAnioFiscal}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

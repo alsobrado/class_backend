@@ -11,9 +11,9 @@ createRaffi: (req, res) => {
         const IdMa = req.body.IdMa;
         const Id = req.body.Id;
         const Estado = req.body.Estado;
+        const Rol= req.body.Rol;
     
-    
-          db.query(`CALL sp_AgregarRAFFI('${Raffi}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}' )`, (err, result) => {
+          db.query(`CALL sp_AgregarRAFFI('${Raffi}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
             if (err) {
               return res.status(500).send({
                 error: "Error",

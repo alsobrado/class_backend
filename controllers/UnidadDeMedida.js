@@ -139,9 +139,10 @@ module.exports = {
     
     const IdUnidadDeMedida = req.body.IdUnidadDeMedida;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaUnidadDeMedida('${IdUnidadDeMedida}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaUnidadDeMedida('${IdUnidadDeMedida}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

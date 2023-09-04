@@ -10,7 +10,7 @@ module.exports = {
     const Descripcion = req.body.Descripcion;
     const Tabla = req.body.Tabla;
     const IdUsuarioCreador = req.body.IdUser;
-
+    const Rol= req.body.Rol;
     
     if (Tabla == null || /^[\s]*$/.test(Tabla)) {
       return res.status(409).send({
@@ -22,8 +22,12 @@ module.exports = {
       return res.status(409).send({
         error: "Ingrese Beneficiario",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarPorCatalogo('${Tabla}', '${Descripcion}','${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarPorCatalogo('${Tabla}', '${Descripcion}','${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -52,9 +56,10 @@ module.exports = {
         const Id = req.body.Id;
         const Tabla = req.body.Tabla;
         const IdModificadoPor = req.body.IdUser;
+        const Rol= req.body.Rol;
 
         db.query(
-          `CALL sp_BajaLogicaPorCatalogos('${Id}', '${Tabla}','${IdModificadoPor}')`,
+          `CALL sp_BajaLogicaPorCatalogos('${Id}', '${Tabla}','${IdModificadoPor}', '${Rol}')`,
           (err, result) => {
             if (err) {
               return res.status(500).send({

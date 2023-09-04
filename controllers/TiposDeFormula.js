@@ -138,9 +138,10 @@ module.exports = {
     
     const IdTipoDeFormula = req.body.IdTipoDeFormula;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaTipoDeFormula('${IdTipoDeFormula}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaTipoDeFormula('${IdTipoDeFormula}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

@@ -8,13 +8,17 @@ module.exports = {
   createFrecuencia: (req, res) => {
     const Frecuencia = req.body.Frecuencia;
     const IdUsuarioCreador = req.body.CreadoPor;
-
+    const Rol= req.body.Rol;
     if (Frecuencia == null || /^[\s]*$/.test(Frecuencia)) {
       return res.status(409).send({
         error: "Ingrese Frecuencia",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarFrecuencia('${Frecuencia}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarFrecuencia('${Frecuencia}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -139,9 +143,10 @@ module.exports = {
     
     const IdFrecuencia = req.body.IdFrecuencia;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaFrecuencia('${IdFrecuencia}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaFrecuencia('${IdFrecuencia}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

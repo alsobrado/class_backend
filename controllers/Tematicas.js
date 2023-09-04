@@ -7,13 +7,18 @@ module.exports = {
   createTematica: (req, res) => {
     const Tematica = req.body.Tematica;
     const IdUsuarioCreador = req.body.CreadoPor;
-  
+    const Rol= req.body.Rol;
+
     if (Tematica == null || /^[\s]*$/.test(Tematica)) {
       return res.status(409).send({
         error: "Ingrese tematica",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarTematica('${Tematica}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarTematica('${Tematica}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -138,9 +143,10 @@ module.exports = {
     
     const IdTematica = req.body.IdTematica;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaTematica('${IdTematica}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaTematica('${IdTematica}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

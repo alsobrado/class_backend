@@ -8,13 +8,17 @@ module.exports = {
   createInstitucion: (req, res) => {
     const Institucion = req.body.Institucion;
     const IdUsuarioCreador = req.body.CreadoPor;
-
+    const Rol= req.body.Rol;
     if (Institucion == null || /^[\s]*$/.test(Institucion)) {
       return res.status(409).send({
         error: "Ingrese Institucion",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarInstitucion('${Institucion}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarInstitucion('${Institucion}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -142,9 +146,10 @@ module.exports = {
     
     const IdInstitucion = req.body.IdInstitucion;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaInstitucion('${IdInstitucion}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaInstitucion('${IdInstitucion}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

@@ -15,7 +15,7 @@ module.exports = {
     const Tematica = req.body.Tematica;
     const Eje = req.body.Eje;
     const IdMir = req.body.IdMir;
-
+    const Rol= req.body.Rol;
 
 
     if (Estado == null || /^[\s]*$/.test(Estado)) {
@@ -28,8 +28,12 @@ module.exports = {
       return res.status(409).send({
         error: "Ingrese MIR",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}', '${Rol}')`,  (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

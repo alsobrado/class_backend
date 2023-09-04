@@ -197,9 +197,10 @@ module.exports = {
     
     const IdUsuario = req.body.IdUsuarioTiCentral;
     const IdUsuarioModificador = req.body.ModificadoPor;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaUsuario('${IdUsuario}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaUsuario('${IdUsuario}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

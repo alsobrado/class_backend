@@ -8,7 +8,7 @@ module.exports = {
     const FechaCapturaFinal = req.body.FechaCapturaFinal;
     const Modulo = req.body.Modulo;
     const IdUsuarioCreador = req.body.IdUsuarioCreador;
-
+    const Rol= req.body.Rol;
     
 
     if (Descripcion == null || /^[\s]*$/.test(Descripcion)) {
@@ -28,9 +28,13 @@ module.exports = {
       return res.status(409).send({
         error: "Ingrese Modulo",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
       db.query(
-        `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaCapturaInicio}', '${FechaCapturaFinal}','${Modulo}', '${IdUsuarioCreador}')`,
+        `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaCapturaInicio}', '${FechaCapturaFinal}','${Modulo}', '${IdUsuarioCreador}', '${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -174,9 +178,10 @@ module.exports = {
   deleteFechaDeCaptura: (req, res) => {
     const IdFechaDeCaptura = req.body.IdFechaDeCaptura;
     const IdUsuarioModificador = req.body.IdUser;
+    const Rol= req.body.Rol;
 
     db.query(
-      `CALL sp_BajaLogicaFechaDeCaptura('${IdFechaDeCaptura}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaFechaDeCaptura('${IdFechaDeCaptura}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

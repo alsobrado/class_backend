@@ -8,13 +8,18 @@ module.exports = {
   createModalidad: (req, res) => {
     const Modalidad = req.body.Modalidad;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const Rol= req.body.Rol;
 
     if (Modalidad == null || /^[\s]*$/.test(Modalidad)) {
       return res.status(409).send({
         error: "Ingrese Modalidad",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarModalidad('${Modalidad}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarModalidad('${Modalidad}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -139,9 +144,10 @@ module.exports = {
     
     const IdModalidad = req.body.IdModalidad;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaModalidad('${IdModalidad}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaModalidad('${IdModalidad}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

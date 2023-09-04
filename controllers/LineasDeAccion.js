@@ -8,13 +8,17 @@ module.exports = {
   createLineaDeAccion: (req, res) => {
     const LineaDeAccion = req.body.LineaDeAccion;
     const IdUsuarioCreador = req.body.CreadoPor;
-
+    const Rol= req.body.Rol;
     if (LineaDeAccion == null || /^[\s]*$/.test(LineaDeAccion)) {
       return res.status(409).send({
         error: "Ingrese Linea De Accion",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarLineaDeAccion('${LineaDeAccion}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarLineaDeAccion('${LineaDeAccion}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -139,9 +143,10 @@ module.exports = {
     
     const IdLineaDeAccion = req.body.IdLineaDeAccion;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaLineaDeAccion('${IdLineaDeAccion}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaLineaDeAccion('${IdLineaDeAccion}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

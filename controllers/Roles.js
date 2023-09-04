@@ -135,8 +135,9 @@ module.exports = {
   deleteRol: (req, res) => {
     const IdRol = req.body.IdRol;
     const IdUsuarioModificador = req.body.IdUser;
+    const Rol= req.body.Rol;
     db.query(
-      `CALL sp_BajaLogicaRol('${IdRol}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaRol('${IdRol}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

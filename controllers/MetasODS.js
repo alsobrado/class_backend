@@ -8,13 +8,17 @@ module.exports = {
   createMetaODS: (req, res) => {
     const MetaODS = req.body.MetaODS;
     const IdUsuarioCreador = req.body.CreadoPor;
-
+    const Rol= req.body.Rol;
     if (MetaODS == null || /^[\s]*$/.test(MetaODS)) {
       return res.status(409).send({
         error: "Ingrese Meta ODS",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarMetaODS('${MetaODS}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarMetaODS('${MetaODS}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -139,9 +143,10 @@ module.exports = {
     
     const IdMetaODS = req.body.IdMetaODS;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaMetaODS('${IdMetaODS}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaMetaODS('${IdMetaODS}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

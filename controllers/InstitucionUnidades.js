@@ -7,6 +7,7 @@ module.exports = {
     const IdUsuarioCreador = req.body.CreadoPor;
     const IdInstitucion = req.body.IdInstitucion;
     const IdUnidad = req.body.IdUnidad;
+    const Rol= req.body.Rol;
 
     if (IdInstitucion == null || /^[\s]*$/.test(IdInstitucion)) {
         return res.status(409).send({
@@ -18,8 +19,12 @@ module.exports = {
       return res.status(409).send({
         error: "Ingrese ID Unidad",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_CreaRelacionInstitucionUnidad('${IdUsuarioCreador}', '${IdInstitucion}', '${IdUnidad}')`, (err, result) => {
+      db.query(`CALL sp_CreaRelacionInstitucionUnidad('${IdUsuarioCreador}', '${IdInstitucion}', '${IdUnidad}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

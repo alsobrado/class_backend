@@ -138,9 +138,10 @@ module.exports = {
     
     const IdTipoDeIndicador = req.body.IdTipoDeIndicador;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaTipoDeIndicador('${IdTipoDeIndicador}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaTipoDeIndicador('${IdTipoDeIndicador}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
