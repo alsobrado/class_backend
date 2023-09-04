@@ -8,13 +8,18 @@ module.exports = {
   createBeneficiario: (req, res) => {
     const Beneficiario = req.body.Beneficiario;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const Rol= req.body.Rol;
 
     if (Beneficiario == null || /^[\s]*$/.test(Beneficiario)) {
       return res.status(409).send({
         error: "Ingrese Beneficiario",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarBeneficiario('${Beneficiario}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarBeneficiario('${Beneficiario}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -138,9 +143,10 @@ module.exports = {
     
     const IdBeneficiario = req.body.IdBeneficiario;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaBeneficiario('${IdBeneficiario}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaBeneficiario('${IdBeneficiario}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

@@ -8,13 +8,18 @@ module.exports = {
   createClasificacionProgramatica: (req, res) => {
     const ClasificacionProgramatica = req.body.ClasificacionProgramatica;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const Rol= req.body.Rol;
 
     if (ClasificacionProgramatica == null || /^[\s]*$/.test(ClasificacionProgramatica)) {
       return res.status(409).send({
         error: "Ingrese Clasificacion Programatica",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarClasificacionProgramatica('${ClasificacionProgramatica}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarClasificacionProgramatica('${ClasificacionProgramatica}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -138,9 +143,10 @@ module.exports = {
     
     const IdClasificacionProgramatica = req.body.IdClasificacionProgramatica;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaClasificacionProgramatica('${IdClasificacionProgramatica}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaClasificacionProgramatica('${IdClasificacionProgramatica}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

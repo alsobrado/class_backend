@@ -9,9 +9,9 @@ module.exports = {
     const MetaAnual = req.body.MetaAnual;
     const IdUsuarioCreador = req.body.CreadoPor;
     const Id = req.body.Id;
-
+    const Rol= req.body.Rol;
     db.query(
-      `CALL sp_AgregarMetaAnual('${MetaAnual}', '${IdUsuarioCreador}', '${IdMir}', '${Estado}', '${Id}' )`,
+      `CALL sp_AgregarMetaAnual('${MetaAnual}', '${IdUsuarioCreador}', '${IdMir}', '${Estado}', '${Id}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
@@ -103,9 +103,10 @@ module.exports = {
   deleteMetaAnual: (req, res) => {
     const Id = req.body.IdMA;
     const IdUsuarioModificador = req.body.IdUser;
+    const Rol= req.body.Rol;
 
     db.query(
-      `CALL sp_BajaLogicaMetaAnual('${Id}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaMetaAnual('${Id}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

@@ -8,14 +8,19 @@ module.exports = {
     const NombrePrograma = req.body.NombrePrograma;
     const IdInstitucion = req.body.IdInstitucion;
     const IdUsuarioCreador = req.body.CreadoPor;
-  
+    const Rol= req.body.Rol;
+
     if (NombrePrograma == null || /^[\s]*$/.test(NombrePrograma)) {
         if (IdInstitucion == null || /^[\s]*$/.test(IdInstitucion))
             return res.status(409).send({
                 error: "Ingrese nombre de programa e Id Institucion",
       })
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarProgramaPresupuestario('${NombrePrograma}','${IdInstitucion}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarProgramaPresupuestario('${NombrePrograma}','${IdInstitucion}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -169,9 +174,10 @@ module.exports = {
     
     const IdProgramaPresupuestario = req.body.IdProgramaPresupuestario;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaProgramaPresupuestario('${IdProgramaPresupuestario}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaProgramaPresupuestario('${IdProgramaPresupuestario}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

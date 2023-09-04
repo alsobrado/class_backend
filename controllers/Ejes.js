@@ -8,13 +8,18 @@ module.exports = {
   createEje: (req, res) => {
     const Eje = req.body.Eje;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const Rol= req.body.Rol;
 
     if (Eje == null || /^[\s]*$/.test(Eje)) {
       return res.status(409).send({
         error: "Ingrese Eje",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarEje('${Eje}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarEje('${Eje}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -138,9 +143,10 @@ module.exports = {
     
     const IdEje = req.body.IdEje;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaEje('${IdEje}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaEje('${IdEje}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

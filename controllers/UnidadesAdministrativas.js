@@ -163,8 +163,10 @@ module.exports = {
   deleteUnidadAdmin: (req, res) => {
     const IdUnidadAdmin = req.body.IdUnidadAdmin;
     const IdUsuarioModificador = req.body.IdUser;
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaUnidadAdmin('${IdUnidadAdmin}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaUnidadAdmin('${IdUnidadAdmin}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

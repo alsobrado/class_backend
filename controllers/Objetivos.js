@@ -8,13 +8,18 @@ module.exports = {
   createObjetivo: (req, res) => {
     const Objetivo = req.body.Objetivo;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const Rol= req.body.Rol;
 
     if (Objetivo == null || /^[\s]*$/.test(Objetivo)) {
       return res.status(409).send({
         error: "Ingrese Objetivo",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarObjetivo('${Objetivo}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarObjetivo('${Objetivo}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -138,9 +143,10 @@ module.exports = {
     
     const IdObjetivo = req.body.IdObjetivo;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaObjetivo('${IdObjetivo}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaObjetivo('${IdObjetivo}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

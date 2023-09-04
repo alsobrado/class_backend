@@ -8,13 +8,18 @@ module.exports = {
   createDimensionDelIndicador: (req, res) => {
     const DimensionDelIndicador = req.body.DimensionDelIndicador;
     const IdUsuarioCreador = req.body.CreadoPor;
+    const Rol= req.body.Rol;
 
     if (DimensionDelIndicador == null || /^[\s]*$/.test(DimensionDelIndicador)) {
       return res.status(409).send({
         error: "Ingrese Dimension Del Indicador",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarDimensionDelIndicador('${DimensionDelIndicador}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarDimensionDelIndicador('${DimensionDelIndicador}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -138,9 +143,10 @@ module.exports = {
     
     const IdDimensionDelIndicador = req.body.IdDimensionDelIndicador;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaDimensionDelIndicador('${IdDimensionDelIndicador}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaDimensionDelIndicador('${IdDimensionDelIndicador}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

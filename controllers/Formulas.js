@@ -8,13 +8,17 @@ module.exports = {
   createFormula: (req, res) => {
     const Formula = req.body.Formula;
     const IdUsuarioCreador = req.body.CreadoPor;
-
+    const Rol= req.body.Rol;
     if (Formula == null || /^[\s]*$/.test(Formula)) {
       return res.status(409).send({
         error: "Ingrese Formula",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarFormula('${Formula}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarFormula('${Formula}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -138,9 +142,10 @@ module.exports = {
     
     const IdFormula = req.body.IdFormula;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaFormula('${IdFormula}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaFormula('${IdFormula}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
