@@ -85,11 +85,12 @@ module.exports = {
     });
   },
 
-  //MODIFICA POR ID
+  //MODIFICA POR ID, revisar
   modifyRol: (req, res) => {
     const rolId = req.body.IdRol;
     const NuevoRol = req.body.NuevoRol;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
     
 
     if (rolId == null || /^[\s]*$/.test(rolId)) {
@@ -104,7 +105,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaRol('${rolId}','${NuevoRol}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaRol('${rolId}','${NuevoRol}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
