@@ -596,7 +596,7 @@ router.put("/metaODS", verifyToken.verifyJWT, (req, res) => {
 router.delete("/metaODS", verifyToken.verifyJWT, (req, res) => {
   deleteMetaODS(req, res);
 });
-
+// Rol: localStorage.getItem("Rol") 
 // #################################################
 // ################### Modalidad ###################
 // #################################################
@@ -619,7 +619,7 @@ router.put("/modalidad", verifyToken.verifyJWT, (req, res) => {
 router.delete("/modalidad", verifyToken.verifyJWT, (req, res) => {
   deleteModalidad(req, res);
 });
-
+// Rol: localStorage.getItem("Rol") 
 // #################################################
 // ################### Objetivos ###################
 // #################################################
@@ -642,7 +642,8 @@ router.put("/objetivo", verifyToken.verifyJWT, (req, res) => {
 router.delete("/objetivo", verifyToken.verifyJWT, (req, res) => {
   deleteObjetivo(req, res);
 });
-
+// checkpoint 4
+// Rol: localStorage.getItem("Rol") 
 // ###################################################
 // ################### ObjetivosDS ###################
 // ###################################################
@@ -665,7 +666,7 @@ router.put("/objetivoDS", verifyToken.verifyJWT, (req, res) => {
 router.delete("/objetivoDS", verifyToken.verifyJWT, (req, res) => {
   deleteObjetivoDS(req, res);
 });
-
+// Rol: localStorage.getItem("Rol") 
 // ######################################################
 // ################### ObjetivosPEENL ###################
 // ######################################################
@@ -692,7 +693,7 @@ router.put("/objetivoPEENL", verifyToken.verifyJWT, (req, res) => {
 router.delete("/objetivoPEENL", verifyToken.verifyJWT, (req, res) => {
   deleteObjetivoPEENL(req, res);
 });
-
+// Rol: localStorage.getItem("Rol") 
 // ########################################################
 // ################### UnidadesDeMedida ###################
 // ########################################################
@@ -718,7 +719,8 @@ router.put("/unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
 router.delete("/unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
   deleteUnidadDeMedida(req, res);
 });
-
+// Rol: localStorage.getItem("Rol") 
+// checkpoint 3
 // #######################################################
 // ################### TipoDeIndicador ###################
 // #######################################################
@@ -744,7 +746,7 @@ router.put("/tipoDeIndicador", verifyToken.verifyJWT, (req, res) => {
 router.delete("/tipoDeIndicador", verifyToken.verifyJWT, (req, res) => {
   deleteTipoDeIndicador(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // #####################################################
 // ################### TipoDeFormula ###################
 // #####################################################
@@ -770,7 +772,7 @@ router.put("/tipoDeFormula", verifyToken.verifyJWT, (req, res) => {
 router.delete("/tipoDeFormula", verifyToken.verifyJWT, (req, res) => {
   deleteTipoDeFormula(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // ################################################
 // ################### Tematica ###################
 // ################################################
@@ -792,7 +794,7 @@ router.put("/tematica", verifyToken.verifyJWT, (req, res) => {
 router.delete("/tematica", verifyToken.verifyJWT, (req, res) => {
   deleteTematica(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // ################################################################
 // ################### ProgramasPresupuestarios ###################
 // ################################################################
@@ -826,7 +828,7 @@ router.put("/programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
 router.delete("/programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
   deleteProgramaPresupuestario(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // ################################################
 // ################### Usuarios ###################
 // ################################################
@@ -857,7 +859,7 @@ router.post("/user-add", verifyToken.verifyJWT, (req, res) => {
 router.delete("/deleteUser", verifyToken.verifyJWT, (req, res) => {
   deleteUsuario(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // ############################################
 // ################### PEDs ###################
 // ############################################
@@ -884,7 +886,7 @@ router.post("/ped-add", verifyToken.verifyJWT, (req, res) => {
 router.delete("/deletePED", verifyToken.verifyJWT, (req, res) => {
   deletePED(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // #################################################
 // ################### Catalogos ###################
 // #################################################
@@ -898,7 +900,7 @@ router.put("/catalogos", verifyToken.verifyJWT, (req, res) => {
 router.delete("/catalogos", verifyToken.verifyJWT, (req, res) => {
   deleteCatalogos(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // ##########################################################
 // ################### UsuarioInstitucion ###################
 // ##########################################################
@@ -926,7 +928,7 @@ router.get("/tipoDeUsuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
 });
 
 
-
+// Rol: localStorage.getItem("Rol")
 // ######################################################
 // ################### Notificaciones ###################
 // ######################################################
@@ -945,7 +947,7 @@ router.delete("/borra-notif", verifyToken.verifyJWT, (req, res) => {
 router.post("/notif-enviadas", verifyToken.verifyJWT, (req, res) => {
   getNotificacionesEnviadas(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // ###########################################
 // ################### MIR ###################
 // ###########################################
@@ -972,7 +974,7 @@ router.post("/coment-mir", verifyToken.verifyJWT, (req, res) => {
 router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
   getComentMir(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // ##################################################
 // ################### SEND EMAIL ###################
 // ##################################################
@@ -980,7 +982,7 @@ router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
 router.post("/send-email", verifyToken.verifyJWT, (req, res) => {
   sendEmail(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // #################################################
 // ################### MetaAnual ###################
 // #################################################
@@ -1002,7 +1004,7 @@ router.delete("/Delete-MetaAnual", verifyToken.verifyJWT, (req, res) => {
 });
 
 // ###################  Tu carpeta
-
+// Rol: localStorage.getItem("Rol")
 // ################################################################
 // ################### Unidades Administrativas ###################
 // ################################################################
@@ -1030,8 +1032,8 @@ router.delete("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
   deleteUnidadAdmin(req, res);
 });
 
-
-
+// checkpoint 2
+// Rol: localStorage.getItem("Rol")
 // ###############################################################
 // ###################  Programas institucuion ###################
 // ###############################################################
@@ -1054,7 +1056,7 @@ router.delete(
     deleteProgramaInstitucion(req, res);
   }
 );
-
+// Rol: localStorage.getItem("Rol")
 // ##########################################################
 // ################### Institucion Unidad ###################
 // ##########################################################
@@ -1081,7 +1083,7 @@ router.delete(
 router.get("/listadoUnidadesInst", verifyToken.verifyJWT, (req, res) => {
   getUnidadesXInstitucion(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // ####################################################
 // ################### Tutorial Box ###################
 // ####################################################
@@ -1092,7 +1094,7 @@ router.get("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
 router.post("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
   creaTutorialBox(req, res);
 });
-
+// Rol: localStorage.getItem("Rol")
 // #####################################################
 // ################### Ficha Tecnica ###################
 // #####################################################
@@ -1109,6 +1111,8 @@ router.get("/Detalle-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
   getFichaTecnicaDetail(req, res);
 });
 
+// check point 1
+// Rol: localStorage.getItem("Rol")
 // #############################################
 // ################### Raffi ###################
 // #############################################
@@ -1125,6 +1129,8 @@ router.get("/Detalle-Raffi", verifyToken.verifyJWT, (req, res) => {
   getRaffiDetail(req, res);
 });
 
+
+// no esta en el front
 router.put("/Raffi", verifyToken.verifyJWT, (req, res) => {
   modifyRaffi(req, res);
 });
