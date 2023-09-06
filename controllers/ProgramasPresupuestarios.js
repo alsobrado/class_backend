@@ -127,7 +127,7 @@ module.exports = {
   modifyProgramaPresupuestario: (req, res) => {
     const IdProgramaPresupuestario = req.body.IdProgramaPresupuestario;
     const NuevoProgramaPresupuestario = req.body.NuevoProgramaPresupuestario;
-    const IdInstitucion = req.body.IdInstitucion;
+    
     const IdUsuarioModificador = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
@@ -143,7 +143,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaProgramaPresupuestario('${IdProgramaPresupuestario}','${NuevoProgramaPresupuestario}','${IdInstitucion}','${IdUsuarioModificador}','${Rol}')`,
+        `CALL sp_ModificaProgramaPresupuestario('${IdProgramaPresupuestario}','${NuevoProgramaPresupuestario}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

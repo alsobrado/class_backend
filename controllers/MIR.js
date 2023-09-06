@@ -61,9 +61,9 @@ module.exports = {
     //LISTADO COMPLETO
     getMIRInfo: (req, res) => {
       const IdUsuario = req.query.IdUsuario;
-      const IdInstitucion = req.query.IdInstitucion;
+      const ch_IdEntidad = req.query.ch_IdEntidad;
       const Rol = req.body.Rol;
-      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdInstitucion}') , '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${ch_IdEntidad}') , '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

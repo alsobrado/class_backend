@@ -6,9 +6,9 @@ module.exports = {
     
     const IdUsuarioCreador = req.body.CreadoPor;
     const IdPrograma = req.body.IdPrograma;
-    const IdInstitucion = req.body.IdInstitucion;
+    const ch_IdEntidad = req.body.ch_IdEntidad;
 
-    if (IdInstitucion == null || /^[\s]*$/.test(IdInstitucion)) {
+    if (IdInstitucion == null || /^[\s]*$/.test(ch_IdEntidad)) {
         return res.status(409).send({
           error: "Ingrese ID Institucion",
         });
@@ -19,7 +19,7 @@ module.exports = {
         error: "Ingrese ID Programa presupuestario",
       });
     } else {
-      db.query(`CALL sp_VincularProgramaInstitucion('${IdUsuarioCreador}', '${IdPrograma}', '${IdInstitucion}')`, (err, result) => {
+      db.query(`CALL sp_VincularProgramaInstitucion('${IdUsuarioCreador}', '${IdPrograma}', '${ch_IdEntidad}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
