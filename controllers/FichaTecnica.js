@@ -63,11 +63,11 @@ module.exports = {
 
 //LISTADO COMPLETO
 getListaFichaTecnica: (req, res) => {
-    const IdUsuario = req.query.IdUsuario;
-      const IdInstitucion = req.query.IdInstitucion;
+      const IdUsuario = req.query.IdUsuario;
+      const IdEntidad = req.query.IdEntidad;
       const Rol = req.body.Rol;
 
-      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdInstitucion}') , '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}') , '${Rol}')`, (err, result) => {
 
         if (err) {
           return res.status(500).send({

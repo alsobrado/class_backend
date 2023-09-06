@@ -99,6 +99,7 @@ module.exports = {
   deleteProgramaInstitucion: (req, res) => {
     const IdUser = req.body.IdUser;
     const IdProgramaInstitucion = req.body.IdProgramaInstitucion;
+    const Rol = req.body.Rol;
     
     if (IdProgramaInstitucion == null || /^[\s]*$/.test(IdProgramaInstitucion)) {
         return res.status(409).send({
@@ -106,7 +107,7 @@ module.exports = {
         });
       } 
     db.query(
-      `CALL sp_EliminaProgramaInstitucion('${IdUser}', '${IdProgramaInstitucion}')`,
+      `CALL sp_EliminaProgramaInstitucion('${IdUser}', '${IdProgramaInstitucion}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
