@@ -71,13 +71,7 @@ const {
   modifyFrecuencia,
   deleteFrecuencia,
 } = require("../controllers/Frecuencias");
-const {
-  createInstitucion,
-  getInstitucionInfo,
-  getInstitucionDetail,
-  modifyInstitucion,
-  deleteInstitucion,
-} = require("../controllers/Instituciones");
+
 const {
   createLineaDeAccion,
   getLineaDeAccionInfo,
@@ -148,22 +142,8 @@ const {
   deleteUnidadDeMedida,
   modifyUnidadDeMedida,
 } = require("../controllers/UnidadDeMedida.js");
-const {
-  getRolDetail,
-  getRolInfo,
-  deleteRol,
-  createRol,
-  modifyRol,
-} = require("../controllers/Roles.js");
-const {
-  getDetallesUsuario,
-  getListadoUsuarios,
-  existeUsuario,
-  registrarUsuario,
-  deleteUsuario,
-  modificaUsuario,
-  updateRegistroDeSesion,
-} = require("../controllers/Usuarios.js");
+
+
 const {
   getProgramagrasPresupuestariosInfo,
   createProgramagraPresupuestario,
@@ -184,13 +164,7 @@ const {
   modifyCatalogos,
   createCatalogos,
 } = require("../controllers/Catalogos.js");
-const {
-  vincularUsuarioInsitucion,
-  deleteUsuarioInsitucion,
-  getUsuarioInstituciones,
-  usuarioXInstitucion,
-  tipoDeUsuarioXInstitucion,
-} = require("../controllers/UsuarioInstitucion.js");
+
 const {
   crearNotificacion,
   getNotificaciones,
@@ -206,26 +180,13 @@ const {
   getComentMir,
 } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
-const {
-  createUnidaesAdministrativas,
-  createUnidadesAdministrativas,
-  getUnidadesAdminDetail,
-  getUnidadesAdminInfo,
-  modifyUnidadAdmin,
-  deleteUnidadAdmin,
-  getUnidadesXInstitucion,
-} = require("../controllers/UnidadesAdministrativas.js");
+
 const {
   createProgramaInstitucion,
   deleteProgramaInstitucion,
   getProgramasInstitucionesInfo,
 } = require("../controllers/ProgramaInstituciones.js");
-const {
-  createInstitucionUnidad,
-  deleteInstitucionUnidad,
-  getInstitucionesUnidad,
-  getInstitucionesUnidadDetail,
-} = require("../controllers/InstitucionUnidades.js");
+
 const {
   consultaTutorialBox,
   creaTutorialBox,
@@ -244,28 +205,7 @@ const {
 const { createRaffi, getRaffiDetail, getListaRaffi } = require("../controllers/Raffi.js");
 const { getListaActividadInstitucional } = require("../controllers/ActividadesInstitucionales.js");
 
-// #############################################
-// ################### Roles ###################
-// #############################################
-router.post("/create-rol", verifyToken.verifyJWT, (req, res, next) => {
-  createRol(req, res);
-});
 
-router.get("/rol-detail", verifyToken.verifyJWT, (req, res) => {
-  getRolDetail(req, res);
-});
-
-router.put("/rol", verifyToken.verifyJWT, (req, res) => {
-  modifyRol(req, res);
-});
-
-router.get("/roles", verifyToken.verifyJWT, (req, res) => {
-  getRolInfo(req, res);
-});
-
-router.delete("/delete-rol", verifyToken.verifyJWT, (req, res) => {
-  deleteRol(req, res);
-});
 
 // #######################################################
 // ################### Anios Fiscales  ###################
@@ -524,28 +464,6 @@ router.delete("/delete-frecuencia", verifyToken.verifyJWT, (req, res) => {
   deleteFrecuencia(req, res);
 });
 
-// #####################################################
-// ################### Instituciones ###################
-// #####################################################
-router.post("/create-institucion", verifyToken.verifyJWT, (req, res, next) => {
-  createInstitucion(req, res);
-});
-
-router.get("/instituciones", verifyToken.verifyJWT, (req, res) => {
-  getInstitucionInfo(req, res);
-});
-
-router.get("/institucion-detail", verifyToken.verifyJWT, (req, res) => {
-  getInstitucionDetail(req, res);
-});
-
-router.put("/institucion", verifyToken.verifyJWT, (req, res) => {
-  modifyInstitucion(req, res);
-});
-
-router.delete("/institucion", verifyToken.verifyJWT, (req, res) => {
-  deleteInstitucion(req, res);
-});
 
 // ########################################################
 // ################### Lineas De Accion ###################
@@ -828,37 +746,8 @@ router.put("/programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
 router.delete("/delete-programaPresupuestario", verifyToken.verifyJWT, (req, res) => {
   deleteProgramaPresupuestario(req, res);
 });
-// Rol: localStorage.getItem("Rol")
-// ################################################
-// ################### Usuarios ###################
-// ################################################
-router.get("/usuario", verifyToken.verifyJWT, (req, res) => {
-  getDetallesUsuario(req, res);
-});
 
-router.post("/actualizaPrimerInicio", verifyToken.verifyJWT, (req, res) => {
-  updateRegistroDeSesion(req, res);
-});
 
-router.post("/user-modify", verifyToken.verifyJWT, (req, res) => {
-  modificaUsuario(req, res);
-});
-
-router.get("/usuarios", verifyToken.verifyJWT, (req, res) => {
-  getListadoUsuarios(req, res);
-});
-
-router.post("/user-exist", verifyToken.verifyJWT, (req, res) => {
-  existeUsuario(req, res);
-});
-
-router.post("/user-add", verifyToken.verifyJWT, (req, res) => {
-  registrarUsuario(req, res);
-});
-
-router.delete("/deleteUser", verifyToken.verifyJWT, (req, res) => {
-  deleteUsuario(req, res);
-});
 // Rol: localStorage.getItem("Rol")
 // ############################################
 // ################### PEDs ###################
@@ -901,31 +790,6 @@ router.delete("/delete-catalogo", verifyToken.verifyJWT, (req, res) => {
   deleteCatalogos(req, res);
 });
 // Rol: localStorage.getItem("Rol")
-// ##########################################################
-// ################### UsuarioInstitucion ###################
-// ##########################################################
-router.post(
-  "/vincular-usuarioInsitucion",
-  verifyToken.verifyJWT,
-  (req, res) => {
-    vincularUsuarioInsitucion(req, res);
-  }
-);
-router.delete("/usuarioInsitucion", verifyToken.verifyJWT, (req, res) => {
-  deleteUsuarioInsitucion(req, res);
-});
-
-router.get("/usuarioInsitucion", verifyToken.verifyJWT, (req, res) => {
-  getUsuarioInstituciones(req, res);
-});
-
-router.get("/usuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
-  usuarioXInstitucion(req, res);
-});
-
-router.get("/tipoDeUsuarioXInstitucion", verifyToken.verifyJWT, (req, res) => {
-  tipoDeUsuarioXInstitucion(req, res);
-});
 
 
 // Rol: localStorage.getItem("Rol")
@@ -1005,32 +869,7 @@ router.delete("/delete-metaAnual", verifyToken.verifyJWT, (req, res) => {
 
 // ###################  Tu carpeta
 // Rol: localStorage.getItem("Rol")
-// ################################################################
-// ################### Unidades Administrativas ###################
-// ################################################################
-router.post(
-  "/create-unidadAdministrativa",
-  verifyToken.verifyJWT,
-  (req, res) => {
-    createUnidadesAdministrativas(req, res);
-  }
-);
 
-router.get("/unidadAdmin-detail", verifyToken.verifyJWT, (req, res) => {
-  getUnidadesAdminDetail(req, res);
-});
-
-router.get("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
-  getUnidadesAdminInfo(req, res);
-});
-
-router.put("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
-  modifyUnidadAdmin(req, res);
-});
-
-router.delete("/unidadesAdministrativas", verifyToken.verifyJWT, (req, res) => {
-  deleteUnidadAdmin(req, res);
-});
 
 // checkpoint 2
 // Rol: localStorage.getItem("Rol")
@@ -1057,32 +896,9 @@ router.delete(
   }
 );
 // Rol: localStorage.getItem("Rol")
-// ##########################################################
-// ################### Institucion Unidad ###################
-// ##########################################################
-router.post("/create-institucionUnidad", verifyToken.verifyJWT, (req, res) => {
-  createInstitucionUnidad(req, res);
-});
 
-router.get("/institucionesUnidad", verifyToken.verifyJWT, (req, res) => {
-  getInstitucionesUnidad(req, res);
-});
 
-router.get("/institucionesUnidad-detail", verifyToken.verifyJWT, (req, res) => {
-  getInstitucionesUnidadDetail(req, res);
-});
 
-router.delete(
-  "/delete-institucionUnidad",
-  verifyToken.verifyJWT,
-  (req, res) => {
-    deleteInstitucionUnidad(req, res);
-  }
-);
-
-router.get("/listadoUnidadesInst", verifyToken.verifyJWT, (req, res) => {
-  getUnidadesXInstitucion(req, res);
-});
 // Rol: localStorage.getItem("Rol")
 // ####################################################
 // ################### Tutorial Box ###################

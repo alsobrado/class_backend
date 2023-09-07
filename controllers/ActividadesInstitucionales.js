@@ -6,10 +6,10 @@ module.exports = {
 
     getListaActividadInstitucional: (req, res) => {
         const IdUsuario = req.query.IdUsuario;
-        const IdInstitucion = req.query.IdInstitucion;
+        const IdIEntidad = req.query.IdIEntidad;
          const Rol =req.query.Rol
          
-          db.query(`CALL spx_ListadoActividadInstitucional('${IdUsuario}', '${IdInstitucion}' , '${Rol}')`, (err, result) => {
+          db.query(`CALL spx_ListadoActividadInstitucional('${IdUsuario}', '${IdIEntidad}' , '${Rol}')`, (err, result) => {
     
             if (err) {
               return res.status(500).send({
