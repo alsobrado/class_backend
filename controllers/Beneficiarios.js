@@ -7,7 +7,7 @@ module.exports = {
   //CREAR
   createBeneficiario: (req, res) => {
     const Beneficiario = req.body.Beneficiario;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const Rol= req.body.Rol;
 
     if (Beneficiario == null || /^[\s]*$/.test(Beneficiario)) {
@@ -19,7 +19,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarBeneficiario('${Beneficiario}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarBeneficiario('${Beneficiario}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

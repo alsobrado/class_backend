@@ -208,10 +208,10 @@ router.post("/create-anioFiscal", verifyToken.verifyJWT, (req, res, next) => {
   createAnioFiscal(req, res);
 });
 
-router.get("/list-aniosFiscales", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-anioFiscal", verifyToken.verifyJWT, (req, res) => {
   getAnioFiscalInfo(req, res);
 });
-router.get("/anioFiscal-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-anioFiscal", verifyToken.verifyJWT, (req, res) => {
   getAnioFiscalDetail(req, res);
 });
 
@@ -219,7 +219,7 @@ router.put("/modify-anioFiscal", verifyToken.verifyJWT, (req, res) => {
   modifyAnioFiscal(req, res);
 });
 
-router.delete("/anioFiscal", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-anioFiscal", verifyToken.verifyJWT, (req, res) => {
   deleteAnioFiscal(req, res);
 });
 
@@ -230,7 +230,7 @@ router.post("/create-beneficiario", verifyToken.verifyJWT, (req, res, next) => {
   createBeneficiario(req, res);
 });
 
-router.get("/beneficiario-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-beneficiario", verifyToken.verifyJWT, (req, res) => {
   getBeneficiarioDetail(req, res);
 });
 
@@ -238,11 +238,11 @@ router.put("/modify-beneficiario", verifyToken.verifyJWT, (req, res) => {
   modifyBeneficiario(req, res);
 });
 
-router.get("/list-beneficiarios", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-beneficiario", verifyToken.verifyJWT, (req, res) => {
   getBeneficiarioInfo(req, res);
 });
 
-router.delete("/beneficiario", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-beneficiario", verifyToken.verifyJWT, (req, res) => {
   deleteBeneficiario(req, res);
 });
 
@@ -258,7 +258,7 @@ router.post(
 );
 
 router.get(
-  "/list-clasificacionesProgramaticas",
+  "/list-clasificacionProgramatica",
   verifyToken.verifyJWT,
   (req, res) => {
     getClasificacionProgramaticaInfo(req, res);
@@ -266,7 +266,7 @@ router.get(
 );
 
 router.get(
-  "/clasificacionProgramatica-detail",
+  "/detail-clasificacionProgramatica",
   verifyToken.verifyJWT,
   (req, res) => {
     getClasificacionProgramaticaDetail(req, res);
@@ -278,7 +278,7 @@ router.put("/modify-clasificacionProgramatica", verifyToken.verifyJWT, (req, res
 });
 
 router.delete(
-  "/clasificacionProgramatica",
+  "/delete-clasificacionProgramatica",
   verifyToken.verifyJWT,
   (req, res) => {
     deleteClasificacionProgramatica(req, res);
@@ -296,12 +296,12 @@ router.post(
   }
 );
 
-router.get("/list-dimensionesDelIndicador", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-dimensionDelIndicador", verifyToken.verifyJWT, (req, res) => {
   getDimensionDelIndicadorInfo(req, res);
 });
 
 router.get(
-  "/dimensionDelIndicador-detail",
+  "/detail-dimensionDelIndicador",
   verifyToken.verifyJWT,
   (req, res) => {
     getDimensionDelIndicadorDetail(req, res);
@@ -312,7 +312,7 @@ router.put("/modify-dimensionDelIndicador", verifyToken.verifyJWT, (req, res) =>
   modifyDimensionDelIndicador(req, res);
 });
 
-router.delete("/dimensionDelIndicador", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-dimensionDelIndicador", verifyToken.verifyJWT, (req, res) => {
   deleteDimensionDelIndicador(req, res);
 });
 
@@ -323,11 +323,11 @@ router.post("/create-eje", verifyToken.verifyJWT, (req, res, next) => {
   createEje(req, res);
 });
 
-router.get("/list-ejes", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-eje", verifyToken.verifyJWT, (req, res) => {
   getEjeInfo(req, res);
 });
 
-router.get("/eje-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-eje", verifyToken.verifyJWT, (req, res) => {
   getEjeDetail(req, res);
 });
 
@@ -335,7 +335,7 @@ router.put("/modify-eje", verifyToken.verifyJWT, (req, res) => {
   modifyEje(req, res);
 });
 
-router.delete("/eje", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-eje", verifyToken.verifyJWT, (req, res) => {
   deleteEje(req, res);
 });
 
@@ -350,7 +350,7 @@ router.get("/list-ejesPND", verifyToken.verifyJWT, (req, res) => {
   getEjePNDInfo(req, res);
 });
 
-router.get("/ejePND-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-ejePND", verifyToken.verifyJWT, (req, res) => {
   getEjePNDDetail(req, res);
 });
 
@@ -358,7 +358,7 @@ router.put("/modify-ejePND", verifyToken.verifyJWT, (req, res) => {
   modifyEjePND(req, res);
 });
 
-router.delete("/ejePND", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-ejePND", verifyToken.verifyJWT, (req, res) => {
   deleteEjePND(req, res);
 });
 
@@ -373,7 +373,7 @@ router.get("/list-estrategias", verifyToken.verifyJWT, (req, res) => {
   getEstrategiaInfo(req, res);
 });
 
-router.get("/estrategia-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-estrategia", verifyToken.verifyJWT, (req, res) => {
   getEstrategiaDetail(req, res);
 });
 
@@ -381,7 +381,7 @@ router.put("/modify-estrategia", verifyToken.verifyJWT, (req, res) => {
   modifyEstrategia(req, res);
 });
 
-router.delete("/estrategia", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-estrategia", verifyToken.verifyJWT, (req, res) => {
   deleteEstrategia(req, res);
 });
 
@@ -400,7 +400,7 @@ router.get("/list-fechasDeCaptura", verifyToken.verifyJWT, (req, res) => {
   getFechaDeCapturaInfo(req, res);
 });
 
-router.get("/fechaDeCaptura-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
   getFechaDeCapturaDetail(req, res);
 });
 
@@ -408,7 +408,7 @@ router.put("/modify-fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
   modifyFechaDeCaptura(req, res);
 });
 
-router.delete("/fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
   deleteFechaDeCaptura(req, res);
 });
 
@@ -419,11 +419,11 @@ router.post("/create-formula", verifyToken.verifyJWT, (req, res, next) => {
   createFormula(req, res);
 });
 
-router.get("/list-formulas", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-formula", verifyToken.verifyJWT, (req, res) => {
   getFormulaInfo(req, res);
 });
 
-router.get("/formula-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-formula", verifyToken.verifyJWT, (req, res) => {
   getFormulaDetail(req, res);
 });
 
@@ -431,7 +431,7 @@ router.put("/modify-formula", verifyToken.verifyJWT, (req, res) => {
   modifyFormula(req, res);
 });
 
-router.delete("/formula", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-formula", verifyToken.verifyJWT, (req, res) => {
   deleteFormula(req, res);
 });
 
@@ -474,7 +474,7 @@ router.get("/list-lineasDeAccion", verifyToken.verifyJWT, (req, res) => {
   getLineaDeAccionInfo(req, res);
 });
 
-router.get("/lineaDeAccion-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-lineaDeAccion", verifyToken.verifyJWT, (req, res) => {
   getLineaDeAccionDetail(req, res);
 });
 
@@ -482,7 +482,7 @@ router.put("/modify-lineaDeAccion", verifyToken.verifyJWT, (req, res) => {
   modifyLineaDeAccion(req, res);
 });
 
-router.delete("/lineaDeAccion", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-lineaDeAccion", verifyToken.verifyJWT, (req, res) => {
   deleteLineaDeAccion(req, res);
 });
 
@@ -516,11 +516,11 @@ router.post("/create-modalidad", verifyToken.verifyJWT, (req, res, next) => {
   createModalidad(req, res);
 });
 
-router.get("/list-modalidades", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-modalidad", verifyToken.verifyJWT, (req, res) => {
   getModalidadInfo(req, res);
 });
 
-router.get("/modalidad-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-modalidad", verifyToken.verifyJWT, (req, res) => {
   getModalidadDetail(req, res);
 });
 
@@ -528,7 +528,7 @@ router.put("/modify-modalidad", verifyToken.verifyJWT, (req, res) => {
   modifyModalidad(req, res);
 });
 
-router.delete("/modalidad", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-modalidad", verifyToken.verifyJWT, (req, res) => {
   deleteModalidad(req, res);
 });
 // Rol: localStorage.getItem("Rol") 
@@ -539,11 +539,11 @@ router.post("/create-objetivo", verifyToken.verifyJWT, (req, res, next) => {
   createObjetivo(req, res);
 });
 
-router.get("/list-objetivos", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-objetivo", verifyToken.verifyJWT, (req, res) => {
   getObjetivoInfo(req, res);
 });
 
-router.get("/objetivo-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-objetivo", verifyToken.verifyJWT, (req, res) => {
   getObjetivoDetail(req, res);
 });
 
@@ -551,7 +551,7 @@ router.put("/modify-objetivo", verifyToken.verifyJWT, (req, res) => {
   modifyObjetivo(req, res);
 });
 
-router.delete("/objetivo", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-objetivo", verifyToken.verifyJWT, (req, res) => {
   deleteObjetivo(req, res);
 });
 // checkpoint 4
@@ -563,11 +563,11 @@ router.post("/create-objetivoDS", verifyToken.verifyJWT, (req, res, next) => {
   createObjetivoDS(req, res);
 });
 
-router.get("/list-objetivosDS", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-objetivoDS", verifyToken.verifyJWT, (req, res) => {
   getObjetivoDSInfo(req, res);
 });
 
-router.get("/objetivoDS-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-objetivoDS", verifyToken.verifyJWT, (req, res) => {
   getObjetivoDSDetail(req, res);
 });
 
@@ -575,7 +575,7 @@ router.put("/modify-objetivoDS", verifyToken.verifyJWT, (req, res) => {
   modifyObjetivoDS(req, res);
 });
 
-router.delete("/objetivoDS", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-objetivoDS", verifyToken.verifyJWT, (req, res) => {
   deleteObjetivoDS(req, res);
 });
 // Rol: localStorage.getItem("Rol") 
@@ -794,11 +794,11 @@ router.post("/create-notif",  (req, res) => {
   crearNotificacion(req, res);
 });
 
-router.post("/list-obtenerNotif", verifyToken.verifyJWT, (req, res) => {
+router.post("/list-notif", verifyToken.verifyJWT, (req, res) => {
   getNotificaciones(req, res);
 });
 
-router.delete("/borra-notif", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-notif", verifyToken.verifyJWT, (req, res) => {
   borraNotificacion(req, res);
 });
 
@@ -809,11 +809,11 @@ router.post("/list-notifEnviadas", verifyToken.verifyJWT, (req, res) => {
 // ###########################################
 // ################### MIR ###################
 // ###########################################
-router.get("/mir-id", verifyToken.verifyJWT, (req, res) => {
+router.get("/id-mir", verifyToken.verifyJWT, (req, res) => {
   getMIRId(req, res);
 });
 
-router.get("/mir", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-mir", verifyToken.verifyJWT, (req, res) => {
   getMIRInfo(req, res);
 });
 
@@ -825,11 +825,11 @@ router.delete("/delete-mir", verifyToken.verifyJWT, (req, res) => {
   deleteMir(req, res);
 });
 
-router.post("/coment-mir", verifyToken.verifyJWT, (req, res) => {
+router.post("/create-commentMir", verifyToken.verifyJWT, (req, res) => {
   createCommentMIR(req, res);
 });
 
-router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-commentMir", verifyToken.verifyJWT, (req, res) => {
   getComentMir(req, res);
 });
 // Rol: localStorage.getItem("Rol")
@@ -844,20 +844,20 @@ router.post("/send-email", verifyToken.verifyJWT, (req, res) => {
 // #################################################
 // ################### MetaAnual ###################
 // #################################################
-router.post("/create-MetaAnual", verifyToken.verifyJWT, (req, res) => {
+router.post("/create-metaAnual", verifyToken.verifyJWT, (req, res) => {
   createMetaAnual(req, res);
   // ################### validar si esta autorizada o no
 });
 
-router.get("/list-MetaAnual", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-metaAnual", verifyToken.verifyJWT, (req, res) => {
   getListaMetaAnual(req, res);
 });
 
-router.get("/detail-MetaAnual", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-metaAnual", verifyToken.verifyJWT, (req, res) => {
   getMetaAnualDetail(req, res);
 });
 
-router.delete("/delete-MetaAnual", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-metaAnual", verifyToken.verifyJWT, (req, res) => {
   deleteMetaAnual(req, res);
 });
 
@@ -908,16 +908,16 @@ router.post("/tutorialBox", verifyToken.verifyJWT, (req, res) => {
 // #####################################################
 // ################### Ficha Tecnica ###################
 // #####################################################
-router.get("/lista-fichaTecnica", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-fichaTecnica", verifyToken.verifyJWT, (req, res) => {
   getListaFichaTecnica(req, res);
 });
 
-router.post("/create-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
+router.post("/create-fichaTecnica", verifyToken.verifyJWT, (req, res) => {
   createFichaTecnica(req, res);
   // ################### validar si esta autorizada o no
 });
 
-router.get("/Detalle-FichaTecnica", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-fichaTecnica", verifyToken.verifyJWT, (req, res) => {
   getFichaTecnicaDetail(req, res);
 });
 
