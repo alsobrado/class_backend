@@ -346,7 +346,7 @@ router.post("/create-ejePND", verifyToken.verifyJWT, (req, res, next) => {
   createEjePND(req, res);
 });
 
-router.get("/list-ejesPND", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-ejePND", verifyToken.verifyJWT, (req, res) => {
   getEjePNDInfo(req, res);
 });
 
@@ -369,7 +369,7 @@ router.post("/create-estrategia", verifyToken.verifyJWT, (req, res, next) => {
   createEstrategia(req, res);
 });
 
-router.get("/list-estrategias", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-estrategia", verifyToken.verifyJWT, (req, res) => {
   getEstrategiaInfo(req, res);
 });
 
@@ -396,7 +396,7 @@ router.post(
   }
 );
 
-router.get("/list-fechasDeCaptura", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
   getFechaDeCapturaInfo(req, res);
 });
 
@@ -442,11 +442,11 @@ router.post("/create-frecuencia", verifyToken.verifyJWT, (req, res, next) => {
   createFrecuencia(req, res);
 });
 
-router.get("/list-frecuencias", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-frecuencia", verifyToken.verifyJWT, (req, res) => {
   getFrecuenciaInfo(req, res);
 });
 
-router.get("/frecuencia-detail", verifyToken.verifyJWT, (req, res) => {
+router.get("/detail-frecuencia", verifyToken.verifyJWT, (req, res) => {
   getFrecuenciaDetail(req, res);
 });
 
@@ -454,7 +454,7 @@ router.put("/modify-frecuencia", verifyToken.verifyJWT, (req, res) => {
   modifyFrecuencia(req, res);
 });
 
-router.delete("/frecuencia", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-frecuencia", verifyToken.verifyJWT, (req, res) => {
   deleteFrecuencia(req, res);
 });
 
@@ -773,14 +773,14 @@ router.delete("/deletePED", verifyToken.verifyJWT, (req, res) => {
 // #################################################
 // ################### Catalogos ###################
 // #################################################
-router.post("/create-catalogos", verifyToken.verifyJWT, (req, res) => {
+router.post("/create-catalogo", verifyToken.verifyJWT, (req, res) => {
   createCatalogos(req, res);
 });
-router.put("/modify-catalogos", verifyToken.verifyJWT, (req, res) => {
+router.put("/modify-catalogo", verifyToken.verifyJWT, (req, res) => {
   modifyCatalogos(req, res);
 });
 
-router.delete("/catalogos", verifyToken.verifyJWT, (req, res) => {
+router.delete("/delete-catalogo", verifyToken.verifyJWT, (req, res) => {
   deleteCatalogos(req, res);
 });
 // Rol: localStorage.getItem("Rol")
@@ -956,7 +956,7 @@ router.get("/list-raffis",  (req, res) => {
 // ###### Actividad Institucional ##############
 // #############################################
 
-router.get("/lista-actividadesinstitucionales",  (req, res) => {
+router.get("/list-actividadinstitucional",  (req, res) => {
   getListaActividadInstitucional(req, res);
 });
 

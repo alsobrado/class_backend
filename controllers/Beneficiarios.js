@@ -68,8 +68,8 @@ module.exports = {
 
   // DETALLE POR ID
   getBeneficiarioDetail: (req, res) => {
-    const BeneficiarioId = req.body.IdBeneficiario;
-    db.query(`CALL sp_DetalleBeneficiario('${BeneficiarioId}')`, (err, result) => {
+    const IdBeneficiario = req.body.IdBeneficiario;
+    db.query(`CALL sp_DetalleBeneficiario('${IdBeneficiario}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -95,12 +95,12 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyBeneficiario: (req, res) => {
-    const BeneficiarioId = req.body.IdBeneficiario;
+    const IdBeneficiario = req.body.IdBeneficiario;
     const NuevoBeneficiario = req.body.NuevoBeneficiario;
     const IdUsuarioModificador = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
-    if (BeneficiarioId == null || /^[\s]*$/.test(BeneficiarioId)) {
+    if (IdBeneficiario == null || /^[\s]*$/.test(IdBeneficiario)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
@@ -112,7 +112,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaBeneficiario('${BeneficiarioId}','${NuevoBeneficiario}','${IdUsuarioModificador}','${Rol}')`,
+        `CALL sp_ModificaBeneficiario('${IdBeneficiario}','${NuevoBeneficiario}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

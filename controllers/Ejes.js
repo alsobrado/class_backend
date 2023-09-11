@@ -68,8 +68,8 @@ module.exports = {
 
   // DETALLE POR ID
   getEjeDetail: (req, res) => {
-    const EjeId = req.body.IdEje;
-    db.query(`CALL sp_DetalleEje('${EjeId}')`, (err, result) => {
+    const IdEje = req.body.IdEje;
+    db.query(`CALL sp_DetalleEje('${IdEje}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -95,12 +95,12 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyEje: (req, res) => {
-    const EjeId = req.body.IdEje;
+    const IdEje = req.body.IdEje;
     const NuevoEje = req.body.NuevoEje;
-    const IdUsuarioModificador = req.body.ModificadoPor;
+    const IdUsuarioModificador = req.body.IdUsuarioModificador;
     const Rol = req.body.Rol;
 
-    if (EjeId == null || /^[\s]*$/.test(EjeId)) {
+    if (IdEje == null || /^[\s]*$/.test(IdEje)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
@@ -112,7 +112,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaEje('${EjeId}','${NuevoEje}','${IdUsuarioModificador}' ,'${Rol}')`,
+        `CALL sp_ModificaEje('${IdEje}','${NuevoEje}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
