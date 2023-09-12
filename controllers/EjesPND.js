@@ -95,13 +95,13 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyEjePND: (req, res) => {
-    const EjePNDId = req.body.IdEjePND;
+    const IdEjePND = req.body.IdEjePND;
     const NuevoEjePND = req.body.NuevoEjePND;
     const IdUsuarioModificador = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
 
-    if (EjePNDId == null || /^[\s]*$/.test(EjePNDId)) {
+    if (IdEjePND == null || /^[\s]*$/.test(IdEjePND)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
@@ -113,7 +113,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaEjePND('${EjePNDId}','${NuevoEjePND}','${IdUsuarioModificador}' ,'${Rol}')`,
+        `CALL sp_ModificaEjePND('${IdEjePND}','${NuevoEjePND}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

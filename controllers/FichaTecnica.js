@@ -34,8 +34,8 @@ module.exports = {
 
 //detalle ficha tecnica
   getFichaTecnicaDetail: (req, res) => {
-    const idFT = req.body.IdFichaTecnica;
-    db.query(`CALL sp_DetalleFichaTecnica('${idFT}')`, (err, result) => {
+    const idFichaTecnica = req.body.IdFichaTecnica;
+    db.query(`CALL sp_DetalleFichaTecnica('${idFichaTecnica}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -63,15 +63,15 @@ module.exports = {
 
 //LISTADO COMPLETO
 getListaFichaTecnica: (req, res) => {
-      const IdUsuario = req.query.IdUsuario;
-      const IdEntidad = req.query.IdEntidad;
+      const IdUsuario = req.body.IdUsuario;
+      const IdEntidad = req.body.IdEntidad;
       const Rol = req.body.Rol;
 
       db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}') , '${Rol}')`, (err, result) => {
 
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: `CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}' , '${Rol}')`,
           });
         }
   
