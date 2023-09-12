@@ -120,7 +120,7 @@ module.exports = {
     const NuevoFechaCapturaInicio = req.body.NuevoFechaCapturaInicio;
     const NuevoFechaCapturaFinal = req.body.NuevoFechaCapturaFinal;
     const NuevoModulo = req.body.NuevoModulo;
-    const IdUsuarioModificador = req.body.ModificadoPor;
+    const ModificadoPor = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
     if (IdFechaDeCaptura == null || /^[\s]*$/.test(IdFechaDeCaptura)) {
@@ -147,7 +147,7 @@ module.exports = {
         });
       } else {
       db.query(
-        `CALL sp_ModificaFechaDeCaptura('${IdFechaDeCaptura}','${NuevoDescripcion}','${NuevoFechaCapturaInicio}','${NuevoFechaCapturaFinal}','${NuevoModulo}','${IdUsuarioModificador}','${Rol}')`,
+        `CALL sp_ModificaFechaDeCaptura('${IdFechaDeCaptura}','${NuevoDescripcion}','${NuevoFechaCapturaInicio}','${NuevoFechaCapturaFinal}','${NuevoModulo}','${ModificadoPor}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
