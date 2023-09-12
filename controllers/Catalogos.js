@@ -55,11 +55,11 @@ module.exports = {
     deleteCatalogos: (req, res) => {
         const Id = req.body.Id;
         const Tabla = req.body.Tabla;
-        const IdUsuarioModificador = req.body.IdUsuarioModificador;
+        const ModificadoPor = req.body.ModificadoPor;
         const Rol= req.body.Rol;
 
         db.query(
-          `CALL sp_BajaLogicaPorCatalogos('${Id}', '${Tabla}','${IdUsuarioModificador}', '${Rol}')`,
+          `CALL sp_BajaLogicaPorCatalogos('${Id}', '${Tabla}','${ModificadoPor}', '${Rol}')`,
           (err, result) => {
             if (err) {
               return res.status(500).send({
@@ -92,7 +92,7 @@ module.exports = {
     const Id = req.body.Id;
     const NuevoDescripcion = req.body.NuevoDescripcion;
     const Tabla = req.body.Tabla;
-    const IdUsuarioModificador = req.body.IdUsuarioModificador;
+    const ModificadoPor = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
 
@@ -113,7 +113,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaPorCatalogo('${Id}','${NuevoDescripcion}','${Tabla}','${IdUsuarioModificador}','${Rol}')`,
+        `CALL sp_ModificaPorCatalogo('${Id}','${NuevoDescripcion}','${Tabla}','${ModificadoPor}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
