@@ -7,7 +7,7 @@ module.exports = {
   //CREAR
   createFormula: (req, res) => {
     const Formula = req.body.Formula;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const Rol= req.body.Rol;
     if (Formula == null || /^[\s]*$/.test(Formula)) {
       return res.status(409).send({
@@ -18,7 +18,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarFormula('${Formula}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarFormula('${Formula}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

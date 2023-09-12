@@ -4,11 +4,12 @@ module.exports = {
   //CREAR
   createProgramaInstitucion: (req, res) => {
     
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const IdPrograma = req.body.IdPrograma;
-    const ch_IdEntidad = req.body.ch_IdEntidad;
+    const IdEntidad = req.body.IdEntidad;
 
-    if (IdInstitucion == null || /^[\s]*$/.test(ch_IdEntidad)) {
+    if (IdEntidad == null || /^[\s]*$/.test(IdEntidad)) {
+      
         return res.status(409).send({
           error: "Ingrese ID Institucion",
         });
@@ -19,8 +20,9 @@ module.exports = {
         error: "Ingrese ID Programa presupuestario",
       });
     } else {
-      db.query(`CALL sp_VincularProgramaInstitucion('${IdUsuarioCreador}', '${IdPrograma}', '${ch_IdEntidad}')`, (err, result) => {
+      db.query(`CALL sp_VincularProgramaInstitucion('${CreadoPor}', '${IdPrograma}', '${IdEntidad}')`, (err, result) => {
         if (err) {
+          console.log(err);
           return res.status(500).send({
             error: "Error",
           });
@@ -45,31 +47,31 @@ module.exports = {
   },
 
   // DETALLE POR ID
-//   getProgramaInstitucionDetail: (req, res) => {
-//     const IdProgramaInstitucion = req.body.IdProgramaInstitucion;
-//     db.query(`CALL sp_DetalleProgramaPorInstitucion('${IdProgramaInstitucion}')`, (err, result) => {
-//       if (err) {
-//         return res.status(500).send({
-//           error: "Error",
-//         });
-//       }
-//       if (result.length) {
-//         const data = result[0][0];
-//         if (data.error) {
-//           return res.status(409).send({
-//             result: data,
-//           });
-//         }
-//         return res.status(200).send({
-//           data,
-//         });
-//       } else {
-//         return res.status(409).send({
-//           error: "¡Sin Información!",
-//         });
-//       }
-//     });
-//   },
+  getProgramaInstitucionDetail: (req, res) => {
+    const IdProgramaInstitucion = req.body.IdProgramaInstitucion;
+    db.query(`CALL sp_DetalleProgramaPorInstitucion('${IdProgramaInstitucion}')`, (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0][0];
+        if (data.error) {
+          return res.status(409).send({
+            result: data,
+          });
+        }
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  },
 
   //LISTADO COMPLETO
   getProgramasInstitucionesInfo: (req, res) => {

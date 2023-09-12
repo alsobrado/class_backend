@@ -5,14 +5,14 @@ module.exports = {
 //Crea Ficha Tecnica
   createFichaTecnica: (req, res) => {
     const FichaTecnica = req.body.FichaTecnica;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const IdMir = req.body.IdMir;
     const IdMa = req.body.IdMa;
     const Id = req.body.Id;
     const Estado = req.body.Estado;
     const Rol= req.body.Rol;
 
-      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

@@ -7,7 +7,7 @@ module.exports = {
     const FechaCapturaInicio = req.body.FechaCapturaInicio;
     const FechaCapturaFinal = req.body.FechaCapturaFinal;
     const Modulo = req.body.Modulo;
-    const IdUsuarioCreador = req.body.IdUsuarioCreador;
+    const CreadoPor = req.body.CreadoPor;
     const Rol= req.body.Rol;
     
 
@@ -34,7 +34,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaCapturaInicio}', '${FechaCapturaFinal}','${Modulo}', '${IdUsuarioCreador}', '${Rol}')`,
+        `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaCapturaInicio}', '${FechaCapturaFinal}','${Modulo}', '${CreadoPor}', '${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

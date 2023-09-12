@@ -9,7 +9,7 @@ module.exports = {
     const IdUsuarioDestino = req.body.IdUsuarioDestino;
     const Titulo = req.body.Titulo;
     const Mensaje = req.body.Mensaje;
-    const IdUsuarioCreador = req.body.IdUsuarioCreador;
+    const CreadoPor = req.body.CreadoPor;
     const IdDocumento = req.body.IdDocumento
 
     if (Titulo == null || /^[\s]*$/.test(Titulo)) {
@@ -21,7 +21,7 @@ module.exports = {
             error: "Ingrese Mensaje",
           }); 
     } else {
-      db.query(`CALL sp_AgregaNotificacion('${IdUsuarioDestino}', '${Titulo}', '${Mensaje}', '${IdUsuarioCreador}', '${IdDocumento}')`, (err, result) => {
+      db.query(`CALL sp_AgregarNotificacion('${IdUsuarioDestino}', '${Titulo}', '${Mensaje}', '${CreadoPor}', '${IdDocumento}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

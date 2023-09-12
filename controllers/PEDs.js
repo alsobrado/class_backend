@@ -3,6 +3,9 @@ const db = require("../config/db.js");
 module.exports = {
   //CREAR
   createPED: (req, res) => {
+
+    //const { IdEje, IdEjesPND, IdEstrategias, IdLineasDeAccion, IdMetasODS, IdObjetivos, IdObjetivosDS, IdObjetivosPEENL, IdTematicas } = req.body;
+
     const IdEje = req.body.IdEje;
     const IdEjesPND = req.body.IdEjePND;
     const IdEstrategias = req.body.IdEstrategias;
@@ -12,6 +15,7 @@ module.exports = {
     const IdObjetivosDS = req.body.IdObjetivosDS;
     const IdObjetivosPEENL = req.body.IdObjetivosPEENL;
     const IdTematicas = req.body.IdTematicas;
+    
     let total =
       1 *
       IdEjesPND.length *
@@ -22,61 +26,58 @@ module.exports = {
       IdObjetivosDS.length *
       IdObjetivosPEENL.length *
       1;
-      let counter = 0;
+    let counter = 0;
+    let firstPromise = function postData() {
 
+      return new Promise((resolve, reject) => {
+        IdObjetivosPEENL.forEach((objetivoPEENL) => {
+          IdEjesPND.forEach((ejePND) => {
+            IdMetasODS.forEach((metaODS) => {
+              IdObjetivosDS.forEach((ObjetivoDS) => {
+                IdLineasDeAccion.forEach((LineaAccion) => {
+                  db.query(
+                    `CALL sp_AgregarPED(?,?,?,?,?,?,?,?,?)`, [IdEje, ejePND.Id, IdEstrategias, LineaAccion.Id, metaODS.Id, IdMetasODS, ObjetivoDS.Id, objetivoPEENL.Id, IdTematicas],
 
-      let firstPromise = function postData() {
-        return new Promise((resolve, reject) => {
-
-
-
-          IdObjetivosPEENL.forEach((objetivoPEENL) => {
-            IdEjesPND.forEach((ejePND) => {
-              IdMetasODS.forEach((metaODS) => {
-                IdObjetivosDS.forEach((ObjetivoDS) => {
-                  IdLineasDeAccion.forEach((LineaAccion) => {
-                    db.query(
-                      `CALL sp_AgregarPED('${IdEje}','${ejePND.Id}','${IdEstrategias}', '${LineaAccion.Id}','${metaODS.Id}','${IdObjetivos}', '${ObjetivoDS.Id}', '${objetivoPEENL.Id}','${IdTematicas}')`,
-                      (err, result) => {
-                        if (result[0][0].error == undefined) {
-                          counter = counter + 1;
-                          if(counter == total){
-                            resolve(counter)
-                          }
-                        }else{
-                          reject("error")
+                    (err, result) => {
+                      if (result[0][0].error == undefined) {
+                        counter = counter + 1;
+                        if (counter == total) {
+                          resolve(counter)
                         }
+                      } else {
+                        reject("error")
                       }
-                    );
-                  });
+                    }
+                  );
                 });
               });
             });
           });
+        });
 
-        })
+      })
+    }
+
+
+    firstPromise().then(r => {
+      if (r == total) {
+        return res.status(200).send({
+          result: "Registros añadidos con éxito.",
+        });
       }
 
+    }).catch(e => {
+      return res.status(409).send({
+        error: "Hubo un problema con el registro de los datos.",
+      });
+    })
 
-      firstPromise().then(r => {
-        if (r == total) {
-          return res.status(200).send({
-            result: "Registros añadidos con éxito.",
-          });
-        }
 
-      }).catch(e => {
-        return res.status(409).send({
-          error: "Hubo un problema con el registro de los datos.",
-        });
-      })
-
-    
   },
 
   // DETALLE POR ID
   getPEDDetail: (req, res) => {
-    const PEDId = req.body.Id;
+    const PEDId = req.body.PEDId;
     db.query(`CALL sp_DetallePED('${PEDId}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
@@ -202,33 +203,49 @@ module.exports = {
 
   //BORRADO LOGICO
   deletePED: (req, res) => {
-    const IdPED = req.body.Id;
-    const IdUsuarioModificador = req.body.ModificadoPor;
-    const Rol = req.body.Rol;
-    db.query(
-      `CALL sp_EliminarPED('${IdPED}','${IdUsuarioModificador}' ,'${Rol}')`,
-      (err, result) => {
-        if (err) {
-          return res.status(500).send({
-            error: "Error",
-          });
-        }
-        if (result.length) {
-          const data = result[0][0];
-          if (data.error) {
-            return res.status(409).send({
-              result: data,
-            });
-          }
-          return res.status(200).send({
-            result: data,
-          });
-        } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
-          });
-        }
+   
+
+    const { IdPED, ModificadoPor, Rol } = req.body;
+
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!IdPED || (/^[\s]*$/.test(IdPED))) {
+      error += " IdPED,";
+      contError++;
+    }
+    if (!ModificadoPor || (/^[\s]*$/.test(ModificadoPor))) {
+      error += " Modificador,";
+      contError++;
+    }
+    
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
+      });
+    }
+
+    db.query(`CALL sp_EliminarPED(?,?,?)`,[IdPED, ModificadoPor, Rol ], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err.sqlMessage,
+        });
+
       }
-    );
-  },
+
+      return res.status(201).send({
+        message: "Entidad borrada exitosamente.",
+      });
+
+    });
+  }
 };

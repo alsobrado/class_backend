@@ -8,7 +8,7 @@ module.exports = {
     
     const MIR = req.body.MIR;
     const Estado = req.body.Estado;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const Anio = req.body.AnioFiscal;
     const Institucion = req.body.Institucion;
     const Programa = req.body.Programa;
@@ -33,7 +33,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}', '${Rol}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${CreadoPor}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}', '${Rol}')`,  (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -61,9 +61,9 @@ module.exports = {
     //LISTADO COMPLETO
     getMIRInfo: (req, res) => {
       const IdUsuario = req.query.IdUsuario;
-      const ch_IdEntidad = req.query.ch_IdEntidad;
+      const IdEntidad = req.query.IdEntidad;
       const Rol = req.body.Rol;
-      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${ch_IdEntidad}') , '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}') , '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -154,7 +154,7 @@ module.exports = {
     
     const IdMir = req.body.IdMir;
     const Coment = req.body.Coment;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const MIR_MA = req.body.MIR_MA;
 
     if (IdMir == null || /^[\s]*$/.test(IdMir)) {
@@ -162,7 +162,7 @@ module.exports = {
         error: "Ingrese IdMir",
       });
     } else {
-      db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${IdUsuarioCreador}', '${MIR_MA}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${CreadoPor}', '${MIR_MA}')`,  (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

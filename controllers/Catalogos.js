@@ -9,7 +9,7 @@ module.exports = {
   createCatalogos: (req, res) => {
     const Descripcion = req.body.Descripcion;
     const Tabla = req.body.Tabla;
-    const IdUsuarioCreador = req.body.IdUser;
+    const CreadoPor = req.body.IdUser;
     const Rol= req.body.Rol;
     
     if (Tabla == null || /^[\s]*$/.test(Tabla)) {
@@ -27,7 +27,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarPorCatalogo('${Tabla}', '${Descripcion}','${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarPorCatalogo('${Tabla}', '${Descripcion}','${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

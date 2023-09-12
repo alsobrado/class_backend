@@ -7,7 +7,7 @@ module.exports = {
   //CREAR
   createClasificacionProgramatica: (req, res) => {
     const ClasificacionProgramatica = req.body.ClasificacionProgramatica;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const Rol= req.body.Rol;
 
     if (ClasificacionProgramatica == null || /^[\s]*$/.test(ClasificacionProgramatica)) {
@@ -19,7 +19,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarClasificacionProgramatica('${ClasificacionProgramatica}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarClasificacionProgramatica('${ClasificacionProgramatica}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

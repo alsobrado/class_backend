@@ -6,7 +6,7 @@ module.exports = {
   //CREAR
   createTematica: (req, res) => {
     const Tematica = req.body.Tematica;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const Rol= req.body.Rol;
 
     if (Tematica == null || /^[\s]*$/.test(Tematica)) {
@@ -18,7 +18,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarTematica('${Tematica}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarTematica('${Tematica}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -67,8 +67,8 @@ module.exports = {
 
   // DETALLE POR ID
   getTematicaDetail: (req, res) => {
-    const idTematica = req.body.idTematica;
-    db.query(`CALL sp_DetalleTematica('${idTematica}')`, (err, result) => {
+    const IdTematica = req.body.IdTematica;
+    db.query(`CALL sp_DetalleTematica('${IdTematica}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -96,7 +96,7 @@ module.exports = {
   modifyTematica: (req, res) => {
     const IdTematica = req.body.IdTematica;
     const NuevoTematica = req.body.NuevoTematica;
-    const IdUsuarioModificador = req.body.ModificadoPor;
+    const ModificadoPor = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
     if (IdTematica == null || /^[\s]*$/.test(IdTematica)) {
@@ -111,7 +111,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaTematica('${IdTematica}','${NuevoTematica}','${IdUsuarioModificador}','${Rol}')`,
+        `CALL sp_ModificaTematica('${IdTematica}','${NuevoTematica}','${ModificadoPor}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

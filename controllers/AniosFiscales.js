@@ -8,7 +8,7 @@ module.exports = {
   //CREAR
   createAnioFiscal: (req, res) => {
     const AnioFiscal = req.body.AnioFiscal;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const Rol = req.body.Rol;
 
     if (AnioFiscal == null || /^[\s]*$/.test(AnioFiscal)) {
@@ -21,7 +21,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarAnioFiscal('${AnioFiscal}', '${IdUsuarioCreador}','${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarAnioFiscal('${AnioFiscal}', '${CreadoPor}','${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",

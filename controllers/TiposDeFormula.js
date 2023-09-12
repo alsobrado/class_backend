@@ -6,14 +6,15 @@ module.exports = {
   //CREAR
   createTipoDeFormula: (req, res) => {
     const TipoDeFormula = req.body.TipoDeFormula;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
+    const Rol = req.body.Rol;
   
     if (TipoDeFormula == null || /^[\s]*$/.test(TipoDeFormula)) {
       return res.status(409).send({
         error: "Ingrese tipo de formula",
       });
     } else {
-      db.query(`CALL sp_AgregarTipoDeFormula('${TipoDeFormula}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarTipoDeFormula('${TipoDeFormula}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -62,8 +63,8 @@ module.exports = {
 
   // DETALLE POR ID
   getTipoDeFormulaDetail: (req, res) => {
-    const idTipoDeFormula = req.body.idTipoDeFormula;
-    db.query(`CALL sp_DetalleTipoDeFormula('${idTipoDeFormula}')`, (err, result) => {
+    const IdTipoDeFormula = req.body.IdTipoDeFormula;
+    db.query(`CALL sp_DetalleTipoDeFormula('${IdTipoDeFormula}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -91,7 +92,7 @@ module.exports = {
   modifyTipoDeFormula: (req, res) => {
     const IdTipoDeFormula = req.body.IdTipoDeFormula;
     const NuevoTipoDeFormula = req.body.NuevoTipoDeFormula;
-    const IdUsuarioModificador = req.body.ModificadoPor;
+    const ModificadoPor = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
     if (IdTipoDeFormula == null || /^[\s]*$/.test(IdTipoDeFormula)) {
@@ -106,7 +107,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaTipoDeFormula('${IdTipoDeFormula}','${NuevoTipoDeFormula}','${IdUsuarioModificador}','${Rol}')`,
+        `CALL sp_ModificaTipoDeFormula('${IdTipoDeFormula}','${NuevoTipoDeFormula}','${ModificadoPor}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

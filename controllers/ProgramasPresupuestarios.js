@@ -5,44 +5,53 @@ const db = require("../config/db.js");
 module.exports = {
   //CREAR
   createProgramagraPresupuestario: (req, res) => {
-    const NombrePrograma = req.body.NombrePrograma;
-    const IdInstitucion = req.body.IdInstitucion;
-    const IdUsuarioCreador = req.body.CreadoPor;
-    const Rol= req.body.Rol;
 
-    if (NombrePrograma == null || /^[\s]*$/.test(NombrePrograma)) {
-        if (IdInstitucion == null || /^[\s]*$/.test(IdInstitucion))
-            return res.status(409).send({
-                error: "Ingrese nombre de programa e Id Institucion",
-      })
-    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
-      return res.status(409).send({
-        error: "Ingrese Rol",
-      });
-    } else {
-      db.query(`CALL sp_AgregarProgramaPresupuestario('${NombrePrograma}','${IdInstitucion}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
-        if (err) {
-          return res.status(500).send({
-            error: "Error",
-          });
-        }
-        if (result.length) {
-          const data = result[0][0];
-          if (data.error) {
-            return res.status(409).send({
-              result: data,
-            });
-          }
-          return res.status(200).send({
-            data,
-          });
-        } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
-          });
-        }
+    const { NombrePrograma, IdEntidad, CreadoPor, Rol } = req.body;
+
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!NombrePrograma || (/^[\s]*$/.test(NombrePrograma))) {
+      error += " NombrePrograma,";
+      contError++;
+    }
+    if (!IdEntidad || (/^[\s]*$/.test(IdEntidad))) {
+      error += " IdEntidad,";
+      contError++;
+    }
+    if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
+      error += " CreadoPor,";
+      contError++;
+    }
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
       });
     }
+    db.query(`CALL sp_AgregarProgramaPresupuestario(?, ?, ?, ?)`,[NombrePrograma, IdEntidad, CreadoPor, Rol  ], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err.sqlMessage,
+        });
+
+      }
+
+      return res.status(201).send({
+        message: "Entidad creada exitosamente.",
+      });
+
+    });
+
   },
 
   //LISTADO COMPLETO
@@ -69,140 +78,173 @@ module.exports = {
 
   // DETALLE POR ID
   getProgramagraPresupuestarioDetail: (req, res) => {
-    const idProgramaPresupuestario = req.body.idProgramaPresupuestario;
-    db.query(`CALL sp_DetalleProgramaPresupuestario('${idProgramaPresupuestario}')`, (err, result) => {
+    const { IdProgramaPresupuestario } = req.body;
+
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!IdProgramaPresupuestario || (/^[\s]*$/.test(IdProgramaPresupuestario))) {
+      error += " IdProgramaPresupuestario,";
+      contError++;
+    }
+    
+
+
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
+      });
+    }
+    
+    db.query(`CALL sp_DetalleProgramaPresupuestario(?)`,[IdProgramaPresupuestario,], (err, result) => {
       if (err) {
         return res.status(500).send({
-          error: "Error",
+          error: err.sqlMessage,
         });
+
       }
-      if (result.length) {
-        const data = result[0][0];
-        if (data.error) {
-          return res.status(409).send({
-            result: data,
-          });
-        }
-        return res.status(200).send({
-          data,
-        });
-      } else {
-        return res.status(409).send({
-          error: "¡Sin Información!",
-        });
-      }
+
+      return res.status(201).send({
+        message: "Detalles del programa encontrados.",
+      });
+
     });
   },
 
   // DETALLE POR ID Institucion
-  getProgramaInstitucionDetail: (req, res) => {
-    
-    const IdEntidad = req.query.IdEntidad;
-    db.query(`CALL sp_DetalleProgramaPorInstitucion('${IdEntidad}')`, (err, result) => {
-      if (err) {
-        return res.status(500).send({
-          error: "Error",
-        });
-      }
-      if (result.length) {
-        const data = result[0];
-        if (data[0].error) {
-          return res.status(409).send({
-            result: data,
-          });
-        }
-        return res.status(200).send({
-          data,
-          
-        });
-      } else {
-        return res.status(409).send({
-          error: "¡Sin Información!",
-        });
-      }
-    });
-  },
+  // getProgramaInstitucionDetail: (req, res) => {
+
+  //   const IdEntidad = req.query.IdEntidad;
+  //   db.query(`CALL sp_DetalleProgramaPorInstitucion('${IdEntidad}')`, (err, result) => {
+  //     if (err) {
+  //       return res.status(500).send({
+  //         error: "Error",
+  //       });
+  //     }
+  //     if (result.length) {
+  //       const data = result[0];
+  //       if (data[0].error) {
+  //         return res.status(409).send({
+  //           result: data,
+  //         });
+  //       }
+  //       return res.status(200).send({
+  //         data,
+
+  //       });
+  //     } else {
+  //       return res.status(409).send({
+  //         error: "¡Sin Información!",
+  //       });
+  //     }
+  //   });
+  // },
 
   //MODIFICA POR ID
   modifyProgramaPresupuestario: (req, res) => {
-    const IdProgramaPresupuestario = req.body.IdProgramaPresupuestario;
-    const NuevoProgramaPresupuestario = req.body.NuevoProgramaPresupuestario;
-    
-    const IdUsuarioModificador = req.body.ModificadoPor;
-    const Rol = req.body.Rol;
 
-    if (IdProgramaPresupuestario == null || /^[\s]*$/.test(IdProgramaPresupuestario)) {
-      return res.status(409).send({
-        error: "Ingrese Id",
+    const { IdProgramaPresupuestario, NuevoProgramaPresupuestario, Modificador, Rol } = req.body;
+
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!IdProgramaPresupuestario || (/^[\s]*$/.test(IdProgramaPresupuestario))) {
+      error += " IdProgramaPresupuestario,";
+      contError++;
+    }
+    if (!NuevoProgramaPresupuestario || (/^[\s]*$/.test(NuevoProgramaPresupuestario))) {
+      error += " NuevoProgramaPresupuestario,";
+      contError++;
+    }
+    if (!Modificador || (/^[\s]*$/.test(Modificador))) {
+      error += " Modificador,";
+      contError++;
+    }
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
       });
     }
-    
-    if (NuevoProgramaPresupuestario == null || /^[\s]*$/.test(NuevoProgramaPresupuestario)) {
-      return res.status(409).send({
-        error: "Ingrese nombre de programa e Id Institucion",
+
+
+
+    db.query(`CALL sp_ModificaProgramaPresupuestario(?,?,?,?)`,[IdProgramaPresupuestario, NuevoProgramaPresupuestario, Modificador, Rol ], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err.sqlMessage,
+        });
+
+      }
+
+      return res.status(201).send({
+        message: "Entidad creada exitosamente.",
       });
-    } else {
-      db.query(
-        `CALL sp_ModificaProgramaPresupuestario('${IdProgramaPresupuestario}','${NuevoProgramaPresupuestario}','${IdUsuarioModificador}','${Rol}')`,
-        (err, result) => {
-          if (err) {
-            return res.status(500).send({
-              error: "Error",
-            });
-          }
-          if (result.length) {
-            const data = result[0][0];
-            if (data.error) {
-              return res.status(409).send({
-                result: data,
-              });
-            }
-            return res.status(200).send({
-              result: data,
-            });
-          } else {
-            return res.status(409).send({
-              error: "¡Sin Información!",
-            });
-          }
-        }
-      );
-    }
+
+    });
+  
+
   },
 
   //BORRADO LOGICO
   deleteProgramaPresupuestario: (req, res) => {
-    
-    const IdProgramaPresupuestario = req.body.IdProgramaPresupuestario;
-    const IdUsuarioModificador = req.body.IdUser;
-    const Rol= req.body.Rol;
 
-    db.query(
-      `CALL sp_BajaLogicaProgramaPresupuestario('${IdProgramaPresupuestario}', '${IdUsuarioModificador}', '${Rol}')`,
-      (err, result) => {
-        if (err) {
-          return res.status(500).send({
-            error: "Error",
-          });
-        }
-        if (result.length) {
-          const data = result[0][0];
-          if (data.error) {
-            
-            return res.status(409).send({
-              result: data,
-            });
-            
-          }
-          return res.status(200).send({
-            result: data,
-          });
-        } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
-          });
-        }
+    const { IdProgramaPresupuestario, ModificadoPor, Rol } = req.body;
+
+
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!IdProgramaPresupuestario || (/^[\s]*$/.test(IdProgramaPresupuestario))) {
+      error += " IdProgramaPresupuestario,";
+      contError++;
+    }
+    if (!ModificadoPor || (/^[\s]*$/.test(ModificadoPor))) {
+      error += " Modificador,";
+      contError++;
+    }
+    
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
+      });
+    }
+
+    db.query(`CALL sp_BajaLogicaProgramaPresupuestario(?,?,?)`,[IdProgramaPresupuestario, ModificadoPor, Rol ], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err.sqlMessage,
+        });
+
       }
-    );
-  },
+
+      return res.status(201).send({
+        message: "Entidad borrada exitosamente.",
+      });
+
+    });
+  
+
+  }
 };
