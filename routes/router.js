@@ -52,10 +52,11 @@ const {
 } = require("../controllers/Estrategias.js");
 const {
   createFechaDeCaptura,
-  getFechaDeCapturaInfo,
+  f,
   getFechaDeCapturaDetail,
   modifyFechaDeCaptura,
   deleteFechaDeCaptura,
+  getFechaDeCapturaInfo,
 } = require("../controllers/FechasDeCaptura.js");
 const {
   createFormula,
@@ -759,7 +760,7 @@ router.get("/list-ped-columns", verifyToken.verifyJWT, (req, res) => {
 // });
 
 router.get("/list-ped", verifyToken.verifyJWT, (req, res) => {
-  getPEseDInfo(req, res);
+  getPEDInfo(req, res);
 });
 
 router.post("/create-ped", verifyToken.verifyJWT, (req, res) => {
