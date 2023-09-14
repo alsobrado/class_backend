@@ -9,7 +9,7 @@ module.exports = {
     
 
     const { Objetivo, CreadoPor, Rol } = req.body;
-    console.log("info:", req.body);
+    
     let contError = 0;
     let error = "Ingrese:";
     if (!Objetivo || (/^[\s]*$/.test(Objetivo))) {

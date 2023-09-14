@@ -79,7 +79,7 @@ module.exports = {
       db.query(`CALL sp_ListadoNotificacionesEnviadas('${IdUsuario}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error:err,
           });
         }
         if (result.length) {
@@ -93,8 +93,8 @@ module.exports = {
             data,
           });
         } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
+          return res.status(200).send({
+            data,
           });
         }
       });

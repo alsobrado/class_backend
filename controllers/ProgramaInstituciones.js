@@ -22,7 +22,7 @@ module.exports = {
     } else {
       db.query(`CALL sp_VincularProgramaInstitucion('${CreadoPor}', '${IdPrograma}', '${IdEntidad}')`, (err, result) => {
         if (err) {
-          console.log(err);
+          
           return res.status(500).send({
             error: "Error",
           });
@@ -78,7 +78,7 @@ module.exports = {
     db.query(`CALL sp_ListadoProgramasInstituciones()`, (err, result) => {
       if (err) {
         return res.status(500).send({
-          error: "Error",
+          error: sqlMessage,
         });
       }
 

@@ -66,7 +66,7 @@ module.exports = {
   // DETALLE POR ID
   getUnidadDeMedidaDetail: (req, res) => {
     const IdUnidadDeMedida = req.query.IdUnidadDeMedida;
-    console.log(IdUnidadDeMedida);
+   
     db.query(`CALL sp_DetalleUnidadDeMedida('${IdUnidadDeMedida}')`, (err, result) => {
       if (err) {
 
@@ -98,7 +98,7 @@ module.exports = {
     const NuevoUnidadDeMedida = req.body.NuevoUnidadDeMedida;
     const ModificadoPor = req.body.ModificadoPor;
     const Rol = req.body.Rol;
-    console.log(req.body);
+   
     if (IdUnidadDeMedida == null || /^[\s]*$/.test(IdUnidadDeMedida)) {
       return res.status(409).send({
         error: "Ingrese Id",

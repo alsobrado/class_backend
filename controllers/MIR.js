@@ -10,7 +10,7 @@ module.exports = {
     const Estado = req.body.Estado;
     const CreadoPor = req.body.CreadoPor;
     const Anio = req.body.AnioFiscal;
-    const Institucion = req.body.Institucion;
+    const IdEntidad = req.body.IdEntidad;
     const Programa = req.body.Programa;
     const Tematica = req.body.Tematica;
     const Eje = req.body.Eje;
@@ -33,10 +33,10 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${CreadoPor}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}', '${Rol}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${CreadoPor}', '${Anio}', '${IdEntidad}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}', '${Rol}')`,  (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
         if (result.length) {
@@ -62,11 +62,11 @@ module.exports = {
     getMIRInfo: (req, res) => {
       const IdUsuario = req.query.IdUsuario;
       const IdEntidad = req.query.IdEntidad;
-      const Rol = req.body.Rol;
-      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}') , '${Rol}')`, (err, result) => {
+      const Rol = req.query.Rol;
+      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}' , '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
   
