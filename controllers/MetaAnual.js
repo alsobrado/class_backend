@@ -42,13 +42,13 @@ module.exports = {
   getListaMetaAnual: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
     const IdEntidad = req.query.IdEntidad;
-    const Rol = req.body.Rol;
+    const Rol = req.query.Rol;
     db.query(
-      `CALL sp_ListadoMetaAnual('${IdUsuario}', '${IdEntidad}') , '${Rol}')`,
+      `CALL sp_ListadoMetaAnual('${IdUsuario}', '${IdEntidad}' , '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
 
