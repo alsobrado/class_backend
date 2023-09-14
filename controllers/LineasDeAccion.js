@@ -111,7 +111,7 @@ module.exports = {
 
     const { IdLineaDeAccion,NuevoLineaDeAccion, ModificadoPor,  Rol } = req.body;
 
-    console.log(req.body);
+    
     let contError = 0;
     let error = "Ingrese:";
     if (!IdLineaDeAccion || (/^[\s]*$/.test(IdLineaDeAccion))) {

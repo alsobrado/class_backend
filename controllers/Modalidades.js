@@ -8,7 +8,7 @@ module.exports = {
   createModalidad: (req, res) => {
 
     const { Modalidad, CreadoPor, Rol } = req.body;
-    console.log("info:", req.body);
+   
     let contError = 0;
     let error = "Ingrese:";
     if (!Modalidad || (/^[\s]*$/.test(Modalidad))) {
@@ -111,7 +111,7 @@ module.exports = {
 
     const { IdModalidad,NuevoModalidad, ModificadoPor,  Rol } = req.body;
 
-    console.log(req.body);
+   
     let contError = 0;
     let error = "Ingrese:";
     if (!IdModalidad || (/^[\s]*$/.test(IdModalidad))) {

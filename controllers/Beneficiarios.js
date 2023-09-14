@@ -46,6 +46,7 @@ module.exports = {
 
   //LISTADO COMPLETO
   getBeneficiarioInfo: (req, res) => {
+    
     db.query(`CALL sp_ListadoBeneficiario()`, (err, result) => {
       if (err) {
         return res.status(500).send({

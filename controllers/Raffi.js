@@ -66,7 +66,7 @@ getRaffiDetail: (req, res) => {
     const IdRF = req.body.IdRF;
     db.query(`CALL sp_DetalleRAFFI('${IdRF}')`, (err, result) => {
       if (err) {
-        console.log(err);
+        
         return res.status(500).send({
           error: "Error",
         });
@@ -106,7 +106,7 @@ getListaRaffi: (req, res) => {
   
         if (result.length ) {
           const data = result[0];
-         // console.log(data);
+         
           return res.status(200).send({
             data,
           });
