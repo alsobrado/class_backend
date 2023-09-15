@@ -57,6 +57,7 @@ const {
   modifyFechaDeCaptura,
   deleteFechaDeCaptura,
   getFechaDeCapturaInfo,
+  getValidacionFechaCapt,
 } = require("../controllers/FechasDeCaptura.js");
 const {
   createFormula,
@@ -412,6 +413,10 @@ router.put("/modify-fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
 
 router.delete("/delete-fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
   deleteFechaDeCaptura(req, res);
+});
+
+router.get("/valida-fechaDeCaptura", verifyToken.verifyJWT, (req, res) => {
+  getValidacionFechaCapt(req, res);
 });
 
 // ###############################################
@@ -828,11 +833,11 @@ router.delete("/delete-mir", verifyToken.verifyJWT, (req, res) => {
   deleteMir(req, res);
 });
 
-router.post("/create-commentMir", verifyToken.verifyJWT, (req, res) => {
+router.post("/coment-mir", verifyToken.verifyJWT, (req, res) => {
   createCommentMIR(req, res);
 });
 
-router.get("/detail-commentMir", verifyToken.verifyJWT, (req, res) => {
+router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
   getComentMir(req, res);
 });
 // Rol: localStorage.getItem("Rol")

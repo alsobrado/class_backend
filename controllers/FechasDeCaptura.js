@@ -206,4 +206,34 @@ module.exports = {
       }
     );
   },
+  getValidacionFechaCapt: (req, res) => {
+    const Rol = req.body.Rol || req.query.Rol;
+    const Modulo= req.body.Modulo || req.query.Modulo;
+    db.query(
+      `CALL sp_ValidaFechaCaptura('${Rol}','${Modulo}')`,
+      (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data && data.valida) {
+            return res.status(200).send({
+              data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      }
+    );
+  },
 };
