@@ -66,8 +66,8 @@ module.exports = {
           data,
         });
       } else {
-        return res.status(409).send({
-          error: "¡Sin Información!",
+        return res.status(200).send({
+          data,
         });
       }
     });

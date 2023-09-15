@@ -199,6 +199,7 @@ const {
 } = require("../controllers/FichaTecnica.js");
 const { createRaffi, getRaffiDetail, getListaRaffi } = require("../controllers/Raffi.js");
 const { getListaActividadInstitucional } = require("../controllers/ActividadesInstitucionales.js");
+const { getTipoUsuario } = require("../controllers/Entidad.js");
 
 
 
@@ -955,6 +956,14 @@ router.get("/list-raffis",  (req, res) => {
 
 router.get("/list-actividadesinstitucionales",  (req, res) => {
   getListaActividadInstitucional(req, res);
+});
+
+// #############################################
+// ################# Entidades #################
+// #############################################
+
+router.post("/tipo-usuario",  (req, res) => {
+  getTipoUsuario(req, res);
 });
 
 
