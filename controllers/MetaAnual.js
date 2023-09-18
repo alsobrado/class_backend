@@ -10,8 +10,9 @@ module.exports = {
     const CreadoPor = req.body.CreadoPor;
     const Id = req.body.Id;
     const Rol= req.body.Rol;
+    const IdEntidad = req.body.IdEntidad;
     db.query(
-      `CALL sp_AgregarMetaAnual('${MetaAnual}', '${CreadoPor}', '${IdMir}', '${Estado}', '${Id}', '${Rol}')`,
+      `CALL sp_AgregarMetaAnual('${MetaAnual}', '${CreadoPor}', '${IdMir}', '${Estado}', '${Id}', '${Rol}', '${IdEntidad}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
