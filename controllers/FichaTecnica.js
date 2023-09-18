@@ -66,12 +66,12 @@ getListaFichaTecnica: (req, res) => {
       const IdUsuario = req.query.IdUsuario;
       const IdEntidad = req.query.IdEntidad;
       const Rol = req.query.Rol;
-      console.log(req.query);
-      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}') , '${Rol}')`, (err, result) => {
+      
+      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}' , '${Rol}')`, (err, result) => {
 
         if (err) {
           return res.status(500).send({
-            error: `CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}' , '${Rol}')`,
+            error: err,
           });
         }
   
