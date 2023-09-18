@@ -12,6 +12,9 @@ getTipoUsuario: (req, res) => {
 
     let contError = 0;
     let error = "Ingrese:";
+    console.log(req.query); 
+    console.log(req.body);
+
     if (!TipoUsuario || (/^[\s]*$/.test(TipoUsuario))) {
       error += " TipoUsuario,";
       contError++;
@@ -26,7 +29,6 @@ getTipoUsuario: (req, res) => {
       contError++;
     }
     
-    
 
     // Elimina la última coma si existe
     error = error.endsWith(',') ? error.slice(0, -1) : error;
@@ -38,20 +40,20 @@ getTipoUsuario: (req, res) => {
         error: error,
       });
     }
-
-
-    
-
-    db.query(`sp_Entidad_capturador_verificador(?,?,?)`,[TipoUsuario, IdEntidad, IdApp], (err, result) => {
+    db.query(`CALL sp_Entidad_capturador_verificador(?,?,?)`,[TipoUsuario, IdEntidad, IdApp], (err, result) => {
       if (err) {
         return res.status(500).send({
-          error: err.sqlMessage,
+          error: err,
         });
 
       }
-
-      return res.status(201).send({
-        message: "ObjetivoPEENL modificado exitosamente.",
+      
+let data = []
+if(result.length){
+  data=result[0]
+}
+      return res.status(200).send({
+       data
       });
 
     });

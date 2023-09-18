@@ -75,7 +75,8 @@ module.exports = {
 
   //LISTADO COMPLETO
   getProgramasInstitucionesInfo: (req, res) => {
-    db.query(`CALL sp_ListadoProgramasInstituciones()`, (err, result) => {
+    const IdEntidad = req.query.IdEntidad;
+    db.query(`CALL sp_ListadoProgramasInstituciones(?)`,[IdEntidad], (err, result) => {
       if (err) {
         return res.status(500).send({
           error: sqlMessage,
