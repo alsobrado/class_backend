@@ -7,7 +7,7 @@ module.exports = {
   //CREAR
   createDimensionDelIndicador: (req, res) => {
     const DimensionDelIndicador = req.body.DimensionDelIndicador;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const Rol= req.body.Rol;
 
     if (DimensionDelIndicador == null || /^[\s]*$/.test(DimensionDelIndicador)) {
@@ -19,7 +19,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarDimensionDelIndicador('${DimensionDelIndicador}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarDimensionDelIndicador('${DimensionDelIndicador}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -68,8 +68,8 @@ module.exports = {
 
   // DETALLE POR ID
   getDimensionDelIndicadorDetail: (req, res) => {
-    const DimensionDelIndicadorId = req.body.IdDimensionDelIndicador;
-    db.query(`CALL sp_DetalleDimensionDelIndicador('${DimensionDelIndicadorId}')`, (err, result) => {
+    const IdDimensionDelIndicador = req.body.IdDimensionDelIndicador;
+    db.query(`CALL sp_DetalleDimensionDelIndicador('${IdDimensionDelIndicador}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -95,12 +95,12 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyDimensionDelIndicador: (req, res) => {
-    const DimensionDelIndicadorId = req.body.IdDimensionDelIndicador;
+    const IdDimensionDelIndicador = req.body.IdDimensionDelIndicador;
     const NuevoDimensionDelIndicador = req.body.NuevoDimensionDelIndicador;
     const IdUsuarioModificador = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
-    if (DimensionDelIndicadorId == null || /^[\s]*$/.test(DimensionDelIndicadorId)) {
+    if (IdDimensionDelIndicador == null || /^[\s]*$/.test(IdDimensionDelIndicador)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
@@ -112,7 +112,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaDimensionDelIndicador('${DimensionDelIndicadorId}','${NuevoDimensionDelIndicador}','${IdUsuarioModificador}','${Rol}')`,
+        `CALL sp_ModificaDimensionDelIndicador('${IdDimensionDelIndicador}','${NuevoDimensionDelIndicador}','${IdUsuarioModificador}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -143,7 +143,7 @@ module.exports = {
   deleteDimensionDelIndicador: (req, res) => {
     
     const IdDimensionDelIndicador = req.body.IdDimensionDelIndicador;
-    const IdUsuarioModificador = req.body.IdUser;
+    const IdUsuarioModificador = req.body.IdUsuarioModificador;
     const Rol= req.body.Rol;
 
     db.query(

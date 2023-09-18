@@ -7,7 +7,7 @@ module.exports = {
     const FechaCapturaInicio = req.body.FechaCapturaInicio;
     const FechaCapturaFinal = req.body.FechaCapturaFinal;
     const Modulo = req.body.Modulo;
-    const IdUsuarioCreador = req.body.IdUsuarioCreador;
+    const CreadoPor = req.body.CreadoPor;
     const Rol= req.body.Rol;
     
 
@@ -34,11 +34,11 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaCapturaInicio}', '${FechaCapturaFinal}','${Modulo}', '${IdUsuarioCreador}', '${Rol}')`,
+        `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaCapturaInicio}', '${FechaCapturaFinal}','${Modulo}', '${CreadoPor}', '${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
-              error: "Error",
+              error: `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaCapturaInicio}', '${FechaCapturaFinal}','${Modulo}', '${IdUsuarioCreador}', '${Rol}')`,
             });
           }
           if (result.length) {
@@ -85,13 +85,13 @@ module.exports = {
 
   // DETALLE POR ID
   getFechaDeCapturaDetail: (req, res) => {
-    const FechaDeCapturaId = req.body.IdFechaDeCaptura;
+    const IdFechaDeCaptura = req.body.IdFechaDeCaptura;
     db.query(
-      `CALL sp_DetalleFechaDeCaptura('${FechaDeCapturaId}')`,
+      `CALL sp_DetalleFechaDeCaptura('${IdFechaDeCaptura}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: `CALL sp_DetalleFechaDeCaptura('${IdFechaDeCaptura}')`,
           });
         }
         if (result.length) {
@@ -116,14 +116,14 @@ module.exports = {
   //MODIFICA POR ID
   modifyFechaDeCaptura: (req, res) => {
     const NuevoDescripcion = req.body.NuevoDescripcion;
-    const FechaDeCapturaId = req.body.IdFechaDeCaptura;
+    const IdFechaDeCaptura = req.body.IdFechaDeCaptura;
     const NuevoFechaCapturaInicio = req.body.NuevoFechaCapturaInicio;
     const NuevoFechaCapturaFinal = req.body.NuevoFechaCapturaFinal;
     const NuevoModulo = req.body.NuevoModulo;
-    const IdUsuarioModificador = req.body.ModificadoPor;
+    const ModificadoPor = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
-    if (FechaDeCapturaId == null || /^[\s]*$/.test(FechaDeCapturaId)) {
+    if (IdFechaDeCaptura == null || /^[\s]*$/.test(IdFechaDeCaptura)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
@@ -147,7 +147,7 @@ module.exports = {
         });
       } else {
       db.query(
-        `CALL sp_ModificaFechaDeCaptura('${FechaDeCapturaId}','${NuevoDescripcion}','${NuevoFechaCapturaInicio}','${NuevoFechaCapturaFinal}','${NuevoModulo}','${IdUsuarioModificador}','${Rol}')`,
+        `CALL sp_ModificaFechaDeCaptura('${IdFechaDeCaptura}','${NuevoDescripcion}','${NuevoFechaCapturaInicio}','${NuevoFechaCapturaFinal}','${NuevoModulo}','${ModificadoPor}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -198,6 +198,36 @@ module.exports = {
           return res.status(200).send({
             result: data,
           });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      }
+    );
+  },
+  getValidacionFechaCapt: (req, res) => {
+    const Rol = req.body.Rol || req.query.Rol;
+    const Modulo= req.body.Modulo || req.query.Modulo;
+    db.query(
+      `CALL sp_ValidaFechaCaptura('${Rol}','${Modulo}')`,
+      (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          if (data && data.valida) {
+            return res.status(200).send({
+              data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
         } else {
           return res.status(409).send({
             error: "¡Sin Información!",

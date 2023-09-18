@@ -5,14 +5,14 @@ module.exports = {
 //Crea Ficha Tecnica
   createFichaTecnica: (req, res) => {
     const FichaTecnica = req.body.FichaTecnica;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const IdMir = req.body.IdMir;
     const IdMa = req.body.IdMa;
     const Id = req.body.Id;
     const Estado = req.body.Estado;
     const Rol= req.body.Rol;
 
-      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -34,8 +34,8 @@ module.exports = {
 
 //detalle ficha tecnica
   getFichaTecnicaDetail: (req, res) => {
-    const idFT = req.body.IdFichaTecnica;
-    db.query(`CALL sp_DetalleFichaTecnica('${idFT}')`, (err, result) => {
+    const idFichaTecnica = req.body.IdFichaTecnica;
+    db.query(`CALL sp_DetalleFichaTecnica('${idFichaTecnica}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -63,15 +63,15 @@ module.exports = {
 
 //LISTADO COMPLETO
 getListaFichaTecnica: (req, res) => {
-    const IdUsuario = req.query.IdUsuario;
-      const IdInstitucion = req.query.IdInstitucion;
-      const Rol = req.body.Rol;
-
-      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdInstitucion}') , '${Rol}')`, (err, result) => {
+      const IdUsuario = req.query.IdUsuario;
+      const IdEntidad = req.query.IdEntidad;
+      const Rol = req.query.Rol;
+      console.log(req.query);
+      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}') , '${Rol}')`, (err, result) => {
 
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: `CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}' , '${Rol}')`,
           });
         }
   

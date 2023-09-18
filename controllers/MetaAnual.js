@@ -7,11 +7,11 @@ module.exports = {
     const IdMir = req.body.IdMir;
     const Estado = req.body.Estado;
     const MetaAnual = req.body.MetaAnual;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const Id = req.body.Id;
     const Rol= req.body.Rol;
     db.query(
-      `CALL sp_AgregarMetaAnual('${MetaAnual}', '${IdUsuarioCreador}', '${IdMir}', '${Estado}', '${Id}', '${Rol}')`,
+      `CALL sp_AgregarMetaAnual('${MetaAnual}', '${CreadoPor}', '${IdMir}', '${Estado}', '${Id}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
@@ -41,14 +41,14 @@ module.exports = {
   //LISTADO COMPLETO
   getListaMetaAnual: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
-    const IdInstitucion = req.query.IdInstitucion;
-    const Rol = req.body.Rol;
+    const IdEntidad = req.query.IdEntidad;
+    const Rol = req.query.Rol;
     db.query(
-      `CALL sp_ListadoMetaAnual('${IdUsuario}', '${IdInstitucion}') , '${Rol}')`,
+      `CALL sp_ListadoMetaAnual('${IdUsuario}', '${IdEntidad}' , '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
 

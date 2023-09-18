@@ -6,42 +6,54 @@ const db = require("../config/db.js");
 module.exports = {
   //CREAR
   createObjetivo: (req, res) => {
-    const Objetivo = req.body.Objetivo;
-    const IdUsuarioCreador = req.body.CreadoPor;
-    const Rol= req.body.Rol;
+    
 
-    if (Objetivo == null || /^[\s]*$/.test(Objetivo)) {
-      return res.status(409).send({
-        error: "Ingrese Objetivo",
-      });
-    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
-      return res.status(409).send({
-        error: "Ingrese Rol",
-      });
-    } else {
-      db.query(`CALL sp_AgregarObjetivo('${Objetivo}', '${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
-        if (err) {
-          return res.status(500).send({
-            error: "Error",
-          });
-        }
-        if (result.length) {
-          const data = result[0][0];
-          if (data.error) {
-            return res.status(409).send({
-              result: data,
-            });
-          }
-          return res.status(200).send({
-            data,
-          });
-        } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
-          });
-        }
+    const { Objetivo, CreadoPor, Rol } = req.body;
+    
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!Objetivo || (/^[\s]*$/.test(Objetivo))) {
+      error += " Objetivo,";
+      contError++;
+    }
+    if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
+      error += " CreadoPor,";
+      contError++;
+    }
+    
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
       });
     }
+
+    db.query(`CALL sp_AgregarObjetivo(?,?,?)`,[Objetivo, CreadoPor, Rol ], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err.sqlMessage,
+        });
+
+      }
+
+      return res.status(201).send({
+        message: "Objetivo creada exitosamente.",
+      });
+
+    });
+  
+  
+
+    
   },
 
   //LISTADO COMPLETO
@@ -95,48 +107,64 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyObjetivo: (req, res) => {
-    const ObjetivoId = req.body.IdObjetivo;
-    const NuevoObjetivo = req.body.NuevoObjetivo;
-    const IdUsuarioModificador = req.body.ModificadoPor;
-    const Rol = req.body.Rol;
 
-    if (ObjetivoId == null || /^[\s]*$/.test(ObjetivoId)) {
-      return res.status(409).send({
-        error: "Ingrese Id",
-      });
+
+
+    const { IdObjetivo,NuevoObjetivo, ModificadoPor,  Rol } = req.body;
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!IdObjetivo || (/^[\s]*$/.test(IdObjetivo))) {
+      error += " IdObjetivo,";
+      contError++;
+    }
+
+    if (!NuevoObjetivo || (/^[\s]*$/.test(NuevoObjetivo))) {
+      error += " NuevoObjetivo,";
+      contError++;
+    }
+
+    if (!ModificadoPor || (/^[\s]*$/.test(ModificadoPor))) {
+      error += " ModificadoPor,";
+      contError++;
     }
     
-    if (NuevoObjetivo == null || /^[\s]*$/.test(NuevoObjetivo)) {
-      return res.status(409).send({
-        error: "Ingrese Nuevo Objetivo",
-      });
-    } else {
-      db.query(
-        `CALL sp_ModificaObjetivo('${ObjetivoId}','${NuevoObjetivo}','${IdUsuarioModificador}','${Rol}')`,
-        (err, result) => {
-          if (err) {
-            return res.status(500).send({
-              error: "Error",
-            });
-          }
-          if (result.length) {
-            const data = result[0][0];
-            if (data.error) {
-              return res.status(409).send({
-                result: data,
-              });
-            }
-            return res.status(200).send({
-              result: data,
-            });
-          } else {
-            return res.status(409).send({
-              error: "¡Sin Información!",
-            });
-          }
-        }
-      );
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
     }
+
+
+  
+
+     // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
+      });
+    }
+
+    db.query(`CALL sp_ModificaObjetivo(?,?,?,?)`,[IdObjetivo,NuevoObjetivo, ModificadoPor, Rol ], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err.sqlMessage,
+        });
+
+      }
+
+      return res.status(201).send({
+        message: "Objetivo modificado exitosamente.",
+      });
+
+    });
+
+
+
+
+  
   },
 
   //BORRADO LOGICO

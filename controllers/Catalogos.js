@@ -9,7 +9,7 @@ module.exports = {
   createCatalogos: (req, res) => {
     const Descripcion = req.body.Descripcion;
     const Tabla = req.body.Tabla;
-    const IdUsuarioCreador = req.body.IdUser;
+    const CreadoPor = req.body.IdUser;
     const Rol= req.body.Rol;
     
     if (Tabla == null || /^[\s]*$/.test(Tabla)) {
@@ -27,7 +27,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarPorCatalogo('${Tabla}', '${Descripcion}','${IdUsuarioCreador}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarPorCatalogo('${Tabla}', '${Descripcion}','${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -55,11 +55,11 @@ module.exports = {
     deleteCatalogos: (req, res) => {
         const Id = req.body.Id;
         const Tabla = req.body.Tabla;
-        const IdModificadoPor = req.body.IdUser;
+        const ModificadoPor = req.body.ModificadoPor;
         const Rol= req.body.Rol;
 
         db.query(
-          `CALL sp_BajaLogicaPorCatalogos('${Id}', '${Tabla}','${IdModificadoPor}', '${Rol}')`,
+          `CALL sp_BajaLogicaPorCatalogos('${Id}', '${Tabla}','${ModificadoPor}', '${Rol}')`,
           (err, result) => {
             if (err) {
               return res.status(500).send({
@@ -90,9 +90,9 @@ module.exports = {
       //MODIFICAR
   modifyCatalogos: (req, res) => {
     const Id = req.body.Id;
-    const Descripcion = req.body.NuevaDescripcion;
+    const NuevoDescripcion = req.body.NuevoDescripcion;
     const Tabla = req.body.Tabla;
-    const IdModificadoPor = req.body.IdUser;
+    const ModificadoPor = req.body.ModificadoPor;
     const Rol = req.body.Rol;
 
 
@@ -107,13 +107,13 @@ module.exports = {
       });
     }
     
-    if (Descripcion == null || /^[\s]*$/.test(Descripcion)) {
+    if (NuevoDescripcion == null || /^[\s]*$/.test(NuevoDescripcion)) {
       return res.status(409).send({
         error: "Ingrese NuevaDescripcion",
       });
     } else {
       db.query(
-        `CALL sp_ModificaPorCatalogo('${Id}','${Descripcion}','${Tabla}','${IdModificadoPor}','${Rol}')`,
+        `CALL sp_ModificaPorCatalogo('${Id}','${NuevoDescripcion}','${Tabla}','${ModificadoPor}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({

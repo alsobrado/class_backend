@@ -6,14 +6,14 @@ module.exports = {
 //Crea Raffi
 createRaffi: (req, res) => {
         const Raffi = req.body.Raffi;
-        const IdUsuarioCreador = req.body.CreadoPor;
+        const CreadoPor = req.body.CreadoPor;
         const IdMir = req.body.IdMir;
         const IdMa = req.body.IdMa;
         const Id = req.body.Id;
         const Estado = req.body.Estado;
         const Rol= req.body.Rol;
     
-          db.query(`CALL sp_AgregarRAFFI('${Raffi}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
+          db.query(`CALL sp_AgregarRAFFI('${Raffi}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
             if (err) {
               return res.status(500).send({
                 error: "Error",
@@ -34,12 +34,14 @@ createRaffi: (req, res) => {
 },
 
 modifyRaffi: (req, res) => {
-  const Raffi = req.body.Raffi;
+  
   const Id = req.body.Id;
-  const IdUsuarioModificador = req.body.ModificadoPor;
+  const Raffi = req.body.Raffi;
+  const ModificadoPor = req.body.ModificadoPor;
+  const Rol = req.body.Rol;
 
 
-    db.query(`CALL sp_ModificaRAFFI('${Id}','${Raffi}', '${IdUsuarioModificador}' )`, (err, result) => {
+    db.query(`CALL sp_ModificaRAFFI('${Id}','${Raffi}', '${ModificadoPor}', '${Rol}' )`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -61,9 +63,10 @@ modifyRaffi: (req, res) => {
 
 //detalle ficha tecnica
 getRaffiDetail: (req, res) => {
-    const idRF = req.body.IdFichaTecnica;
-    db.query(`('${idRF}')`, (err, result) => {
+    const IdRF = req.body.IdRF;
+    db.query(`CALL sp_DetalleRAFFI('${IdRF}')`, (err, result) => {
       if (err) {
+        
         return res.status(500).send({
           error: "Error",
         });
@@ -90,10 +93,10 @@ getRaffiDetail: (req, res) => {
 //LISTADO COMPLETO
 getListaRaffi: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
-      const IdInstitucion = req.query.IdInstitucion;
+      
      const Rol =req.query.Rol
      
-      db.query(`CALL sp_ListadoRAFFI('${IdUsuario}', '${IdInstitucion}' , '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_ListadoRAFFI('${IdUsuario}', '${Rol}')`, (err, result) => {
 
         if (err) {
           return res.status(500).send({
@@ -103,7 +106,7 @@ getListaRaffi: (req, res) => {
   
         if (result.length ) {
           const data = result[0];
-         // console.log(data);
+         
           return res.status(200).send({
             data,
           });

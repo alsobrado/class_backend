@@ -8,9 +8,9 @@ module.exports = {
     
     const MIR = req.body.MIR;
     const Estado = req.body.Estado;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const Anio = req.body.AnioFiscal;
-    const Institucion = req.body.Institucion;
+    const IdEntidad = req.body.IdEntidad;
     const Programa = req.body.Programa;
     const Tematica = req.body.Tematica;
     const Eje = req.body.Eje;
@@ -33,10 +33,10 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${IdUsuarioCreador}', '${Anio}', '${Institucion}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}', '${Rol}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${CreadoPor}', '${Anio}', '${IdEntidad}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}', '${Rol}')`,  (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
         if (result.length) {
@@ -61,12 +61,12 @@ module.exports = {
     //LISTADO COMPLETO
     getMIRInfo: (req, res) => {
       const IdUsuario = req.query.IdUsuario;
-      const IdInstitucion = req.query.IdInstitucion;
-      const Rol = req.body.Rol;
-      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdInstitucion}') , '${Rol}')`, (err, result) => {
+      const IdEntidad = req.query.IdEntidad;
+      const Rol = req.query.Rol;
+      db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}' , '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
   
@@ -154,7 +154,7 @@ module.exports = {
     
     const IdMir = req.body.IdMir;
     const Coment = req.body.Coment;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
     const MIR_MA = req.body.MIR_MA;
 
     if (IdMir == null || /^[\s]*$/.test(IdMir)) {
@@ -162,7 +162,7 @@ module.exports = {
         error: "Ingrese IdMir",
       });
     } else {
-      db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${IdUsuarioCreador}', '${MIR_MA}')`,  (err, result) => {
+      db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${CreadoPor}', '${MIR_MA}')`,  (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
