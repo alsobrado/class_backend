@@ -19,20 +19,20 @@ module.exports = {
       contError++;
     }
     
-    if (!MetaAnual || (/^[\s]*$/.test(MetaAnual))) {
-      error += " MetaAnual,";
-      contError++;
-    }
+    // if (!MetaAnual || (/^[\s]*$/.test(MetaAnual))) {
+    //   error += " MetaAnual,";
+    //   contError++;
+    // }
 
     if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
       error += " CreadoPor,";
       contError++;
     }
 
-    if (!Id || (/^[\s]*$/.test(Id))) {
-      error += " Id,";
-      contError++;
-    }
+    // if (!Id || (/^[\s]*$/.test(Id))) {
+    //   error += " Id,";
+    //   contError++;
+    // }
     
     if (!Rol || (/^[\s]*$/.test(Rol))) {
       error += " Rol,";
