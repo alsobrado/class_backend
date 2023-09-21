@@ -4,19 +4,43 @@ module.exports = {
 
 //Crea Ficha Tecnica
   createFichaTecnica: (req, res) => {
-    const FichaTecnica = req.body.FichaTecnica;
-    const CreadoPor = req.body.CreadoPor;
-    const IdMir = req.body.IdMir;
-    const IdMa = req.body.IdMa;
-    const Id = req.body.Id;
-    const Estado = req.body.Estado;
-    const Rol= req.body.Rol;
-    const IdEntidad = req.body.IdEntidad;
+  
+    //const IdEntidad = req.body.IdEntidad;
 
-      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}', '${IdEntidad}')`, (err, result) => {
+    const {FichaTecnica,  CreadoPor, IdMir, IdMa, Id, Estado, Rol } = req.body;
+    console.log(req.body);
+
+    if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
+      error += " CreadoPor,";
+      contError++;
+    }
+
+    if (!IdMir || (/^[\s]*$/.test(IdMir))) {
+      error += " IdMir,";
+      contError++;
+    }
+
+    if (!IdMa || (/^[\s]*$/.test(IdMa))) {
+      error += " IdMa,";
+      contError++;
+    }
+
+    if (!Estado || (/^[\s]*$/.test(Estado))) {
+      error += " Estado,";
+      contError++;
+    }
+
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+
+
+      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}'`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err.sqlMessage,
           });
         }
         if (result.length) {
