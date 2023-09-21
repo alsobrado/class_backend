@@ -11,8 +11,9 @@ module.exports = {
     const Id = req.body.Id;
     const Estado = req.body.Estado;
     const Rol= req.body.Rol;
+    const IdEntidad = req.body.IdEntidad;
 
-      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
+      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}', '${IdEntidad}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
