@@ -38,7 +38,7 @@ module.exports = {
         (err, result) => {
           if (err) {
             return res.status(500).send({
-              error: `CALL sp_AgregarFechaDeCaptura('${Descripcion}', '${FechaCapturaInicio}', '${FechaCapturaFinal}','${Modulo}', '${IdUsuarioCreador}', '${Rol}')`,
+              error: err
             });
           }
           if (result.length) {
