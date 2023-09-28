@@ -6,27 +6,35 @@ module.exports = {
   //CREAR
   createProgramagraPresupuestario: (req, res) => {
 
-    const { NombrePrograma, IdEntidad, CreadoPor, Rol } = req.body;
+    const { NombrePrograma, IdEntidad, CreadoPor, Rol, Conac, Consecutivo } = req.body;
 
     let contError = 0;
     let error = "Ingrese:";
     if (!NombrePrograma || (/^[\s]*$/.test(NombrePrograma))) {
-      error += " NombrePrograma,";
+      error += "NombrePrograma,";
       contError++;
     }
     if (!IdEntidad || (/^[\s]*$/.test(IdEntidad))) {
-      error += " IdEntidad,";
+      error += "IdEntidad,";
       contError++;
     }
     if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
-      error += " CreadoPor,";
+      error += "CreadoPor,";
       contError++;
     }
     if (!Rol || (/^[\s]*$/.test(Rol))) {
-      error += " Rol,";
+      error += "Rol,";
       contError++;
     }
-
+    if (!Conac || (/^[\s]*$/.test(Conac))) {
+      error += "Conac,";
+      contError++;
+    }
+    if (!Consecutivo || (/^[\s]*$/.test(Consecutivo))) {
+      error += "Consecutivo,";
+      contError++;
+    }
+    console.log(req.body);
 
     // Elimina la última coma si existe
     error = error.endsWith(',') ? error.slice(0, -1) : error;
@@ -38,7 +46,7 @@ module.exports = {
         error: error,
       });
     }
-    db.query(`CALL sp_AgregarProgramaPresupuestario(?, ?, ?, ?)`,[NombrePrograma, IdEntidad, CreadoPor, Rol  ], (err, result) => {
+    db.query(`CALL sp_AgregarProgramaPresupuestario(?, ?, ?, ?, ?, ?)`,[NombrePrograma, IdEntidad, CreadoPor, Rol ,Conac, Consecutivo  ], (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err.sqlMessage,

@@ -9,7 +9,9 @@ module.exports = {
 
     const {FichaTecnica,  CreadoPor, IdMir, IdMa, Id, Estado, Rol } = req.body;
     console.log(req.body);
-
+    let contError = 0;
+    let error = "Ingrese:";
+    
     if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
       error += " CreadoPor,";
       contError++;

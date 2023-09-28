@@ -3,7 +3,9 @@ module.exports = {
   //LISTADO COMPLETO
     getListas: (req, res) => {
     const {Tabla,ValorCondicion}=req.query
-    db.query(`CALL sp_ListadoPorCatalogo(?,?)`,[Tabla,ValorCondicion], (err, result) => {
+    
+    console.log("hola no se si traje algo: ",req.query);
+    db.query(`CALL sp_ListadoPorCatalogo(?,?)`,[Tabla, ValorCondicion], (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err,
