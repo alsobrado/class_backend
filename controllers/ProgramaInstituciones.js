@@ -79,7 +79,7 @@ module.exports = {
     db.query(`CALL sp_ListadoProgramasInstituciones(?)`,[IdEntidad], (err, result) => {
       if (err) {
         return res.status(500).send({
-          error: sqlMessage,
+          error: err.sqlMessage,
         });
       }
 
