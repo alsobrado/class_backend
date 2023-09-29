@@ -24,7 +24,7 @@ module.exports = {
         if (err) {
           
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
         if (result.length) {
