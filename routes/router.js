@@ -208,6 +208,7 @@ const {
 } = require("../controllers/ActividadesInstitucionales.js");
 const { getTipoUsuario } = require("../controllers/Entidad.js");
 const { getListas } = require("../controllers/Listas.js");
+const { getListaPAE } = require("../controllers/PAE.js");
 
 // #######################################################
 // ################### Anios Fiscales  ###################
@@ -1007,5 +1008,11 @@ router.get("/list-catalogos", (req, res) => {
   getListas(req, res);
 });
 
+// #############################################
+// ################# PAE #################
+// #############################################
+router.get("/list-pae", (req, res) => {
+  getListaPAE(req, res);
+});
 
 module.exports = router;
