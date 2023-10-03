@@ -6,37 +6,54 @@ const db = require("../config/db.js");
 module.exports = {
   //CREAR
   createLineaDeAccion: (req, res) => {
-    const LineaDeAccion = req.body.LineaDeAccion;
-    const IdUsuarioCreador = req.body.CreadoPor;
+   
 
-    if (LineaDeAccion == null || /^[\s]*$/.test(LineaDeAccion)) {
-      return res.status(409).send({
-        error: "Ingrese Linea De Accion",
-      });
-    } else {
-      db.query(`CALL sp_AgregarLineaDeAccion('${LineaDeAccion}', '${IdUsuarioCreador}')`, (err, result) => {
-        if (err) {
-          return res.status(500).send({
-            error: "Error",
-          });
-        }
-        if (result.length) {
-          const data = result[0][0];
-          if (data.error) {
-            return res.status(409).send({
-              result: data,
-            });
-          }
-          return res.status(200).send({
-            data,
-          });
-        } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
-          });
-        }
+    const { LineaDeAccion, CreadoPor,  Rol } = req.body;
+
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!LineaDeAccion || (/^[\s]*$/.test(LineaDeAccion))) {
+      error += " LineaDeAccion,";
+      contError++;
+    }
+
+    if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
+      error += " CreadoPor,";
+      contError++;
+    }
+    
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
       });
     }
+
+
+    
+
+    db.query(`CALL sp_AgregarLineaDeAccion(?,?,?)`,[LineaDeAccion, CreadoPor, Rol ], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err.sqlMessage,
+        });
+
+      }
+
+      return res.status(201).send({
+        message: "Linea de Accion creada exitosamente.",
+      });
+
+    });
   },
 
   //LISTADO COMPLETO
@@ -63,8 +80,8 @@ module.exports = {
 
   // DETALLE POR ID
   getLineaDeAccionDetail: (req, res) => {
-    const LineaDeAccionId = req.body.IdLineaDeAccion;
-    db.query(`CALL sp_DetalleLineaDeAccion('${LineaDeAccionId}')`, (err, result) => {
+    const IdLineaDeAccion = req.body.IdLineaDeAccion;
+    db.query(`CALL sp_DetalleLineaDeAccion('${IdLineaDeAccion}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -90,81 +107,111 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyLineaDeAccion: (req, res) => {
-    const LineaDeAccionId = req.body.IdLineaDeAccion;
-    const NuevoLineaDeAccion = req.body.NuevoLineaDeAccion;
-    const IdUsuarioModificador = req.body.ModificadoPor;
 
-    if (LineaDeAccionId == null || /^[\s]*$/.test(LineaDeAccionId)) {
-      return res.status(409).send({
-        error: "Ingrese Id",
-      });
+
+    const { IdLineaDeAccion,NuevoLineaDeAccion, ModificadoPor,  Rol } = req.body;
+
+    
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!IdLineaDeAccion || (/^[\s]*$/.test(IdLineaDeAccion))) {
+      error += " IdLineaDeAccion,";
+      contError++;
+    }
+
+    if (!NuevoLineaDeAccion || (/^[\s]*$/.test(NuevoLineaDeAccion))) {
+      error += " NuevoLineaDeAccion,";
+      contError++;
+    }
+
+    if (!ModificadoPor || (/^[\s]*$/.test(ModificadoPor))) {
+      error += " ModificadoPor,";
+      contError++;
     }
     
-    if (NuevoLineaDeAccion == null || /^[\s]*$/.test(NuevoLineaDeAccion)) {
-      return res.status(409).send({
-        error: "Ingrese Nuevo Linea De Accion",
-      });
-    } else {
-      db.query(
-        `CALL sp_ModificaLineaDeAccion('${LineaDeAccionId}','${NuevoLineaDeAccion}','${IdUsuarioModificador}')`,
-        (err, result) => {
-          if (err) {
-            return res.status(500).send({
-              error: "Error",
-            });
-          }
-          if (result.length) {
-            const data = result[0][0];
-            if (data.error) {
-              return res.status(409).send({
-                result: data,
-              });
-            }
-            return res.status(200).send({
-              result: data,
-            });
-          } else {
-            return res.status(409).send({
-              error: "¡Sin Información!",
-            });
-          }
-        }
-      );
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
     }
+
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
+      });
+    } 
+
+    db.query(`CALL  sp_ModificaLineaDeAccion(?,?,?,?)`,[IdLineaDeAccion, NuevoLineaDeAccion, ModificadoPor, Rol ], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err.sqlMessage,
+        });
+
+      }
+
+      return res.status(201).send({
+        message: "Linea de Accion eliminado exitosamente.",
+      });
+
+    });
+   
+    
+    
   },
 
   //BORRADO LOGICO
   deleteLineaDeAccion: (req, res) => {
     
-    const IdLineaDeAccion = req.body.IdLineaDeAccion;
-    const IdUsuarioModificador = req.body.IdUser;
     
-    db.query(
-      `CALL sp_BajaLogicaLineaDeAccion('${IdLineaDeAccion}', '${IdUsuarioModificador}')`,
-      (err, result) => {
-        if (err) {
-          return res.status(500).send({
-            error: "Error",
-          });
-        }
-        if (result.length) {
-          const data = result[0][0];
-          if (data.error) {
-            
-            return res.status(409).send({
-              result: data,
-            });
-            
-          }
-          return res.status(200).send({
-            result: data,
-          });
-        } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
-          });
-        }
-      }
-    );
+
+    const { IdLineaDeAccion, ModificadoPor,  Rol } = req.body;
+
+    let contError = 0;
+    let error = "Ingrese:";
+    if (!IdLineaDeAccion || (/^[\s]*$/.test(IdLineaDeAccion))) {
+      error += " IdLineaDeAccion,";
+      contError++;
+    }
+
+    if (!ModificadoPor || (/^[\s]*$/.test(ModificadoPor))) {
+      error += " ModificadoPor,";
+      contError++;
+    }
+    
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+     // Elimina la última coma si existe
+     error = error.endsWith(',') ? error.slice(0, -1) : error;
+     //Remplaza la ultima coma por un " y "
+     error = error.replace(/,([^,]*)$/, ' y$1');
+     if (contError != 0) {
+ 
+       return res.status(400).send({
+         error: error,
+       });
+     }
+ 
+     db.query(`CALL sp_BajaLogicaLineaDeAccion(?,?,?)`,[IdLineaDeAccion, ModificadoPor, Rol ], (err, result) => {
+       if (err) {
+         return res.status(500).send({
+           error: err.sqlMessage,
+         });
+ 
+       }
+ 
+       return res.status(201).send({
+         message: "Linea de Accion eliminado exitosamente.",
+       });
+ 
+     });
+
+    
   },
 };

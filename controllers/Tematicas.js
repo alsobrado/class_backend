@@ -6,14 +6,19 @@ module.exports = {
   //CREAR
   createTematica: (req, res) => {
     const Tematica = req.body.Tematica;
-    const IdUsuarioCreador = req.body.CreadoPor;
-  
+    const CreadoPor = req.body.CreadoPor;
+    const Rol= req.body.Rol;
+
     if (Tematica == null || /^[\s]*$/.test(Tematica)) {
       return res.status(409).send({
         error: "Ingrese tematica",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarTematica('${Tematica}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarTematica('${Tematica}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -62,8 +67,8 @@ module.exports = {
 
   // DETALLE POR ID
   getTematicaDetail: (req, res) => {
-    const idTematica = req.body.idTematica;
-    db.query(`CALL sp_DetalleTematica('${idTematica}')`, (err, result) => {
+    const IdTematica = req.body.IdTematica;
+    db.query(`CALL sp_DetalleTematica('${IdTematica}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -91,7 +96,8 @@ module.exports = {
   modifyTematica: (req, res) => {
     const IdTematica = req.body.IdTematica;
     const NuevoTematica = req.body.NuevoTematica;
-    const IdUsuarioModificador = req.body.ModificadoPor;
+    const ModificadoPor = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (IdTematica == null || /^[\s]*$/.test(IdTematica)) {
       return res.status(409).send({
@@ -105,7 +111,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaTematica('${IdTematica}','${NuevoTematica}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaTematica('${IdTematica}','${NuevoTematica}','${ModificadoPor}','${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -137,9 +143,10 @@ module.exports = {
     
     const IdTematica = req.body.IdTematica;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaTematica('${IdTematica}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaTematica('${IdTematica}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

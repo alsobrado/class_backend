@@ -7,14 +7,19 @@ module.exports = {
   //CREAR
   createEjePND: (req, res) => {
     const EjePND = req.body.EjePND;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
+    const Rol= req.body.Rol;
 
     if (EjePND == null || /^[\s]*$/.test(EjePND)) {
       return res.status(409).send({
         error: "Ingrese Eje PND",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarEjePND('${EjePND}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarEjePND('${EjePND}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -90,11 +95,13 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyEjePND: (req, res) => {
-    const EjePNDId = req.body.IdEjePND;
+    const IdEjePND = req.body.IdEjePND;
     const NuevoEjePND = req.body.NuevoEjePND;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
-    if (EjePNDId == null || /^[\s]*$/.test(EjePNDId)) {
+
+    if (IdEjePND == null || /^[\s]*$/.test(IdEjePND)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
@@ -106,7 +113,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaEjePND('${EjePNDId}','${NuevoEjePND}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaEjePND('${IdEjePND}','${NuevoEjePND}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -138,9 +145,10 @@ module.exports = {
     
     const IdEjePND = req.body.IdEjePND;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaEjePND('${IdEjePND}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaEjePND('${IdEjePND}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

@@ -7,14 +7,18 @@ module.exports = {
   //CREAR
   createFrecuencia: (req, res) => {
     const Frecuencia = req.body.Frecuencia;
-    const IdUsuarioCreador = req.body.CreadoPor;
-
+    const CreadoPor = req.body.CreadoPor;
+    const Rol= req.body.Rol;
     if (Frecuencia == null || /^[\s]*$/.test(Frecuencia)) {
       return res.status(409).send({
         error: "Ingrese Frecuencia",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarFrecuencia('${Frecuencia}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarFrecuencia('${Frecuencia}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -63,8 +67,8 @@ module.exports = {
 
   // DETALLE POR ID
   getFrecuenciaDetail: (req, res) => {
-    const FrecuenciaId = req.body.IdFrecuencia;
-    db.query(`CALL sp_DetalleFrecuencia('${FrecuenciaId}')`, (err, result) => {
+    const IdFrecuencia = req.body.IdFrecuencia;
+    db.query(`CALL sp_DetalleFrecuencia('${IdFrecuencia}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -90,11 +94,12 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyFrecuencia: (req, res) => {
-    const FrecuenciaId = req.body.IdFrecuencia;
+    const IdFrecuencia = req.body.IdFrecuencia;
     const NuevoFrecuencia = req.body.NuevoFrecuencia;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
-    if (FrecuenciaId == null || /^[\s]*$/.test(FrecuenciaId)) {
+    if (IdFrecuencia == null || /^[\s]*$/.test(IdFrecuencia)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
@@ -106,7 +111,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaFrecuencia('${FrecuenciaId}','${NuevoFrecuencia}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaFrecuencia('${IdFrecuencia}','${NuevoFrecuencia}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -138,9 +143,10 @@ module.exports = {
     
     const IdFrecuencia = req.body.IdFrecuencia;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaFrecuencia('${IdFrecuencia}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaFrecuencia('${IdFrecuencia}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

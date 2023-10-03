@@ -7,14 +7,19 @@ module.exports = {
   //CREAR
   createEje: (req, res) => {
     const Eje = req.body.Eje;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
+    const Rol= req.body.Rol;
 
     if (Eje == null || /^[\s]*$/.test(Eje)) {
       return res.status(409).send({
         error: "Ingrese Eje",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarEje('${Eje}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarEje('${Eje}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -63,8 +68,8 @@ module.exports = {
 
   // DETALLE POR ID
   getEjeDetail: (req, res) => {
-    const EjeId = req.body.IdEje;
-    db.query(`CALL sp_DetalleEje('${EjeId}')`, (err, result) => {
+    const IdEje = req.body.IdEje;
+    db.query(`CALL sp_DetalleEje('${IdEje}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -90,11 +95,12 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyEje: (req, res) => {
-    const EjeId = req.body.IdEje;
+    const IdEje = req.body.IdEje;
     const NuevoEje = req.body.NuevoEje;
-    const IdUsuarioModificador = req.body.ModificadoPor;
+    const IdUsuarioModificador = req.body.IdUsuarioModificador;
+    const Rol = req.body.Rol;
 
-    if (EjeId == null || /^[\s]*$/.test(EjeId)) {
+    if (IdEje == null || /^[\s]*$/.test(IdEje)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
@@ -106,7 +112,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaEje('${EjeId}','${NuevoEje}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaEje('${IdEje}','${NuevoEje}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -138,9 +144,10 @@ module.exports = {
     
     const IdEje = req.body.IdEje;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaEje('${IdEje}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaEje('${IdEje}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

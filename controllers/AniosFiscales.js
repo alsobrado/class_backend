@@ -8,14 +8,20 @@ module.exports = {
   //CREAR
   createAnioFiscal: (req, res) => {
     const AnioFiscal = req.body.AnioFiscal;
-    const IdUsuarioCreador = req.body.CreadoPor;
+    const CreadoPor = req.body.CreadoPor;
+    const Rol = req.body.Rol;
 
     if (AnioFiscal == null || /^[\s]*$/.test(AnioFiscal)) {
       return res.status(409).send({
         error: "Ingrese Anio Fiscal",
       });
+    } else
+    if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarAnioFiscal('${AnioFiscal}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarAnioFiscal('${AnioFiscal}', '${CreadoPor}','${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -93,7 +99,8 @@ module.exports = {
   modifyAnioFiscal: (req, res) => {
     const AnioFiscalId = req.body.IdAnioFiscal;
     const NuevoAnioFiscal = req.body.NuevoAnioFiscal;
-    const IdUsuarioModificador = req.body.ModificadoPor;
+    const ModificadoPor = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
     if (AnioFiscalId == null || /^[\s]*$/.test(AnioFiscalId)) {
       return res.status(409).send({
@@ -107,7 +114,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaAnioFiscal('${AnioFiscalId}','${NuevoAnioFiscal}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaAnioFiscal('${AnioFiscalId}','${NuevoAnioFiscal}','${ModificadoPor}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -138,8 +145,9 @@ module.exports = {
   deleteAnioFiscal: (req, res) => {
     const IdAnioFiscal = req.body.IdAnioFiscal;
     const IdUsuarioModificador = req.body.IdUser;
+    const Rol= req.body.Rol;
     db.query(
-      `CALL sp_BajaLogicaAnioFiscal('${IdAnioFiscal}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaAnioFiscal('${IdAnioFiscal}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

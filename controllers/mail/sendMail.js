@@ -9,6 +9,7 @@ module.exports = {
     const message = mailData.message;
     const IdDestinatario = mailData.IdDestinatario;
     const IdRemitente = mailData.IdRemitente;
+    const Rol = req.body.Rol;
 
     var transporter = nodemailer.createTransport({
       host: "smtp.gmail.com",
@@ -24,7 +25,7 @@ module.exports = {
     function getCorreo() {
       return new Promise((resolve, reject) => {
         db.query(
-          `CALL sp_DetalleUsuario('${IdDestinatario}')`,
+          `CALL sp_DetalleUsuario('${IdDestinatario}','${Rol}' )`,
           (err, result) => {
             resolve(result[0][0].CorreoElectronico);
           }
