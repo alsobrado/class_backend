@@ -30,6 +30,49 @@ getListaPAE: (req, res) => {
           });
         }
       });
-  }
+  },
+
+
+
+
+  modifyPAE: (req, res) => {
+    const CampoModificar = req.body.CampoModificar || req.query.CampoModificar;
+    const Campo = req.body.Campo || req.query.Campo;
+    const IdPAE = req.body.IdPAE || req.query.IdPAE;
+
+    
+    console.log("backpae",CampoModificar);
+    if (Campo == null || /^[\s]*$/.test(Campo)) {
+        return res.status(409).send({
+          error: "Ingrese Campo a modificar",
+        });
+      } else {
+      db.query(
+        `CALL sp_ModificaPAE('${CampoModificar}','${Campo}','${IdPAE}')`,
+        (err, result) => {
+          if (err) {
+            return res.status(500).send({
+              error: err,
+            });
+          }
+          if (result.length) {
+            const data = result[0][0];
+            if (data.error) {
+              return res.status(409).send({
+                result: data,
+              });
+            }
+            return res.status(200).send({
+              result: data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
+        }
+      );
+    }
+  },
 
 }
