@@ -206,7 +206,7 @@ const {
 const {
   getListaActividadInstitucional,
 } = require("../controllers/ActividadesInstitucionales.js");
-const { getTipoUsuario } = require("../controllers/Entidad.js");
+const { getTipoUsuario, getEntidadesRelacionadas } = require("../controllers/Entidad.js");
 const { getListas } = require("../controllers/Listas.js");
 const { getListaPAE,modifyPAE } = require("../controllers/PAE.js");
 
@@ -960,7 +960,7 @@ router.get("/detail-fichaTecnica", verifyToken.verifyJWT, (req, res) => {
 // #############################################
 // ################### Raffi ###################
 // #############################################
-router.get("/list-raffis", (req, res) => {
+router.get("/list-raffis", verifyToken.verifyJWT, (req, res) => {
   getListaRaffi(req, res);
 });
 
@@ -981,7 +981,7 @@ router.put("/modify-raffi", verifyToken.verifyJWT, (req, res) => {
 // #############################################
 // ########## Fechas captura ###################
 // #############################################
-router.get("/list-raffis", (req, res) => {
+router.get("/list-raffis", verifyToken.verifyJWT, (req, res) => {
   getListaRaffi(req, res);
 });
 
@@ -989,7 +989,7 @@ router.get("/list-raffis", (req, res) => {
 // ###### Actividad Institucional ##############
 // #############################################
 
-router.get("/list-actividadesinstitucionales", (req, res) => {
+router.get("/list-actividadesinstitucionales", verifyToken.verifyJWT, (req, res) => {
   getListaActividadInstitucional(req, res);
 });
 
@@ -997,26 +997,29 @@ router.get("/list-actividadesinstitucionales", (req, res) => {
 // ################# Entidades #################
 // #############################################
 
-router.post("/tipo-usuario", (req, res) => {
+router.post("/tipo-usuario", verifyToken.verifyJWT, (req, res) => {
   getTipoUsuario(req, res);
 });
 
 // #############################################
 // ################# Listas #################
 // #############################################
-router.get("/list-catalogos", (req, res) => {
+router.get("/list-catalogos", verifyToken.verifyJWT, (req, res) => {
   getListas(req, res);
 });
 
 // #############################################
 // ################# PAE #################
 // #############################################
-router.get("/list-pae", (req, res) => {
+router.get("/list-pae", verifyToken.verifyJWT, (req, res) => {
   getListaPAE(req, res);
 });
 
-router.get("/modify-pae", (req, res) => {
+router.get("/modify-pae", verifyToken.verifyJWT, (req, res) => {
   modifyPAE(req, res);
+});
+router.get("/entidades-relacionadas", verifyToken.verifyJWT, (req, res) => {
+  getEntidadesRelacionadas(req, res);
 });
 
 module.exports = router;

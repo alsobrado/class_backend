@@ -57,5 +57,26 @@ if(result.length){
       });
 
     });
-  }
+  },
+
+  getEntidadesRelacionadas: (req, res) => {
+    db.query(`CALL sp_ListadoEntidadesUsadas()`,[], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err,
+        });
+      }
+
+      if (result.length) {
+        const data = result[0];
+        return res.status(200).send({
+          data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    });
+  },
 }
