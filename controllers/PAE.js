@@ -32,7 +32,33 @@ getListaPAE: (req, res) => {
       });
   },
 
+  createPae: (req, res) => {
+    const Nombre = req.body.Nombre;
+    const CreadoPor = req.body.CreadoPor;
+    const Tipo = req.body.Tipo;
+    const Ruta = req.body.Ruta;
+    const Anio = req.body.Anio;
+    const PerteneceA = req.body.PerteneceA;
 
+      db.query(`CALL sp_AgregarPAE('${Nombre}', '${Tipo}', '${Ruta}', '${Anio}', '${PerteneceA}', '${CreadoPor}')`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: "Error",
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+    
+},
 
 
   modifyPAE: (req, res) => {

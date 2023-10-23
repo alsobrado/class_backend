@@ -208,7 +208,7 @@ const {
 } = require("../controllers/ActividadesInstitucionales.js");
 const { getTipoUsuario, getEntidadesRelacionadas } = require("../controllers/Entidad.js");
 const { getListas } = require("../controllers/Listas.js");
-const { getListaPAE,modifyPAE } = require("../controllers/PAE.js");
+const { getListaPAE,modifyPAE,createPae } = require("../controllers/PAE.js");
 
 // #######################################################
 // ################### Anios Fiscales  ###################
@@ -1013,6 +1013,10 @@ router.get("/list-catalogos", verifyToken.verifyJWT, (req, res) => {
 // #############################################
 router.get("/list-pae", verifyToken.verifyJWT, (req, res) => {
   getListaPAE(req, res);
+});
+
+router.post("/create-pae", verifyToken.verifyJWT, (req, res) => {
+  createPae(req, res);
 });
 
 router.get("/modify-pae", verifyToken.verifyJWT, (req, res) => {
