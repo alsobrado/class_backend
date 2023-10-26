@@ -209,6 +209,7 @@ const {
 const { getTipoUsuario, getEntidadesRelacionadas } = require("../controllers/Entidad.js");
 const { getListas } = require("../controllers/Listas.js");
 const { getListaPAE,modifyPAE,createPae } = require("../controllers/PAE.js");
+const { createPreguntaFrecuente, getPreguntasFrecuentes, deletePreguntasFrecuentes } = require("../controllers/Ayudas.js")
 
 // #######################################################
 // ################### Anios Fiscales  ###################
@@ -1025,5 +1026,20 @@ router.get("/modify-pae", verifyToken.verifyJWT, (req, res) => {
 router.get("/entidades-relacionadas", verifyToken.verifyJWT, (req, res) => {
   getEntidadesRelacionadas(req, res);
 });
+
+//#################################Admin Ayudas####################################
+router.post("/ayuda",(req,res)=>{
+  createPreguntaFrecuente(req,res)
+})
+
+router.get("/ayuda",(req,res)=>{
+  getPreguntasFrecuentes(req,res)
+})
+
+router.delete("/ayuda",(req,res)=>{
+  deletePreguntasFrecuentes(req,res)
+  
+})
+
 
 module.exports = router;
