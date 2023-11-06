@@ -204,7 +204,7 @@ const {
   getListaRaffi,
 } = require("../controllers/Raffi.js");
 const {
-  getListaActividadInstitucional,
+  getListaActividadInstitucional, createActividadInstitucional, deleteActividadInstitucional, getActividadInstitucionalDetail,
 } = require("../controllers/ActividadesInstitucionales.js");
 const { getTipoUsuario, getEntidadesRelacionadas } = require("../controllers/Entidad.js");
 const { getListas } = require("../controllers/Listas.js");
@@ -989,9 +989,31 @@ router.get("/list-raffis", verifyToken.verifyJWT, (req, res) => {
 // ###### Actividad Institucional ##############
 // #############################################
 
-router.get("/list-actividadesinstitucionales", verifyToken.verifyJWT, (req, res) => {
+router.get("/list-actividadesinstitucionales", 
+//verifyToken.verifyJWT, 
+(req, res) => {
   getListaActividadInstitucional(req, res);
 });
+
+router.get("/detail-actividadesinstitucionales", 
+//verifyToken.verifyJWT, 
+(req, res) => {
+  getActividadInstitucionalDetail(req, res);
+});
+
+router.delete("/delete-actividadesinstitucionales", 
+//verifyToken.verifyJWT, 
+(req, res) => {
+  deleteActividadInstitucional(req, res);
+});
+
+router.post("/create-actividadesinstitucionales", 
+//verifyToken.verifyJWT, 
+(req, res) => {
+  createActividadInstitucional(req, res);
+});
+
+
 
 // #############################################
 // ################# Entidades #################

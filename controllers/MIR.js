@@ -117,10 +117,10 @@ module.exports = {
   deleteMir: (req, res) => {
     
     const Id = req.body.Id;
-    const IdUsuarioModificador = req.body.ModificadoPor;
+    const ModificadoPor = req.body.ModificadoPor;
     
     db.query(
-      `CALL sp_BajaLogicaMir('${Id}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaMir('${Id}', '${ModificadoPor}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
