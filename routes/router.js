@@ -176,6 +176,7 @@ const {
   deleteMir,
   createCommentMIR,
   getComentMir,
+  getRelatedModules,
 } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
 const {
@@ -209,6 +210,8 @@ const {
 const { getTipoUsuario, getEntidadesRelacionadas } = require("../controllers/Entidad.js");
 const { getListas } = require("../controllers/Listas.js");
 const { getListaPAE,modifyPAE,createPae } = require("../controllers/PAE.js");
+
+
 
 // #######################################################
 // ################### Anios Fiscales  ###################
@@ -866,6 +869,10 @@ router.post("/coment-mir", verifyToken.verifyJWT, (req, res) => {
 
 router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
   getComentMir(req, res);
+});
+
+router.get("/validateModules-mir", verifyToken.verifyJWT, (req, res) => {
+  getRelatedModules(req, res);
 });
 // Rol: localStorage.getItem("Rol")
 // ##################################################

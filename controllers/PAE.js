@@ -43,7 +43,7 @@ getListaPAE: (req, res) => {
       db.query(`CALL sp_AgregarPAE('${Nombre}', '${Tipo}', '${Ruta}', '${Anio}', '${PerteneceA}', '${CreadoPor}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
         if (result.length) {
