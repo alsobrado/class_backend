@@ -177,6 +177,7 @@ const {
   createCommentMIR,
   getComentMir,
   getRelatedModules,
+  getMAyMTPorIdMIR,
 } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
 const {
@@ -874,6 +875,12 @@ router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
 router.get("/validateModules-mir", verifyToken.verifyJWT, (req, res) => {
   getRelatedModules(req, res);
 });
+
+router.get("/MA-FT-IdMIR", verifyToken.verifyJWT, (req, res) => {
+  getMAyMTPorIdMIR(req, res);
+});
+
+
 // Rol: localStorage.getItem("Rol")
 // ##################################################
 // ################### SEND EMAIL ###################
