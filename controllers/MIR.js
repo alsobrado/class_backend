@@ -285,10 +285,10 @@ console.log(req.body);
       contError++;
     }
 
-    if (!MA || (/^[\s]*$/.test(MA))) {
-      error += " MA,";
-      contError++;
-    }
+    // if (!MA || (/^[\s]*$/.test(MA))) {
+    //   error += " MA,";
+    //   contError++;
+    // }
 
     if (!IdMir || (/^[\s]*$/.test(IdMir))) {
       error += " IdMir,";

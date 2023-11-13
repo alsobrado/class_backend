@@ -42,7 +42,7 @@ module.exports = {
       db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: err.sqlMessage.CreadoPor,
+            error: err.sqlMessage,
           });
         }
         if (result.length) {
