@@ -245,10 +245,11 @@ module.exports = {
   getMAyMTPorIdMIR: (req, res) => {
     const IdMir = req.query.IdMIR;
     db.query(`CALL spx_ObtenerMAyFt(?)`, [IdMir], (err, result) => {
-
+      console.log("err",err);
+      console.log("result",result);
       if (err) {
         return res.status(500).send({
-          error: "Error",
+          error: err,
         });
       }
       if (result.length) {
