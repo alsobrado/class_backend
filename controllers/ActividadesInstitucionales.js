@@ -8,7 +8,7 @@ module.exports = {
     //const IdEntidad = req.body.IdEntidad;
 
     const { ActividadInstitucional, CreadoPor, IdMir, IdMa, IdFT,Id, Estado, Rol } = req.body;
-    console.log(req.body);
+    
     let contError = 0;
     let error = "Ingrese:";
 

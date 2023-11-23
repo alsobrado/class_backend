@@ -24,7 +24,7 @@ module.exports = {
       db.query(`CALL sp_AgregarNotificacion('${IdUsuarioDestino}', '${Titulo}', '${Mensaje}', '${CreadoPor}', '${IdDocumento}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err.sqlState,
           });
         }
         if (result.length) {
@@ -52,7 +52,7 @@ module.exports = {
     db.query(`CALL sp_ListadoNotificaciones('${IdUsuarioDestino}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
-          error: "Error",
+          error: err.sqlState,
         });
       }
       if (result.length) {

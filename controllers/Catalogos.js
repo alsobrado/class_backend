@@ -11,7 +11,7 @@ module.exports = {
     const Tabla = req.body.Tabla;
     const CreadoPor = req.body.IdUser;
     const Rol= req.body.Rol;
-    console.log(req.body);
+    
     
     if (Tabla == null || /^[\s]*$/.test(Tabla)) {
       return res.status(409).send({
@@ -94,7 +94,7 @@ module.exports = {
 
                 
     const {Id,  NuevaDescripcion, Tabla, ModificadoPor,  Rol } = req.body;
-    console.log(req.body);
+    
     
     let contError = 0;
     let error = "Ingrese:";
@@ -124,7 +124,7 @@ module.exports = {
     }
 
 
-    console.log(req.body);
+    
     
     
      
