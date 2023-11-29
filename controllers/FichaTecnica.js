@@ -4,18 +4,45 @@ module.exports = {
 
 //Crea Ficha Tecnica
   createFichaTecnica: (req, res) => {
-    const FichaTecnica = req.body.FichaTecnica;
-    const IdUsuarioCreador = req.body.CreadoPor;
-    const IdMir = req.body.IdMir;
-    const IdMa = req.body.IdMa;
-    const Id = req.body.Id;
-    const Estado = req.body.Estado;
+  
+    //const IdEntidad = req.body.IdEntidad;
+
+    const {FichaTecnica,  CreadoPor, IdMir, IdMa, Id, Estado, Rol } = req.body;
+  
+    let contError = 0;
+    let error = "Ingrese:";
+    
+    if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
+      error += " CreadoPor,";
+      contError++;
+    }
+
+    if (!IdMir || (/^[\s]*$/.test(IdMir))) {
+      error += " IdMir,";
+      contError++;
+    }
+
+    if (!IdMa || (/^[\s]*$/.test(IdMa))) {
+      error += " IdMa,";
+      contError++;
+    }
+
+    if (!Estado || (/^[\s]*$/.test(Estado))) {
+      error += " Estado,";
+      contError++;
+    }
+
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
 
 
-      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${IdUsuarioCreador}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}' )`, (err, result) => {
+
+      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err.sqlMessage,
           });
         }
         if (result.length) {
@@ -34,8 +61,8 @@ module.exports = {
 
 //detalle ficha tecnica
   getFichaTecnicaDetail: (req, res) => {
-    const idFT = req.body.IdFichaTecnica;
-    db.query(`CALL sp_DetalleFichaTecnica('${idFT}')`, (err, result) => {
+    const idFichaTecnica = req.body.IdFichaTecnica;
+    db.query(`CALL sp_DetalleFichaTecnica('${idFichaTecnica}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -63,14 +90,15 @@ module.exports = {
 
 //LISTADO COMPLETO
 getListaFichaTecnica: (req, res) => {
-    const IdUsuario = req.query.IdUsuario;
-      const IdInstitucion = req.query.IdInstitucion;
-
-      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdInstitucion}')`, (err, result) => {
+      const IdUsuario = req.query.IdUsuario;
+      const IdEntidad = req.query.IdEntidad;
+      const Rol = req.query.Rol;
+      
+      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}' , '${Rol}')`, (err, result) => {
 
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
   

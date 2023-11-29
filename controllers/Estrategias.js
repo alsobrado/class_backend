@@ -7,14 +7,18 @@ module.exports = {
   //CREAR
   createEstrategia: (req, res) => {
     const Estrategia = req.body.Estrategia;
-    const IdUsuarioCreador = req.body.CreadoPor;
-
+    const CreadoPor = req.body.CreadoPor;
+    const Rol= req.body.Rol;
     if (Estrategia == null || /^[\s]*$/.test(Estrategia)) {
       return res.status(409).send({
         error: "Ingrese Estrategia",
       });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
     } else {
-      db.query(`CALL sp_AgregarEstrategia('${Estrategia}', '${IdUsuarioCreador}')`, (err, result) => {
+      db.query(`CALL sp_AgregarEstrategia('${Estrategia}', '${CreadoPor}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: "Error",
@@ -63,8 +67,8 @@ module.exports = {
 
   // DETALLE POR ID
   getEstrategiaDetail: (req, res) => {
-    const EstrategiaId = req.body.IdEstrategia;
-    db.query(`CALL sp_DetalleEstrategia('${EstrategiaId}')`, (err, result) => {
+    const IdEstrategia = req.body.IdEstrategia;
+    db.query(`CALL sp_DetalleEstrategia('${IdEstrategia}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: "Error",
@@ -90,11 +94,12 @@ module.exports = {
 
   //MODIFICA POR ID
   modifyEstrategia: (req, res) => {
-    const EstrategiaId = req.body.IdEstrategia;
+    const IdEstrategia = req.body.IdEstrategia;
     const NuevoEstrategia = req.body.NuevoEstrategia;
     const IdUsuarioModificador = req.body.ModificadoPor;
+    const Rol = req.body.Rol;
 
-    if (EstrategiaId == null || /^[\s]*$/.test(EstrategiaId)) {
+    if (IdEstrategia == null || /^[\s]*$/.test(IdEstrategia)) {
       return res.status(409).send({
         error: "Ingrese Id",
       });
@@ -106,7 +111,7 @@ module.exports = {
       });
     } else {
       db.query(
-        `CALL sp_ModificaEstrategia('${EstrategiaId}','${NuevoEstrategia}','${IdUsuarioModificador}')`,
+        `CALL sp_ModificaEstrategia('${EstrategiaId}','${NuevoEstrategia}','${IdUsuarioModificador}' ,'${Rol}')`,
         (err, result) => {
           if (err) {
             return res.status(500).send({
@@ -138,9 +143,10 @@ module.exports = {
     
     const IdEstrategia = req.body.IdEstrategia;
     const IdUsuarioModificador = req.body.IdUser;
-    
+    const Rol= req.body.Rol;
+
     db.query(
-      `CALL sp_BajaLogicaEstrategia('${IdEstrategia}', '${IdUsuarioModificador}')`,
+      `CALL sp_BajaLogicaEstrategia('${IdEstrategia}', '${IdUsuarioModificador}', '${Rol}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({

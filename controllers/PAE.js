@@ -1,59 +1,53 @@
-
+const { now } = require("moment");
 const db = require("../config/db.js");
 
-
-
 module.exports = {
-  //CREAR
-  createPAE: (req, res) => {
-    const Id = req.body.Id;
-    const Anio= req.body.Anio;
-    const Numero = req.body.Numero;
+  
+//LISTADO COMPLETO
+getListaPAE: (req, res) => {
+    const IdUsuario = req.query.IdUsuario;
+      
+     const Rol =req.query.Rol
+     
+      db.query(`CALL sp_ListadoPAE()`, (err, result) => {
+
+        if (err) {
+          return res.status(500).send({
+            error: err,
+          });
+        }
+  
+        if (result.length ) {
+          const data = result[0];
+         
+          return res.status(200).send({
+            data,
+          });
+        } else {
+            
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+  },
+
+  createPae: (req, res) => {
     const Nombre = req.body.Nombre;
-    const Ruta = req.body.Ruta;
     const CreadoPor = req.body.CreadoPor;
-    const Rol = req.body.Rol;
-    //console.log(`CALL sp_AgregarPAE('${Id}', '${Anio}', '${Numero}', '${Nombre}', '${Ruta}', '${CreadoPor}', '${Rol}' )`)
-    db.query(`CALL sp_AgregarPAE('${Id}', '${Anio}', '${Numero}', '${Nombre}', '${Ruta}', '${CreadoPor}', '${Rol}' )`, (err, result) => {
-    if (err) {
-        return res.status(500).send({
-        error: `CALL sp_AgregarPAE('${Id}', '${Anio}', '${Numero}', '${Nombre}', '${Ruta}', '${CreadoPor}', '${Rol}' )`,
-        });
-    }
-    if (result.length) {
-        const data = result[0][0];
-        if (data.error) {
-        return res.status(409).send({
-            result: data,
-        });
-        }
-        return res.status(200).send({
-        data,
-        });
-    } else {
-        return res.status(409).send({
-        error: "¡Sin Información!",
-        });
-    }
-    });
+    const Tipo = req.body.Tipo;
+    const Ruta = req.body.Ruta;
+    const Anio = req.body.Anio;
+    const PerteneceA = req.body.PerteneceA;
 
-  },
-
-
-
-  getAniosPae: (req, res) => {
-    const Anio= req.body.Anio || req.query.Anio;
-    console.log(`CALL sp_DetalleAnioPae('${Anio}')`)
-    db.query(
-      `CALL sp_DetalleAnioPae('${Anio}')`,
-      (err, result) => {
+      db.query(`CALL sp_AgregarPAE('${Nombre}', '${Tipo}', '${Ruta}', '${Anio}', '${PerteneceA}', '${CreadoPor}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err,
           });
         }
         if (result.length) {
-          const data = result[0];
+          const data = result[0][0];
           return res.status(200).send({
             data,
           });
@@ -62,60 +56,49 @@ module.exports = {
             error: "¡Sin Información!",
           });
         }
-      }
-    );
-  },
-
-  getNumeroPae: (req, res) => {
-    const Anio= req.body.Anio || req.query.Anio;
-    const Numero= req.body.Anio || req.query.Numero;
+      });
     
-    db.query(
-      `CALL sp_DetalleNumeroPae('${Anio}', '${Numero}' )`,
-      (err, result) => {
-        if (err) {
-          return res.status(500).send({
-            error: "Error",
-          });
-        }
-        if (result.length) {
-          const data = result[0];
-          return res.status(200).send({
-            data,
-          });
-        } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
-          });
-        }
-      }
-    );
-  },
+},
 
-  getListaPae: (req, res) => {
-    const Anio= req.body.Anio || req.query.Anio;
-    const Numero= req.body.Anio || req.query.Numero;
+
+  modifyPAE: (req, res) => {
+    const CampoModificar = req.body.CampoModificar || req.query.CampoModificar;
+    const Campo = req.body.Campo || req.query.Campo;
+    const IdPAE = req.body.IdPAE || req.query.IdPAE;
+
     
-    db.query(
-      `CALL sp_DetallePae()`,
-      (err, result) => {
-        if (err) {
-          return res.status(500).send({
-            error: "Error",
-          });
+    console.log("backpae",CampoModificar);
+    if (Campo == null || /^[\s]*$/.test(Campo)) {
+        return res.status(409).send({
+          error: "Ingrese Campo a modificar",
+        });
+      } else {
+      db.query(
+        `CALL sp_ModificaPAE('${CampoModificar}','${Campo}','${IdPAE}')`,
+        (err, result) => {
+          if (err) {
+            return res.status(500).send({
+              error: err,
+            });
+          }
+          if (result.length) {
+            const data = result[0][0];
+            if (data.error) {
+              return res.status(409).send({
+                result: data,
+              });
+            }
+            return res.status(200).send({
+              result: data,
+            });
+          } else {
+            return res.status(409).send({
+              error: "¡Sin Información!",
+            });
+          }
         }
-        if (result.length) {
-          const data = result[0];
-          return res.status(200).send({
-            data,
-          });
-        } else {
-          return res.status(409).send({
-            error: "¡Sin Información!",
-          });
-        }
-      }
-    );
+      );
+    }
   },
 
-};
+}
