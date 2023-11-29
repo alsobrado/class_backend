@@ -35,21 +35,12 @@ module.exports = {
             IdMetasODS.forEach((metaODS) => {
               IdObjetivosDS.forEach((ObjetivoDS) => {
                 IdLineasDeAccion.forEach((LineaAccion) => {
-                  console.log("IdEje: ",IdEje);
-                  console.log("ejePND.Id: ",ejePND.Id);
-                  console.log("IdEstrategias: ",IdEstrategias);
-                  console.log("LineaAccion.Id: ",LineaAccion.Id);
-                  console.log("metaODS.Id: ",metaODS.Id);
-                  console.log("IdObjetivos: ",IdObjetivos);
-                  console.log(" ObjetivoDS.Id: ", ObjetivoDS.Id);
-                  console.log("objetivoPEENL.Id: ",objetivoPEENL.Id);
-                  console.log("IdTematicas: ",IdTematicas);
+                 
                   db.query(
                     `CALL sp_AgregarPED(?,?,?,?,?,?,?,?,?)`, [IdEje, ejePND.Id, IdEstrategias, LineaAccion.Id, metaODS.Id, IdObjetivos, ObjetivoDS.Id, objetivoPEENL.Id, IdTematicas],
 
                     (err, result) => {
-                      console.log("r: ",result);
-                      console.log("e: ", err);
+                    
                       if (result[0][0].error == undefined) {
                         counter = counter + 1;
                         if (counter == total) {

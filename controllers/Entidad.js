@@ -12,8 +12,7 @@ getTipoUsuario: (req, res) => {
 
     let contError = 0;
     let error = "Ingrese:";
-    console.log(req.query); 
-    console.log(req.body);
+    
 
     if (!TipoUsuario || (/^[\s]*$/.test(TipoUsuario))) {
       error += " TipoUsuario,";

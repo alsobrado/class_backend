@@ -882,7 +882,7 @@ router.get("/MA-FT-IdMIR", verifyToken.verifyJWT, (req, res) => {
 });
 
 router.post("/update-info", 
-//verifyToken.verifyJWT,
+verifyToken.verifyJWT,
  (req, res) => {
   updateInfo(req, res);
 });

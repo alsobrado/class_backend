@@ -34,7 +34,7 @@ module.exports = {
       error += "Consecutivo,";
       contError++;
     }
-    console.log(req.body);
+   
 
     // Elimina la última coma si existe
     error = error.endsWith(',') ? error.slice(0, -1) : error;

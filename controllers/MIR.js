@@ -17,7 +17,7 @@ module.exports = {
     const IdMir = req.body.IdMir;
     const Rol = req.body.Rol;
 
-
+   
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
         error: "Ingrese Estado",
@@ -245,8 +245,7 @@ module.exports = {
   getMAyMTPorIdMIR: (req, res) => {
     const IdMir = req.query.IdMIR;
     db.query(`CALL spx_ObtenerMAyFt(?)`, [IdMir], (err, result) => {
-      console.log("err",err);
-      console.log("result",result);
+
       if (err) {
         return res.status(500).send({
           error: err,
@@ -271,11 +270,13 @@ module.exports = {
   },
 
   updateInfo: (req, res) => {
+
     const { MIR, MA, FT, CreadoPor, IdMir, IdMa, IdFT, Rol, Estado } = req.body;
-console.log(req.body);
+
+
     let contError = 0;
     let error = "Ingrese:";
-
+    console.log("FT: ",FT);
     if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
       error += " CreadoPor,";
       contError++;
@@ -311,7 +312,9 @@ console.log(req.body);
       contError++;
     }
 
+
     db.query(`CALL spx_ActualizarJSONMIRMAFT(?,?,?,?,?,?,?,?,?)`,[IdMir, IdMa, IdFT, MIR, MA, FT, Rol, CreadoPor,Estado ], (err, result) => {
+
       if (err) {
         return res.status(500).send({
           error: err.sqlMessage,
@@ -327,7 +330,7 @@ console.log(req.body);
 
   }
 
-  
+
 
 };
 
