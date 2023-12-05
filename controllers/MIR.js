@@ -271,7 +271,7 @@ module.exports = {
   },
 
   updateInfo: (req, res) => {
-    const { MIR, MA, FT, CreadoPor, IdMir, IdMa, IdFT, Rol, Estado } = req.body;
+    const { MIR, MA, FT, CreadoPor, IdMir, IdMa, IdFT, Rol, Estado, IdRF, RF } = req.body;
 console.log(req.body);
     let contError = 0;
     let error = "Ingrese:";
@@ -311,7 +311,7 @@ console.log(req.body);
       contError++;
     }
 
-    db.query(`CALL spx_ActualizarJSONMIRMAFT(?,?,?,?,?,?,?,?,?)`,[IdMir, IdMa, IdFT, MIR, MA, FT, Rol, CreadoPor,Estado ], (err, result) => {
+    db.query(`CALL spx_ActualizarJSONMIRMAFT(?,?,?,?,?,?,?,?,?)`,[IdMir, IdMa, IdFT, MIR, MA, FT, Rol, CreadoPor,Estado, IdRF, RF ], (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err.sqlMessage,

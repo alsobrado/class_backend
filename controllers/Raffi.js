@@ -7,16 +7,18 @@ module.exports = {
 createRaffi: (req, res) => {
         const Raffi = req.body.Raffi;
         const CreadoPor = req.body.CreadoPor;
-        const IdMir = req.body.IdMir;
+        //const IdMir = req.body.IdMir;
         const IdMa = req.body.IdMa;
         const Id = req.body.Id;
         const Estado = req.body.Estado;
         const Rol= req.body.Rol;
+
+        //'${IdMir}',
     
-          db.query(`CALL sp_AgregarRAFFI('${Raffi}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
+          db.query(`CALL spX_AgregarRAFFI2('${Raffi}', '${CreadoPor}',  '${IdMa}', '${Estado}', '${Id}', '${Rol}')`, (err, result) => {
             if (err) {
               return res.status(500).send({
-                error: "Error",
+                error: err.sqlMessage,
               });
             }
             if (result.length) {
