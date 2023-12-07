@@ -211,7 +211,7 @@ const {
 } = require("../controllers/ActividadesInstitucionales.js");
 const { getTipoUsuario, getEntidadesRelacionadas } = require("../controllers/Entidad.js");
 const { getListas } = require("../controllers/Listas.js");
-const { getListaPAE,modifyPAE,createPae } = require("../controllers/PAE.js");
+const { getListaPAE,modifyPAE,createPae,deletePAE } = require("../controllers/PAE.js");
 
 
 
@@ -1068,6 +1068,10 @@ router.get("/modify-pae", verifyToken.verifyJWT, (req, res) => {
 });
 router.get("/entidades-relacionadas", verifyToken.verifyJWT, (req, res) => {
   getEntidadesRelacionadas(req, res);
+});
+
+router.delete("/delete-pae", verifyToken.verifyJWT, (req, res) => {
+  deletePAE(req, res);
 });
 
 module.exports = router;
