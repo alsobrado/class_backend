@@ -35,10 +35,10 @@ getListaPAE: (req, res) => {
     const CreadoPor = req.body.CreadoPor;
     const Tipo = req.body.Tipo;
     const Ruta = req.body.Ruta;
-    const Anio = req.body.Anio;
     const PerteneceA = req.body.PerteneceA;
+    const FechaPublicacion = req.body.FechaPublicacion;
 
-      db.query(`CALL sp_AgregarPAE('${Nombre}', '${Tipo}', '${Ruta}', '${Anio}', '${PerteneceA}', '${CreadoPor}')`, (err, result) => {
+      db.query(`CALL sp_AgregarPAE('${Nombre}', '${Tipo}', '${Ruta}', '${PerteneceA}', '${CreadoPor}','${FechaPublicacion}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: err,
