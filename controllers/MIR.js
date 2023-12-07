@@ -63,7 +63,9 @@ module.exports = {
     const IdUsuario = req.query.IdUsuario;
     const IdEntidad = req.query.IdEntidad;
     const Rol = req.query.Rol;
-    db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}' , '${Rol}')`, (err, result) => {
+    const Estado = req.query.Estado
+    console.log("Estado: ",Estado);
+    db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}', '${Rol}', '${Estado}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err,
@@ -311,7 +313,7 @@ console.log(req.body);
       contError++;
     }
 
-    db.query(`CALL spx_ActualizarJSONMIRMAFT(?,?,?,?,?,?,?,?,?)`,[IdMir, IdMa, IdFT, MIR, MA, FT, Rol, CreadoPor,Estado, IdRF, RF ], (err, result) => {
+    db.query(`CALL spx_ActualizarJSONMIRMAFT(?,?,?,?,?,?,?,?,?,?,?)`,[IdMir, IdMa, IdFT, MIR, MA, FT, Rol, CreadoPor,Estado, IdRF, RF ], (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err.sqlMessage,
