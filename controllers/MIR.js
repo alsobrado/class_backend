@@ -63,7 +63,9 @@ module.exports = {
     const IdUsuario = req.query.IdUsuario;
     const IdEntidad = req.query.IdEntidad;
     const Rol = req.query.Rol;
-    db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}' , '${Rol}')`, (err, result) => {
+    const Estado = req.query.Estado
+    console.log("Estado: ",Estado);
+    db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}', '${Rol}', '${Estado}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err,
@@ -270,10 +272,8 @@ module.exports = {
   },
 
   updateInfo: (req, res) => {
-
-    const { MIR, MA, FT, CreadoPor, IdMir, IdMa, IdFT, Rol, Estado } = req.body;
-
-
+    const { MIR, MA, FT, CreadoPor, IdMir, IdMa, IdFT, Rol, Estado, IdRF, RF } = req.body;
+console.log(req.body);
     let contError = 0;
     let error = "Ingrese:";
     console.log("FT: ",FT);
@@ -312,9 +312,7 @@ module.exports = {
       contError++;
     }
 
-
-    db.query(`CALL spx_ActualizarJSONMIRMAFT(?,?,?,?,?,?,?,?,?)`,[IdMir, IdMa, IdFT, MIR, MA, FT, Rol, CreadoPor,Estado ], (err, result) => {
-
+    db.query(`CALL spx_ActualizarJSONMIRMAFT(?,?,?,?,?,?,?,?,?,?,?)`,[IdMir, IdMa, IdFT, MIR, MA, FT, Rol, CreadoPor,Estado, IdRF, RF ], (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err.sqlMessage,

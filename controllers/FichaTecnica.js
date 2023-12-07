@@ -93,8 +93,9 @@ getListaFichaTecnica: (req, res) => {
       const IdUsuario = req.query.IdUsuario;
       const IdEntidad = req.query.IdEntidad;
       const Rol = req.query.Rol;
-      
-      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}' , '${Rol}')`, (err, result) => {
+      const Estado = req.query.Estado
+
+      db.query(`CALL sp_ListadoFichaTecnica('${IdUsuario}', '${IdEntidad}' , '${Rol}', '${Estado}')`, (err, result) => {
 
         if (err) {
           return res.status(500).send({
