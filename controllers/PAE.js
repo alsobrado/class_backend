@@ -5,11 +5,9 @@ module.exports = {
   
 //LISTADO COMPLETO
 getListaPAE: (req, res) => {
-    const IdUsuario = req.query.IdUsuario;
-      
-     const Rol =req.query.Rol
+     const Anio =req.query.Anio;
      
-      db.query(`CALL sp_ListadoPAE()`, (err, result) => {
+      db.query(`CALL sp_ListadoPAE('${Anio}')`, (err, result) => {
 
         if (err) {
           return res.status(500).send({
@@ -59,6 +57,42 @@ getListaPAE: (req, res) => {
       });
     
 },
+
+
+deletePAE: (req, res) => {
+
+  const Id = req.body.Id;
+  const ModificadoPor = req.body.ModificadoPor;
+
+  db.query(
+    `CALL sp_BajaLogicaPae('${Id}', '${ModificadoPor}')`,
+    (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: "Error",
+        });
+      }
+      if (result.length) {
+        const data = result[0][0];
+        if (data.error) {
+
+          return res.status(409).send({
+            result: data,
+          });
+
+        }
+        return res.status(200).send({
+          result: data,
+        });
+      } else {
+        return res.status(409).send({
+          error: "¡Sin Información!",
+        });
+      }
+    }
+  );
+},
+
 
 
   modifyPAE: (req, res) => {
