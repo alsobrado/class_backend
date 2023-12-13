@@ -273,7 +273,7 @@ module.exports = {
 
   updateInfo: (req, res) => {
     const { MIR, MA, FT, CreadoPor, IdMir, IdMa, IdFT, Rol, Estado, IdRF, RF } = req.body;
-console.log(req.body);
+
     let contError = 0;
     let error = "Ingrese:";
     console.log("FT: ",FT);

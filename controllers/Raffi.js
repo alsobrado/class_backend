@@ -12,6 +12,7 @@ module.exports = {
     const Id = req.body.Id;
     const Estado = req.body.Estado;
     const Rol = req.body.Rol;
+    console.log("Estado: ",Estado);
 
     //'${IdMir}',
 
