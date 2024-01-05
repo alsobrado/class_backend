@@ -1003,9 +1003,9 @@ router.put("/modify-raffi", verifyToken.verifyJWT, (req, res) => {
 // #############################################
 // ########## Fechas captura ###################
 // #############################################
-router.get("/list-raffis", verifyToken.verifyJWT, (req, res) => {
-  getListaRaffi(req, res);
-});
+// router.get("/list-raffis", verifyToken.verifyJWT, (req, res) => {
+//   getListaRaffi(req, res);
+// });
 
 // #############################################
 // ###### Actividad Institucional ##############

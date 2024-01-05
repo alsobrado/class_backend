@@ -5,9 +5,9 @@ module.exports = {
   
 //LISTADO COMPLETO
 getListaPAE: (req, res) => {
-     const Anio =req.query.Anio;
+    const Anio = req.query.Anio;
      
-      db.query(`CALL sp_ListadoPAE('${Anio}')`, (err, result) => {
+      db.query(`CALL sp_ListadoPAE(?)`,[Anio], (err, result) => {
 
         if (err) {
           return res.status(500).send({
