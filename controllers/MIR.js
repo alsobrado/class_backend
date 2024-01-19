@@ -17,7 +17,7 @@ module.exports = {
     const IdMir = req.body.IdMir;
     const Rol = req.body.Rol;
 
-   
+   console.log("IdMir: ",IdMir);
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
         error: "Ingrese Estado",
@@ -273,7 +273,7 @@ module.exports = {
 
   updateInfo: (req, res) => {
     const { MIR, MA, FT, CreadoPor, IdMir, IdMa, IdFT, Rol, Estado, IdRF, RF } = req.body;
-
+    console.log("IdMir: ",IdMir);
     let contError = 0;
     let error = "Ingrese:";
     console.log("FT: ",FT);
