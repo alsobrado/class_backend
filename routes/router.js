@@ -212,6 +212,7 @@ const {
 const { getTipoUsuario, getEntidadesRelacionadas } = require("../controllers/Entidad.js");
 const { getListas } = require("../controllers/Listas.js");
 const { getListaPAE,modifyPAE,createPae,deletePAE } = require("../controllers/PAE.js");
+const { getInfoTablaConfiguracion } = require("../controllers/GenericSp.js");
 
 
 
@@ -1072,6 +1073,16 @@ router.get("/entidades-relacionadas", verifyToken.verifyJWT, (req, res) => {
 
 router.delete("/delete-pae", verifyToken.verifyJWT, (req, res) => {
   deletePAE(req, res);
+});
+
+// #############################################
+// ################# generic #################
+// #############################################
+
+router.post("/list-table", 
+//verifyToken.verifyJWT, 
+(req, res) => {
+  getInfoTablaConfiguracion(req, res);
 });
 
 module.exports = router;
