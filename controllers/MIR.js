@@ -39,6 +39,7 @@ module.exports = {
             error: err,
           });
         }
+
         if (result.length) {
           const data = result[0][0];
           if (data.error) {
@@ -51,7 +52,7 @@ module.exports = {
           });
         } else {
           return res.status(409).send({
-            error: "¡Sin Información!",
+            error: result,
           });
         }
       });
