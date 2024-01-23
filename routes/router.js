@@ -144,22 +144,6 @@ const {
   modifyUnidadDeMedida,
 } = require("../controllers/UnidadDeMedida.js");
 const {
-  getRolDetail,
-  getRolInfo,
-  deleteRol,
-  createRol,
-  modifyRol,
-} = require("../controllers/Roles.js");
-const {
-  getDetallesUsuario,
-  getListadoUsuarios,
-  existeUsuario,
-  registrarUsuario,
-  deleteUsuario,
-  modificaUsuario,
-  updateRegistroDeSesion,
-} = require("../controllers/Usuarios.js");
-const {
   createPAE,
   getAniosPae,
   getNumeroPae,
