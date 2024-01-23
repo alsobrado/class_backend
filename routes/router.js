@@ -215,6 +215,7 @@ const { getListaPAE,modifyPAE,createPae,deletePAE } = require("../controllers/PA
 const { getInfoTablaConfiguracion } = require("../controllers/GenericSp.js");
 
 
+const { createPreguntaFrecuente, getPreguntasFrecuentes, deletePreguntasFrecuentes } = require("../controllers/Ayudas.js")
 
 // #######################################################
 // ################### Anios Fiscales  ###################
@@ -1074,6 +1075,20 @@ router.get("/entidades-relacionadas", verifyToken.verifyJWT, (req, res) => {
 router.delete("/delete-pae", verifyToken.verifyJWT, (req, res) => {
   deletePAE(req, res);
 });
+//#################################Admin Ayudas####################################
+router.post("/ayuda",(req,res)=>{
+  createPreguntaFrecuente(req,res)
+})
+
+router.get("/ayuda",(req,res)=>{
+  getPreguntasFrecuentes(req,res)
+})
+
+router.delete("/ayuda",(req,res)=>{
+  deletePreguntasFrecuentes(req,res)
+  
+})
+
 
 // #############################################
 // ################# generic #################
