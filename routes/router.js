@@ -144,6 +144,28 @@ const {
   modifyUnidadDeMedida,
 } = require("../controllers/UnidadDeMedida.js");
 const {
+  getRolDetail,
+  getRolInfo,
+  deleteRol,
+  createRol,
+  modifyRol,
+} = require("../controllers/Roles.js");
+const {
+  getDetallesUsuario,
+  getListadoUsuarios,
+  existeUsuario,
+  registrarUsuario,
+  deleteUsuario,
+  modificaUsuario,
+  updateRegistroDeSesion,
+} = require("../controllers/Usuarios.js");
+const {
+  createPAE,
+  getAniosPae,
+  getNumeroPae,
+  getListaPae,
+} = require("../controllers/PAE");
+const {
   getProgramagrasPresupuestariosInfo,
   createProgramagraPresupuestario,
   getProgramagraPresupuestarioDetail,
@@ -1002,12 +1024,32 @@ router.put("/modify-raffi", verifyToken.verifyJWT, (req, res) => {
   modifyRaffi(req, res);
 });
 
+
 // #############################################
-// ########## Fechas captura ###################
+// ################### PAE #####################
 // #############################################
 // router.get("/list-raffis", verifyToken.verifyJWT, (req, res) => {
 //   getListaRaffi(req, res);
 // });
+
+router.post("/create-Pae", verifyToken.verifyJWT, (req, res) => {
+  createPAE(req, res);
+});
+
+router.get("/anio-pae", verifyToken.verifyJWT, (req, res) => {
+  getAniosPae(req, res);
+});
+
+router.get("/numero-pae", verifyToken.verifyJWT, (req, res) => {
+  getNumeroPae(req, res);
+});
+
+router.get("/lista-pae", verifyToken.verifyJWT, (req, res) => {
+  getListaPae(req, res);});
+
+router.get("/list-raffis", verifyToken.verifyJWT, (req, res) => {
+  getListaRaffi(req, res);
+});
 
 // #############################################
 // ###### Actividad Institucional ##############
