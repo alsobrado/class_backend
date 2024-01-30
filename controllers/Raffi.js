@@ -13,12 +13,9 @@ module.exports = {
     const Estado = req.body.Estado;
     const Rol = req.body.Rol;
 
-    console.log("Estado: ",Estado);
-    console.log("CreadoPor: ",CreadoPor);
-    console.log("IdMa: ",IdMa);
-    console.log("Rol: ",Rol);
-    //console.log("Raffi: ",Raffi);
-    console.log("Id: ",Id);
+    
+    console.log("Raffi: ",Raffi);
+    
 
 
     //'${IdMir}',

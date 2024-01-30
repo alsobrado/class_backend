@@ -9,14 +9,14 @@ module.exports = {
   createCatalogos: (req, res) => {
     const Descripcion = req.body.Descripcion;
     const Tabla = req.body.Tabla;
-    const CreadoPor = req.body.IdUser;
+    const CreadoPor = req.body.CreadoPor;
     const Rol= req.body.Rol;
     const Idb= req.body.Idb;
     const Tipob= req.body.Tipob;
     const Tipo= req.body.Tipo;
     
     console.log(Descripcion)
-    console.log(Tabla)
+    console.log(CreadoPor)
 
     if (Tabla == null || /^[\s]*$/.test(Tabla)) {
       return res.status(409).send({
