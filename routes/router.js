@@ -560,7 +560,7 @@ router.put("/modify-raffi", verifyToken.verifyJWT, (req, res) => {
 // });
 
 router.post("/create-Pae", verifyToken.verifyJWT, (req, res) => {
-  createPAE(req, res);
+  createPae(req, res);
 });
 
 router.get("/anio-pae", verifyToken.verifyJWT, (req, res) => {
@@ -628,10 +628,6 @@ router.get("/list-catalogos", verifyToken.verifyJWT, (req, res) => {
 // #############################################
 router.get("/list-pae", verifyToken.verifyJWT, (req, res) => {
   getListaPAE(req, res);
-});
-
-router.post("/create-pae", verifyToken.verifyJWT, (req, res) => {
-  createPae(req, res);
 });
 
 router.get("/modify-pae", verifyToken.verifyJWT, (req, res) => {
