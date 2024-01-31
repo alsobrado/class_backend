@@ -52,13 +52,7 @@ const {
 
 } = require("../controllers/Tematicas.js");
 
-const {
-  createUnidadDeMedida,
-  getUnidadesDeMedidaInfo,
-  getUnidadDeMedidaDetail,
-  deleteUnidadDeMedida,
-  modifyUnidadDeMedida,
-} = require("../controllers/UnidadDeMedida.js");
+
 const {
   createPAE,
   getAniosPae,
@@ -291,28 +285,7 @@ router.get("/list-objetivosPEENL", verifyToken.verifyJWT, (req, res) => {
 // ########################################################
 // ################### UnidadesDeMedida ###################
 // ########################################################
-router.post(
-  "/create-unidadDeMedida",
-  verifyToken.verifyJWT,
-  (req, res, next) => {
-    createUnidadDeMedida(req, res);
-  }
-);
 
-router.get("/list-unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
-  getUnidadesDeMedidaInfo(req, res);
-});
-
-router.get("/detail-unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
-  getUnidadDeMedidaDetail(req, res);
-});
-
-router.put("/modify-unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
-  modifyUnidadDeMedida(req, res);
-});
-router.delete("/delete-unidadDeMedida", verifyToken.verifyJWT, (req, res) => {
-  deleteUnidadDeMedida(req, res);
-});
 // Rol: localStorage.getItem("Rol")
 // checkpoint 3
 // #######################################################
@@ -465,11 +438,11 @@ router.delete("/delete-mir", verifyToken.verifyJWT, (req, res) => {
   deleteMir(req, res);
 });
 
-router.post("/coment-mir", verifyToken.verifyJWT, (req, res) => {
+router.post("/create-coment-mir", verifyToken.verifyJWT, (req, res) => {
   createCommentMIR(req, res);
 });
 
-router.get("/coment-mir", verifyToken.verifyJWT, (req, res) => {
+router.get("/get-coment-mir", verifyToken.verifyJWT, (req, res) => {
   getComentMir(req, res);
 });
 
