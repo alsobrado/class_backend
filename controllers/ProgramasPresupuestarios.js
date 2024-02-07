@@ -85,43 +85,7 @@ module.exports = {
   },
 
   // DETALLE POR ID
-  getProgramagraPresupuestarioDetail: (req, res) => {
-    const { IdProgramaPresupuestario } = req.body;
-
-    let contError = 0;
-    let error = "Ingrese:";
-    if (!IdProgramaPresupuestario || (/^[\s]*$/.test(IdProgramaPresupuestario))) {
-      error += " IdProgramaPresupuestario,";
-      contError++;
-    }
-    
-
-
-    // Elimina la última coma si existe
-    error = error.endsWith(',') ? error.slice(0, -1) : error;
-    //Remplaza la ultima coma por un " y "
-    error = error.replace(/,([^,]*)$/, ' y$1');
-    if (contError != 0) {
-
-      return res.status(400).send({
-        error: error,
-      });
-    }
-    
-    db.query(`CALL sp_DetalleProgramaPresupuestario(?)`,[IdProgramaPresupuestario,], (err, result) => {
-      if (err) {
-        return res.status(500).send({
-          error: err.sqlMessage,
-        });
-
-      }
-
-      return res.status(201).send({
-        message: "Detalles del programa encontrados.",
-      });
-
-    });
-  },
+ 
 
   // DETALLE POR ID Institucion
   // getProgramaInstitucionDetail: (req, res) => {

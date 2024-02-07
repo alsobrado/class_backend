@@ -62,7 +62,6 @@ const {
 const {
   getProgramagrasPresupuestariosInfo,
   createProgramagraPresupuestario,
-  getProgramagraPresupuestarioDetail,
   modifyProgramaPresupuestario,
   deleteProgramaPresupuestario,
   getProgramaInstitucionDetail,
@@ -332,13 +331,7 @@ router.get(
 //   getProgramaInstitucionDetail(req, res);
 // });
 
-router.get(
-  "/detail-programaPresupuestario",
-  verifyToken.verifyJWT,
-  (req, res) => {
-    getProgramagraPresupuestarioDetail(req, res);
-  }
-);
+
 
 router.put(
   "/modify-programaPresupuestario",

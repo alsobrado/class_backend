@@ -159,7 +159,7 @@ module.exports = {
     const Coment = req.body.Coment;
     const CreadoPor = req.body.CreadoPor;
     const MIR_MA = req.body.MIR_MA;
-
+    
     if (IdMir == null || /^[\s]*$/.test(IdMir)) {
       return res.status(409).send({
         error: "Ingrese IdMir",
@@ -168,7 +168,7 @@ module.exports = {
       db.query(`CALL sp_AgregarComentarioMir('${IdMir}', '${Coment}', '${CreadoPor}', '${MIR_MA}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: "Error",
+            error: err.sqlMessage,
           });
         }
         if (result.length) {
