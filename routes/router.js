@@ -1,6 +1,10 @@
 
 const express = require("express");
 const router = express.Router();
+const ExcelModule  = require('../controllers/Reportes'); // Ajusta la ruta según tu estructura de carpetas
+
+
+
 const verifyToken = require("../controllers/auth/verifyToken.js");
 const {
   getEjeInfo,
@@ -656,6 +660,24 @@ router.post("/list-table",
 //verifyToken.verifyJWT, 
 (req, res) => {
   getInfoTablaConfiguracion(req, res);
+});
+
+// #############################################
+// ################# Reportes #################
+// #############################################
+
+router.post('/crearExcel', async (req, res) => {
+  try {
+    const buffer = await ExcelModule.crearArchivoExcel(req);
+
+    // Configurar la respuesta HTTP para descargar el archivo Excel
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', 'attachment; filename=miarchivo.xlsx');
+    res.status(200).send(buffer);
+  } catch (error) {
+    console.error('Error al crear el archivo Excel:', error);
+    res.status(500).send('Error interno del servidor');
+  }
 });
 
 module.exports = router;
