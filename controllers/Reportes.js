@@ -13,18 +13,30 @@ async function crearArchivoExcel(req) {
         
 
         
+        // const columnasConfig = columnas.map((columna) => ({
+        //     header: columna,
+        //     key: columna,
+        //     width: 40,
+        //     style: {
+        //         font: {  size: 11 },
+        //         alignment: { vertical: 'middle',  },
+               
+        //     }
+        // }));
+
         const columnasConfig = columnas.map((columna) => ({
             header: columna,
             key: columna,
             width: 40,
             style: {
-                font: {  size: 11 },
-                alignment: { vertical: 'middle',  },
-               
-            }
+                font: { size: 11 }, // Establecer bold en falso de forma predeterminada
+                alignment: { vertical: 'middle', horizontal: 'left' },
+            },
         }));
        
         worksheet.columns = columnasConfig;
+
+
 
         datos.forEach((dato) => {
             const fila = {};

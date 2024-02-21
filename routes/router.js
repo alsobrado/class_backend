@@ -83,10 +83,12 @@ const {
   createCatalogos,
 } = require("../controllers/Catalogos.js");
 const {
-  crearNotificacion,
+  solicitarNotificacion,
   getNotificaciones,
   borraNotificacion,
   getNotificacionesEnviadas,
+  getTodosLosUsuarios,
+  createNotification,
 } = require("../controllers/Notificaciones.js");
 const {
   getMIRId,
@@ -401,7 +403,11 @@ router.delete("/delete-catalogo", verifyToken.verifyJWT, (req, res) => {
 // ################### Notificaciones ###################
 // ######################################################
 router.post("/create-notif", (req, res) => {
-  crearNotificacion(req, res);
+  createNotification(req, res);
+});
+
+router.post("/soli-notif", verifyToken.verifyJWT, (req, res) => {
+  solicitarNotificacion(req, res);
 });
 
 router.post("/list-notif", verifyToken.verifyJWT, (req, res) => {
@@ -414,6 +420,10 @@ router.delete("/delete-notif", verifyToken.verifyJWT, (req, res) => {
 
 router.post("/list-notifEnviadas", verifyToken.verifyJWT, (req, res) => {
   getNotificacionesEnviadas(req, res);
+});
+
+router.post("/list-Usuarios-notif", (req, res) => {
+  getTodosLosUsuarios(req, res);
 });
 // Rol: localStorage.getItem("Rol")
 // ###########################################
