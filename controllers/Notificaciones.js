@@ -12,7 +12,7 @@ module.exports = {
     const CreadoPor = req.body.CreadoPor;
     const IdDocumento = req.body.IdDocumento
 
-    console.log("IdDocumento: ",IdDocumento);
+    console.log("IdDocumento: ", IdDocumento);
 
     if (Titulo == null || /^[\s]*$/.test(Titulo)) {
       return res.status(409).send({
@@ -137,7 +137,7 @@ module.exports = {
     const Rol = req.body.Rol;
     const IdEntidad = req.body.IdEntidad;
     const IdApp = req.body.IdApp;
- 
+
 
     if (IdEntidad == null || /^[\s]*$/.test(IdEntidad)) {
       return res.status(409).send({
@@ -181,7 +181,7 @@ module.exports = {
     const IdEntidad = req.body.IdEntidad;
     const IdApp = req.body.IdApp;
     const CreadoPor = req.body.CreadoPor;
-  
+
     if (Titulo == null || /^[\s]*$/.test(Titulo)) {
       return res.status(409).send({
         error: "Ingrese Titulo",
@@ -209,7 +209,7 @@ module.exports = {
           );
         });
       });
-  
+
       // Ejecutar todas las promesas
       Promise.all(promises)
         .then((data) => {
@@ -219,6 +219,55 @@ module.exports = {
           return res.status(500).send({ error });
         });
     }
+  },
+
+  // DETALLE POR ID
+
+
+  verNotificaciones: (req, res) => {
+
+    const { IdNoti, IdUsuario } = req.body;
+
+    let contError = 0;
+    let error = "Ingrese:";
+
+    if (!IdNoti || (/^[\s]*$/.test(IdNoti))) {
+      error += " IdNoti,";
+      contError++;
+    }
+
+    if (!IdUsuario || (/^[\s]*$/.test(IdUsuario))) {
+      error += " IdUsuario,";
+      contError++;
+    }
+
+    console.log("IdNoti: ",IdNoti, "IdUsuario: ", IdUsuario );
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
+      });
+    }
+    db.query(`CALL spx_seeNoti(?,?)`, [IdNoti, IdUsuario,], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err,
+        });
+
+      }
+      let data = []
+      if (result.length) {
+        data = result[0]
+      }
+      return res.status(200).send({
+        data
+      });
+
+    });
   },
 
 };
