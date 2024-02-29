@@ -17,7 +17,7 @@ module.exports = {
     const IdMir = req.body.IdMir;
     const Rol = req.body.Rol;
 
-   console.log("IdMir: ",IdMir);
+    console.log("IdMir: ", IdMir);
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
         error: "Ingrese Estado",
@@ -59,13 +59,69 @@ module.exports = {
     }
   },
 
+  createGenericMIR: (req, res) => {
+
+    const MIR = req.body.MIR;
+    const Estado = req.body.Estado;
+    const CreadoPor = req.body.CreadoPor;
+    const Anio = req.body.AnioFiscal;
+    const IdEntidad = req.body.IdEntidad;
+    const Programa = req.body.Programa;
+    const Tematica = req.body.Tematica;
+    const Eje = req.body.Eje;
+    const IdMir = req.body.IdMir;
+    const Rol = req.body.Rol;
+
+    const nombreProcedimiento = `spx_AgregarMIR_${Rol}`;
+    console.log("Rol: ", Rol);
+    if (Estado == null || /^[\s]*$/.test(Estado)) {
+      return res.status(409).send({
+        error: "Ingrese Estado",
+      });
+    }
+
+    if (MIR == null || /^[\s]*$/.test(MIR)) {
+      return res.status(409).send({
+        error: "Ingrese MIR",
+      });
+    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+      return res.status(409).send({
+        error: "Ingrese Rol",
+      });
+    } else {
+      db.query(`CALL ${nombreProcedimiento}('${MIR}', '${Estado}', '${CreadoPor}', '${Anio}', '${IdEntidad}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}', '${Rol}')`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: err,
+          });
+        }
+
+        if (result.length) {
+          const data = result[0][0];
+          if (data.error) {
+            return res.status(409).send({
+              result: data,
+            });
+          }
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: result,
+          });
+        }
+      });
+    }
+  },
+
   //LISTADO COMPLETO
   getMIRInfo: (req, res) => {
     const IdUsuario = req.query.IdUsuario;
     const IdEntidad = req.query.IdEntidad;
     const Rol = req.query.Rol;
     const Estado = req.query.Estado
-    console.log("Estado: ",Estado);
+    console.log("Estado: ", Estado);
     db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}', '${Rol}', '${Estado}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
@@ -159,7 +215,7 @@ module.exports = {
     const Coment = req.body.Coment;
     const CreadoPor = req.body.CreadoPor;
     const MIR_MA = req.body.MIR_MA;
-    
+
     if (IdMir == null || /^[\s]*$/.test(IdMir)) {
       return res.status(409).send({
         error: "Ingrese IdMir",
@@ -274,10 +330,10 @@ module.exports = {
 
   updateInfo: (req, res) => {
     const { MIR, MA, FT, CreadoPor, IdMir, IdMa, IdFT, Rol, Estado, IdRF, RF } = req.body;
-    console.log("IdMir: ",IdMir);
+    console.log("IdMir: ", IdMir);
     let contError = 0;
     let error = "Ingrese:";
-    console.log("FT: ",FT);
+    console.log("FT: ", FT);
     if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
       error += " CreadoPor,";
       contError++;
@@ -292,7 +348,7 @@ module.exports = {
       error += " Estado,";
       contError++;
     }
-    
+
     // if (!MA || (/^[\s]*$/.test(MA))) {
     //   error += " MA,";
     //   contError++;
@@ -313,7 +369,7 @@ module.exports = {
       contError++;
     }
 
-    db.query(`CALL spx_ActualizarJSONMIRMAFT(?,?,?,?,?,?,?,?,?,?,?)`,[IdMir, IdMa, IdFT, MIR, MA, FT, Rol, CreadoPor,Estado, IdRF, RF ], (err, result) => {
+    db.query(`CALL spx_ActualizarJSONMIRMAFT(?,?,?,?,?,?,?,?,?,?,?)`, [IdMir, IdMa, IdFT, MIR, MA, FT, Rol, CreadoPor, Estado, IdRF, RF], (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err.sqlMessage,
