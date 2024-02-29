@@ -423,11 +423,11 @@ router.post("/list-notifEnviadas", verifyToken.verifyJWT, (req, res) => {
   getNotificacionesEnviadas(req, res);
 });
 
-router.post("/list-Usuarios-notif", (req, res) => {
+router.post("/list-Usuarios-notif", verifyToken.verifyJWT, (req, res) => {
   getTodosLosUsuarios(req, res);
 });
 
-router.post("/ver-notif", (req, res) => {
+router.post("/ver-notif", verifyToken.verifyJWT, (req, res) => {
   verNotificaciones(req, res);
 });
 
