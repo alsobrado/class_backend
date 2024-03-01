@@ -89,6 +89,7 @@ const {
   getNotificacionesEnviadas,
   getTodosLosUsuarios,
   createNotification,
+  verNotificaciones,
 } = require("../controllers/Notificaciones.js");
 const {
   getMIRId,
@@ -427,6 +428,11 @@ router.post("/list-notifEnviadas", verifyToken.verifyJWT, (req, res) => {
 router.post("/list-Usuarios-notif", (req, res) => {
   getTodosLosUsuarios(req, res);
 });
+
+router.post("/ver-notif", verifyToken.verifyJWT, (req, res) => {
+  verNotificaciones(req, res);
+});
+
 // Rol: localStorage.getItem("Rol")
 // ###########################################
 // ################### MIR ###################

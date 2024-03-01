@@ -221,4 +221,53 @@ module.exports = {
     }
   },
 
+
+  verNotificaciones: (req, res) => {
+
+    const { IdNoti, IdUsuario } = req.body;
+ 
+    let contError = 0;
+    let error = "Ingrese:";
+
+    if (!IdNoti || (/^[\s]*$/.test(IdNoti))) {
+      error += " IdNoti,";
+      contError++;
+    }
+
+    if (!IdUsuario || (/^[\s]*$/.test(IdUsuario))) {
+      error += " IdUsuario,";
+      contError++;
+    }
+
+    console.log("IdNoti: ",IdNoti, "IdUsuario: ", IdUsuario );
+    // Elimina la última coma si existe
+    error = error.endsWith(',') ? error.slice(0, -1) : error;
+    //Remplaza la ultima coma por un " y "
+    error = error.replace(/,([^,]*)$/, ' y$1');
+    if (contError != 0) {
+
+      return res.status(400).send({
+        error: error,
+      });
+    }
+    db.query(`CALL spx_seeNoti(?,?)`, [IdNoti, IdUsuario,], (err, result) => {
+      if (err) {
+        return res.status(500).send({
+          error: err,
+        });
+
+      }
+      let data = []
+      if (result.length) {
+        data = result[0]
+      }
+      return res.status(200).send({
+        data
+      });
+
+    });
+  },
+
+
+
 };
