@@ -120,6 +120,7 @@ const {
   getListaFichaTecnica,
   createFichaTecnica,
   getFichaTecnicaDetail,
+  createGenericFT,
 } = require("../controllers/FichaTecnica.js");
 const {
   createRaffi,
@@ -450,7 +451,7 @@ router.post("/create-mir", verifyToken.verifyJWT, (req, res) => {
 });
 
 router.post("/create-mir-generic", 
-//verifyToken.verifyJWT, 
+verifyToken.verifyJWT, 
 (req, res) => {
   createGenericMIR(req, res);
 });
@@ -554,6 +555,12 @@ router.post("/create-fichaTecnica", verifyToken.verifyJWT, (req, res) => {
 
 router.get("/detail-fichaTecnica", verifyToken.verifyJWT, (req, res) => {
   getFichaTecnicaDetail(req, res);
+});
+
+router.post("/create-ft-generic", 
+verifyToken.verifyJWT, 
+(req, res) => {
+  createGenericFT(req, res);
 });
 
 // check point 1
