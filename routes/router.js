@@ -126,6 +126,7 @@ const {
   createRaffi,
   getRaffiDetail,
   getListaRaffi,
+  createGenericRF,
 } = require("../controllers/Raffi.js");
 const {
   getListaActividadInstitucional, createActividadInstitucional, deleteActividadInstitucional, getActividadInstitucionalDetail,
@@ -584,6 +585,12 @@ router.get("/detail-raffi", verifyToken.verifyJWT, (req, res) => {
 // no esta en el front
 router.put("/modify-raffi", verifyToken.verifyJWT, (req, res) => {
   modifyRaffi(req, res);
+});
+
+router.post("/create-rf-generic", 
+verifyToken.verifyJWT, 
+(req, res) => {
+  createGenericRF(req, res);
 });
 
 
