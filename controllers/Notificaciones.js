@@ -12,7 +12,7 @@ module.exports = {
     const CreadoPor = req.body.CreadoPor;
     const IdDocumento = req.body.IdDocumento
 
-    console.log("IdDocumento: ", IdDocumento);
+
 
     if (Titulo == null || /^[\s]*$/.test(Titulo)) {
       return res.status(409).send({
@@ -239,7 +239,7 @@ module.exports = {
       contError++;
     }
 
-    console.log("IdNoti: ",IdNoti, "IdUsuario: ", IdUsuario );
+
     // Elimina la última coma si existe
     error = error.endsWith(',') ? error.slice(0, -1) : error;
     //Remplaza la ultima coma por un " y "
