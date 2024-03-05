@@ -13,13 +13,6 @@ module.exports = {
     const Estado = req.body.Estado;
     const Rol = req.body.Rol;
 
-    
-    console.log("Raffi: ",Raffi);
-    
-
-
-    //'${IdMir}',
-
     db.query(`CALL spX_AgregarRAFFI2('${Raffi}', '${CreadoPor}',  '${IdMa}', '${Estado}', '${Id}', '${Rol}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
@@ -37,7 +30,6 @@ module.exports = {
         });
       }
     });
-
   },
 
   modifyRaffi: (req, res) => {
@@ -125,6 +117,57 @@ module.exports = {
         });
       }
     });
-  }
+  },
+
+  createGenericRF: (req, res) => {
+  
+    const {Raffi,  CreadoPor,  IdMa, Id, Estado, Rol } = req.body;
+ 
+  
+    let contError = 0;
+    let error = "Ingrese:";
+    
+    if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
+      error += " CreadoPor,";
+      contError++;
+    }
+
+
+    if (!IdMa || (/^[\s]*$/.test(IdMa))) {
+      error += " IdMa,";
+      contError++;
+    }
+
+    if (!Estado || (/^[\s]*$/.test(Estado))) {
+      error += " Estado,";
+      contError++;
+    }
+
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+    const nombreProcedimiento = `spx_AgregarRF_${Rol}`;
+
+      db.query(`CALL ${nombreProcedimiento}('${Raffi}', '${CreadoPor}', '${IdMa}', '${Estado}', '${Id}', '${Rol}')`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: err.sqlMessage,
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+    
+  },
 
 }

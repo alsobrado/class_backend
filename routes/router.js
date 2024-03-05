@@ -101,6 +101,7 @@ const {
   getRelatedModules,
   getMAyMTPorIdMIR,
   updateInfo,
+  createGenericMIR,
 } = require("../controllers/MIR.js");
 const { sendEmail } = require("../controllers/mail/sendMail.js");
 
@@ -113,16 +114,19 @@ const {
   getListaMetaAnual,
   getMetaAnualDetail,
   deleteMetaAnual,
+  createGenericMA,
 } = require("../controllers/MetaAnual.js");
 const {
   getListaFichaTecnica,
   createFichaTecnica,
   getFichaTecnicaDetail,
+  createGenericFT,
 } = require("../controllers/FichaTecnica.js");
 const {
   createRaffi,
   getRaffiDetail,
   getListaRaffi,
+  createGenericRF,
 } = require("../controllers/Raffi.js");
 const {
   getListaActividadInstitucional, createActividadInstitucional, deleteActividadInstitucional, getActividadInstitucionalDetail,
@@ -431,8 +435,6 @@ router.post("/ver-notif", verifyToken.verifyJWT, (req, res) => {
   verNotificaciones(req, res);
 });
 
-
-
 // Rol: localStorage.getItem("Rol")
 // ###########################################
 // ################### MIR ###################
@@ -448,6 +450,13 @@ router.get("/list-mir", verifyToken.verifyJWT, (req, res) => {
 router.post("/create-mir", verifyToken.verifyJWT, (req, res) => {
   createMIR(req, res);
 });
+
+router.post("/create-mir-generic", 
+verifyToken.verifyJWT, 
+(req, res) => {
+  createGenericMIR(req, res);
+});
+
 
 router.delete("/delete-mir", verifyToken.verifyJWT, (req, res) => {
   deleteMir(req, res);
@@ -492,6 +501,12 @@ router.post("/send-email", verifyToken.verifyJWT, (req, res) => {
 router.post("/create-metaAnual", verifyToken.verifyJWT, (req, res) => {
   createMetaAnual(req, res);
   // ################### validar si esta autorizada o no
+});
+
+router.post("/create-ma-generic", 
+verifyToken.verifyJWT, 
+(req, res) => {
+  createGenericMA(req, res);
 });
 
 router.get("/list-metaAnual", verifyToken.verifyJWT, (req, res) => {
@@ -543,6 +558,12 @@ router.get("/detail-fichaTecnica", verifyToken.verifyJWT, (req, res) => {
   getFichaTecnicaDetail(req, res);
 });
 
+router.post("/create-ft-generic", 
+verifyToken.verifyJWT, 
+(req, res) => {
+  createGenericFT(req, res);
+});
+
 // check point 1
 // Rol: localStorage.getItem("Rol")
 // #############################################
@@ -564,6 +585,12 @@ router.get("/detail-raffi", verifyToken.verifyJWT, (req, res) => {
 // no esta en el front
 router.put("/modify-raffi", verifyToken.verifyJWT, (req, res) => {
   modifyRaffi(req, res);
+});
+
+router.post("/create-rf-generic", 
+verifyToken.verifyJWT, 
+(req, res) => {
+  createGenericRF(req, res);
 });
 
 

@@ -59,6 +59,63 @@ module.exports = {
     
   },
 
+
+  createGenericFT: (req, res) => {
+  
+    //const IdEntidad = req.body.IdEntidad;
+
+    const {FichaTecnica,  CreadoPor, IdMir, IdMa, Id, Estado, Rol } = req.body;
+  
+    let contError = 0;
+    let error = "Ingrese:";
+    
+    if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
+      error += " CreadoPor,";
+      contError++;
+    }
+
+    if (!IdMir || (/^[\s]*$/.test(IdMir))) {
+      error += " IdMir,";
+      contError++;
+    }
+
+    if (!IdMa || (/^[\s]*$/.test(IdMa))) {
+      error += " IdMa,";
+      contError++;
+    }
+
+    if (!Estado || (/^[\s]*$/.test(Estado))) {
+      error += " Estado,";
+      contError++;
+    }
+
+    if (!Rol || (/^[\s]*$/.test(Rol))) {
+      error += " Rol,";
+      contError++;
+    }
+
+    const nombreProcedimiento = `spx_AgregarFT_${Rol}`;
+
+      db.query(`CALL ${nombreProcedimiento}('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
+        if (err) {
+          return res.status(500).send({
+            error: err.sqlMessage,
+          });
+        }
+        if (result.length) {
+          const data = result[0][0];
+          return res.status(200).send({
+            data,
+          });
+        } else {
+          return res.status(409).send({
+            error: "¡Sin Información!",
+          });
+        }
+      });
+    
+  },
+
 //detalle ficha tecnica
   getFichaTecnicaDetail: (req, res) => {
     const idFichaTecnica = req.body.IdFichaTecnica;

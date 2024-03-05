@@ -221,13 +221,11 @@ module.exports = {
     }
   },
 
-  // DETALLE POR ID
-
 
   verNotificaciones: (req, res) => {
 
     const { IdNoti, IdUsuario } = req.body;
-
+ 
     let contError = 0;
     let error = "Ingrese:";
 
@@ -269,5 +267,7 @@ module.exports = {
 
     });
   },
+
+
 
 };
