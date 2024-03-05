@@ -504,7 +504,7 @@ router.post("/create-metaAnual", verifyToken.verifyJWT, (req, res) => {
 });
 
 router.post("/create-ma-generic", 
-//verifyToken.verifyJWT, 
+verifyToken.verifyJWT, 
 (req, res) => {
   createGenericMA(req, res);
 });

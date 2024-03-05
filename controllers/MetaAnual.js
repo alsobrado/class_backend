@@ -149,12 +149,7 @@ module.exports = {
       });
     }
 
-    if (MetaAnual == null || /^[\s]*$/.test(MetaAnual)) {
-      return res.status(409).send({
-        error: "Ingrese MA",
-      });
-
-    } else if (Rol == null || /^[\s]*$/.test(Rol)) {
+    if (Rol == null || /^[\s]*$/.test(Rol)) {
       return res.status(409).send({
         error: "Ingrese Rol",
       });
@@ -167,12 +162,14 @@ module.exports = {
         }
 
         if (result.length) {
+          
           const data = result[0][0];
-          if (data.error) {
-            return res.status(409).send({
-              result: data,
-            });
-          }
+          // if (data.error) {
+          //   return res.status(409).send({
+          //     result: data,
+          //   });
+          // }
+
           return res.status(200).send({
             data,
           });
