@@ -4,8 +4,8 @@ module.exports = {
 
     //LISTADO COMPLETO
   getListaTrazabilidad: (req, res) => {
-    const Id = req.body.Id;
-   
+    const Id = req.query.Id;
+  
     db.query(
       `CALL spx_ListaTrazabilidad('${Id}')`,
       (err, result) => {
@@ -17,6 +17,7 @@ module.exports = {
 
         if (result.length) {
             const data = result[0];
+            //console.log("data: ",data);
             return res.status(200).send({
               data,
             });
