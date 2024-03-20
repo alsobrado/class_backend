@@ -7,7 +7,7 @@ module.exports = {
   
     //const IdEntidad = req.body.IdEntidad;
 
-    const {FichaTecnica,  CreadoPor, IdMir, IdMa, Id, Estado, Rol } = req.body;
+    const {FichaTecnica,  CreadoPor, IdMir, IdMa, Id, Estado, Rol, IdEntidad } = req.body;
   
     let contError = 0;
     let error = "Ingrese:";
@@ -37,9 +37,14 @@ module.exports = {
       contError++;
     }
 
+    if (!IdEntidad || (/^[\s]*$/.test(IdEntidad))) {
+      error += " IdEntidad,";
+      contError++;
+    }
 
 
-      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}')`, (err, result) => {
+
+      db.query(`CALL sp_AgregarFichaTecnica('${FichaTecnica}', '${CreadoPor}', '${IdMir}', '${IdMa}', '${Id}', '${Estado}', '${Rol}', '${IdEntidad}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: err.sqlMessage,
