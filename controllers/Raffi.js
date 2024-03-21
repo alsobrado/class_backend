@@ -12,8 +12,9 @@ module.exports = {
     const Id = req.body.Id;
     const Estado = req.body.Estado;
     const Rol = req.body.Rol;
+    const IdEntidad = req.body.IdEntidad;
 
-    db.query(`CALL spX_AgregarRAFFI2('${Raffi}', '${CreadoPor}',  '${IdMa}', '${Estado}', '${Id}', '${Rol}')`, (err, result) => {
+    db.query(`CALL spX_AgregarRAFFI2('${Raffi}', '${CreadoPor}',  '${IdMa}', '${Estado}', '${Id}', '${Rol}', '${IdEntidad}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err.sqlMessage,
