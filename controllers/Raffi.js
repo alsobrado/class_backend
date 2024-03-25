@@ -122,7 +122,7 @@ module.exports = {
 
   createGenericRF: (req, res) => {
   
-    const {Raffi,  CreadoPor,  IdMa, Id, Estado, Rol } = req.body;
+    const {Raffi,  CreadoPor,  IdMa, Id, Estado, Rol, IdEntidad } = req.body;
  
   
     let contError = 0;
@@ -151,7 +151,7 @@ module.exports = {
 
     const nombreProcedimiento = `spx_AgregarRF_${Rol}`;
 
-      db.query(`CALL ${nombreProcedimiento}('${Raffi}', '${CreadoPor}', '${IdMa}', '${Estado}', '${Id}', '${Rol}')`, (err, result) => {
+      db.query(`CALL ${nombreProcedimiento}('${Raffi}', '${CreadoPor}', '${IdMa}', '${Estado}', '${Id}', '${Rol}', '${IdEntidad}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: err.sqlMessage,

@@ -138,7 +138,7 @@ module.exports = {
     const IdEntidad = req.body.IdEntidad;
     const IdApp = req.body.IdApp;
  
-
+  
     if (IdEntidad == null || /^[\s]*$/.test(IdEntidad)) {
       return res.status(409).send({
         error: "Ingrese IdEntidad",
@@ -166,7 +166,7 @@ module.exports = {
           });
         } else {
           return res.status(409).send({
-            error: "¡Sin Información!",
+            error: err.sqlState,
           });
         }
       });

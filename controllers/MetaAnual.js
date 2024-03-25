@@ -7,6 +7,7 @@ module.exports = {
 
     const { IdMir, Estado,  MetaAnual, CreadoPor, Id, Rol, IdEntidad  } = req.body;
     console.log("IdMir: ",IdMir);
+    
     let contError = 0;
     let error = "Ingrese:";
     if (!IdMir || (/^[\s]*$/.test(IdMir))) {
@@ -90,7 +91,7 @@ module.exports = {
   
     const { IdMir, Estado,  MetaAnual, CreadoPor, Id, Rol, IdEntidad  } = req.body;
 
-    console.log("IdMir: ",IdMir);
+   
     let contError = 0;
     let error = "Ingrese:";
 
