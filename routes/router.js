@@ -137,7 +137,8 @@ const { getListaPAE,modifyPAE,createPae,deletePAE } = require("../controllers/PA
 const { getInfoTablaConfiguracion } = require("../controllers/GenericSp.js");
 
 
-const { createPreguntaFrecuente, getPreguntasFrecuentes, deletePreguntasFrecuentes } = require("../controllers/Ayudas.js")
+const { createPreguntaFrecuente, getPreguntasFrecuentes, deletePreguntasFrecuentes } = require("../controllers/Ayudas.js");
+const { getListaTrazabilidad } = require("../controllers/Trazabilidad.js");
 
 // #######################################################
 // ################### Anios Fiscales  ###################
@@ -724,5 +725,16 @@ router.post('/crearExcel', async (req, res) => {
     res.status(500).send('Error interno del servidor');
   }
 });
+
+// #############################################
+// ################# Trazabilidad #################
+// #############################################
+
+router.get("/list-trazabilidad", 
+//verifyToken.verifyJWT, 
+(req, res) => {
+  getListaTrazabilidad(req, res);
+});
+
 
 module.exports = router;
