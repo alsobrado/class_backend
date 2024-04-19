@@ -5,7 +5,7 @@ module.exports = {
 
         const tabla = req.body.tabla;
 
-        console.log(tabla);
+        
         db.query(`CALL spx_fulltable_configuration('${tabla}')`, (err, result) => {
             if (err) {
                 return res.status(500).send({

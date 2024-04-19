@@ -15,8 +15,7 @@ module.exports = {
     const Tipob= req.body.Tipob;
     const Tipo= req.body.Tipo;
     
-    console.log(Descripcion)
-    console.log(CreadoPor)
+    
 
     if (Tabla == null || /^[\s]*$/.test(Tabla)) {
       return res.status(409).send({
@@ -33,7 +32,7 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
-      console.log(Idb);
+     
       db.query(`CALL sp_AgregarPorCatalogo('${Tabla}', '${Descripcion}','${CreadoPor}', '${Rol}', '${Idb}', '${Tipob}', '${Tipo}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
