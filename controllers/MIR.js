@@ -121,8 +121,10 @@ module.exports = {
     const IdEntidad = req.query.IdEntidad;
     const Rol = req.query.Rol;
     const Estado = req.query.Estado
+  
    
-    db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}', '${Rol}', '${Estado}')`, (err, result) => {
+  
+    db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}', '${Rol}', '${EstadoMinuscula}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err,
