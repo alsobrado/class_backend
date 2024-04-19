@@ -428,7 +428,7 @@ router.post("/list-notifEnviadas", verifyToken.verifyJWT, (req, res) => {
   getNotificacionesEnviadas(req, res);
 });
 
-router.post("/list-Usuarios-notif", (req, res) => {
+router.post("/list-Usuarios-notif", verifyToken.verifyJWT, (req, res) => {
   getTodosLosUsuarios(req, res);
 });
 

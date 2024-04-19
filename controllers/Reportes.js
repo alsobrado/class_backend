@@ -10,20 +10,6 @@ async function crearArchivoExcel(req) {
 
         const columnas = Object.keys(datos[0]);
 
-        
-
-        
-        // const columnasConfig = columnas.map((columna) => ({
-        //     header: columna,
-        //     key: columna,
-        //     width: 40,
-        //     style: {
-        //         font: {  size: 11 },
-        //         alignment: { vertical: 'middle',  },
-               
-        //     }
-        // }));
-
         const columnasConfig = columnas.map((columna) => ({
             header: columna,
             key: columna,
@@ -35,8 +21,6 @@ async function crearArchivoExcel(req) {
         }));
        
         worksheet.columns = columnasConfig;
-
-
 
         datos.forEach((dato) => {
             const fila = {};

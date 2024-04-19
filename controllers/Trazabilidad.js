@@ -5,13 +5,14 @@ module.exports = {
     //LISTADO COMPLETO
   getListaTrazabilidad: (req, res) => {
     const Id = req.query.Id;
-  
+    
+   
     db.query(
       `CALL spx_ListaTrazabilidad('${Id}')`,
       (err, result) => {
         if (err) {
           return res.status(500).send({
-            error: err,
+            error: err.sqlMessage,
           });
         }
 

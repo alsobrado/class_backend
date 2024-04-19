@@ -6,14 +6,15 @@ module.exports = {
   createMetaAnual: (req, res) => {
 
     const { IdMir, Estado,  MetaAnual, CreadoPor, Id, Rol, IdEntidad  } = req.body;
-    console.log("IdMir: ",IdMir);
+   
+    
     let contError = 0;
     let error = "Ingrese:";
     if (!IdMir || (/^[\s]*$/.test(IdMir))) {
       error += " IdMir,";
       contError++;
     }
-    console.log(body);
+    
     if (!Estado || (/^[\s]*$/.test(Estado))) {
       error += " Estado,";
       contError++;
@@ -90,7 +91,7 @@ module.exports = {
   
     const { IdMir, Estado,  MetaAnual, CreadoPor, Id, Rol, IdEntidad  } = req.body;
 
-    console.log("IdMir: ",IdMir);
+   
     let contError = 0;
     let error = "Ingrese:";
 
@@ -142,7 +143,7 @@ module.exports = {
 
     const nombreProcedimiento = `spx_AgregarMa_${Rol}`;
 
-    console.log("Rol: ", Rol);
+    
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
         error: "Ingrese Estado",

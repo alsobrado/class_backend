@@ -70,7 +70,7 @@ module.exports = {
           (err, result) => {
             if (err) {
               return res.status(500).send({
-                error: err.sqlState,
+                error: err.sqlMessage,
               });
             }
             if (result.length) {
