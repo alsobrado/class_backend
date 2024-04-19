@@ -17,7 +17,7 @@ module.exports = {
     const IdMir = req.body.IdMir;
     const Rol = req.body.Rol;
 
-    console.log("IdMir: ", IdMir);
+    
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
         error: "Ingrese Estado",
@@ -73,7 +73,7 @@ module.exports = {
     const Rol = req.body.Rol;
 
     const nombreProcedimiento = `spx_AgregarMIR_${Rol}`;
-    console.log("Rol: ", Rol);
+    
     if (Estado == null || /^[\s]*$/.test(Estado)) {
       return res.status(409).send({
         error: "Ingrese Estado",
@@ -121,8 +121,7 @@ module.exports = {
     const IdEntidad = req.query.IdEntidad;
     const Rol = req.query.Rol;
     const Estado = req.query.Estado
-    console.log("Estado: ", Estado);
-    console.log("IdEntidad: ", IdEntidad);
+   
     db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}', '${Rol}', '${Estado}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
@@ -331,10 +330,10 @@ module.exports = {
 
   updateInfo: (req, res) => {
     const { MIR, MA, FT, CreadoPor, IdMir, IdMa, IdFT, Rol, Estado, IdRF, RF } = req.body;
-    console.log("IdMir: ", IdMir);
+    
     let contError = 0;
     let error = "Ingrese:";
-    console.log("FT: ", FT);
+    
     if (!CreadoPor || (/^[\s]*$/.test(CreadoPor))) {
       error += " CreadoPor,";
       contError++;
