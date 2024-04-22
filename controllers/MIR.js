@@ -124,7 +124,7 @@ module.exports = {
   
    
   
-    db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}', '${Rol}', '${EstadoMinuscula}')`, (err, result) => {
+    db.query(`CALL sp_ListadoMIRs('${IdUsuario}', '${IdEntidad}', '${Rol}', '${Estado}')`, (err, result) => {
       if (err) {
         return res.status(500).send({
           error: err,
