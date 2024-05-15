@@ -98,6 +98,7 @@ module.exports = {
 
         if (result.length) {
           const data = result[0][0];
+          console.log("data: ",data);
           if (data.error) {
             return res.status(409).send({
               result: data,
