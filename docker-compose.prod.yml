@@ -4,20 +4,20 @@ services:
   backend-siednl:
     build: .
     environment:
-      SIEDNL_B_APP_DB_HOST: "10.210.26.27",
-      SIEDNL_B_APP_DB_USER: "SIEDNLAdmin",
-      SIEDNL_B_APP_DB_DATABASE: "SIEDNL",
-      SIEDNL_B_APP_DB_PASSWORD: "xQRA0xBC87Gs",
-      SIEDNL_B_APP_PORT: "7002",
-      SIEDNL_B_APP_JWT_SECRET_KEY: "2A95F5CCD11DE255FEE9451BDE568",
-      SIEDNL_B_APP_TOKEN_HEADER_KEY: "authorization",
-      SIEDNL_B_APP_EMAIL_EMAIL: "sistemas.tesoreria.virtual@nuevoleon.gob.mx",
-      SIEDNL_B_APP_EMAIL_USER: "sistemas.tv",
+      SIEDNL_B_APP_DB_HOST: "10.210.26.27"
+      SIEDNL_B_APP_DB_USER: "SIEDNLAdmin"
+      SIEDNL_B_APP_DB_DATABASE: "SIEDNL"
+      SIEDNL_B_APP_DB_PASSWORD: "xQRA0xBC87Gs"
+      SIEDNL_B_APP_PORT: "7002"
+      SIEDNL_B_APP_JWT_SECRET_KEY: "2A95F5CCD11DE255FEE9451BDE568"
+      SIEDNL_B_APP_TOKEN_HEADER_KEY: "authorization"
+      SIEDNL_B_APP_EMAIL_EMAIL: "sistemas.tesoreria.virtual@nuevoleon.gob.mx"
+      SIEDNL_B_APP_EMAIL_USER: "sistemas.tv"
       SIEDNL_B_APP_EMAIL_PASSWORD: "$ist3m@$tv*"
     volumes:
       - .:/usr/src/app
       - /usr/src/app/node_modules
     ports:
-      - 7002:7000
-      - 9230:9230
+      - "7002:7000"
+      - "9230:9230"
     restart: always
