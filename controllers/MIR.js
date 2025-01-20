@@ -1,6 +1,6 @@
 const { now } = require("moment");
 const db = require("../config/db.js");
-
+const {sendEmail} = require("../controllers/mail/sendMail.js");
 module.exports = {
 
   //CREAR 2
@@ -33,6 +33,16 @@ module.exports = {
         error: "Ingrese Rol",
       });
     } else {
+      console.log("envio correo");
+      d = {
+        to: "jasobrado@cecapmex.com",
+        subject: "¡Bienvenido!",
+        nombre: "Alberto",
+        mensaje:
+          "tu usuario para ingresar a nuestros sitemas ha sido creado exitosamente.",
+        
+      };
+      sendEmail(d);
       db.query(`CALL sp_AgregarMIR('${MIR}', '${Estado}', '${CreadoPor}', '${Anio}', '${IdEntidad}', '${Programa}', '${Eje}', '${Tematica}', '${IdMir}', '${Rol}')`, (err, result) => {
         if (err) {
           return res.status(500).send({
@@ -97,6 +107,44 @@ module.exports = {
         }
 
         if (result.length) {
+          db.query(
+            `SELECT CONCAT(Nombre," ",ApellidoPaterno," ",ApellidoMaterno) as nombre, CorreoElectronico FROM TiCentral.Usuarios
+            WHERE Id = '${CreadoPor}'`,
+            (error, result) => {
+              if (error) {
+                return res.status(500).send({
+                  error: "Error Consulta",
+                });
+              }
+              Nombre = result[0]?.nombre;
+              correo = result[0]?.CorreoElectronico;
+            
+            
+          if(Estado=="En Revisión")
+          d = {
+            to: "jasobrado@cecapmex.com",
+            subject: "¡MIR creada con éxito!",
+            nombre: Nombre,
+            mensaje: "Tu MIR ha sido creada con éxito, a continuación debe de ser validada por un usuario validador.",
+            
+          };else
+          if(Estado=="En Autorización")
+            d = {
+              to: "jasobrado@cecapmex.com",
+              subject: "¡MIR validada con éxito!",
+              nombre: Nombre,
+              mensaje: "Tu MIR ha sido validada con éxito, a continuación debe de ser autorizada por un usuario autorizador.",
+              
+            };else
+            d = {
+              to: "jasobrado@cecapmex.com",
+              subject: "¡MIR autorizada con éxito!",
+              nombre: Nombre,
+              mensaje: "Tu MIR ha sido autorizada con éxito, igualmente, se ha creado una Meta Anual a partir de la misma.",
+              
+            } 
+          sendEmail(d);
+        });
           const data = result[0][0];
           console.log("data: ",data);
           if (data.error) {

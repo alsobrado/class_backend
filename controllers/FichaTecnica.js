@@ -1,4 +1,5 @@
 const db = require("../config/db.js");
+const {sendEmail} = require("../controllers/mail/sendMail.js");
 
 module.exports = {
 
@@ -113,6 +114,44 @@ module.exports = {
           });
         }
         if (result.length) {
+          db.query(
+            `SELECT CONCAT(Nombre," ",ApellidoPaterno," ",ApellidoMaterno) as nombre, CorreoElectronico FROM TiCentral.Usuarios
+            WHERE Id = '${CreadoPor}'`,
+            (error, result) => {
+              if (error) {
+                return res.status(500).send({
+                  error: "Error Consulta",
+                });
+              }
+              Nombre = result[0]?.nombre;
+              correo = result[0]?.CorreoElectronico;
+            
+            
+          if(Estado=="En Revisión")
+          d = {
+            to: "jasobrado@cecapmex.com",
+            subject: "¡Ficha Técnica llenada con éxito!",
+            nombre: Nombre,
+            mensaje: "Tu Ficha Técnica ha sido llenada con éxito, a continuación debe de ser validada por un usuario validador.",
+            
+          };else
+          if(Estado=="En Autorización")
+            d = {
+              to: "jasobrado@cecapmex.com",
+              subject: "¡Ficha Técnica validada con éxito!",
+              nombre: Nombre,
+              mensaje: "Tu Ficha Técnica ha sido validada con éxito, a continuación debe de ser autorizada por un usuario autorizador.",
+              
+            };else
+            d = {
+              to: "jasobrado@cecapmex.com",
+              subject: "¡Ficha Técnica autorizada con éxito!",
+              nombre: Nombre,
+              mensaje: "Tu Ficha Técnica ha sido autorizada con éxito, igualmente, se ha creado una RAFFI a partir de la misma.",
+              
+            } 
+          sendEmail(d);
+        });
           const data = result[0][0];
           return res.status(200).send({
             data,
