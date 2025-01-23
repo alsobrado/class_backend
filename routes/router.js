@@ -29,7 +29,12 @@ const {
   
 
 } = require("../controllers/LineasDeAccion.js");
+const {
 
+  getCorreos,
+  getCorreoDetail,
+
+} = require("../controllers/Correos.js");
 const {
   getMetaODSInfo,
 } = require("../controllers/MetasODS.js");
@@ -150,12 +155,18 @@ const { getListaTrazabilidad } = require("../controllers/Trazabilidad.js");
 
 
 // #####################################################
-// ################### Beneficiarios ###################
+// ################### Correos ###################
 // #####################################################
 
 
 
+router.get("/list-correos", verifyToken.verifyJWT, (req, res) => {
+  getCorreos(req, res);
+});
 
+router.get("/detail-correo", verifyToken.verifyJWT, (req, res) => {
+  getCorreoDetail(req, res);
+});
 
 
 
