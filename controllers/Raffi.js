@@ -1,6 +1,7 @@
 const { now } = require("moment");
 const db = require("../config/db.js");
 const {sendEmail} = require("../controllers/mail/sendMail.js");
+const {createCorreo} = require("../controllers/Correos.js");
 
 module.exports = {
 
@@ -170,7 +171,7 @@ module.exports = {
               }
               Nombre = result[0]?.nombre;
               correo = result[0]?.CorreoElectronico;
-            
+              Puesto = result[0]?.Puesto;
             
           if(Estado=="En Revisión")
           d = {
@@ -178,7 +179,7 @@ module.exports = {
             subject: "¡RAFFI llenada con éxito!",
             nombre: Nombre,
             mensaje: "Tu RAFFI ha sido llenada con éxito, a continuación debe de ser validada por un usuario validador.",
-            
+            puesto:Puesto,
           };else
           if(Estado=="En Autorización")
             d = {
@@ -186,16 +187,17 @@ module.exports = {
               subject: "¡RAFFI validada con éxito!",
               nombre: Nombre,
               mensaje: "Tu RAFFI ha sido validada con éxito, a continuación debe de ser autorizada por un usuario autorizador.",
-              
+              puesto:Puesto,
             };else
             d = {
               to: "jasobrado@cecapmex.com",
               subject: "¡RAFFI autorizada con éxito!",
               nombre: Nombre,
               mensaje: "Tu RAFFI ha sido autorizada con éxito.",
-              
+              puesto:Puesto,
             } 
           sendEmail(d);
+          createCorreo(d);
         });
           const data = result[0][0];
           return res.status(200).send({

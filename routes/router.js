@@ -33,7 +33,8 @@ const {
 
   getCorreos,
   getCorreoDetail,
-
+  createCorreo,
+  
 } = require("../controllers/Correos.js");
 const {
   getMetaODSInfo,
@@ -168,7 +169,13 @@ router.get("/detail-correo", verifyToken.verifyJWT, (req, res) => {
   getCorreoDetail(req, res);
 });
 
-
+router.post(
+  "/create-correo",
+  verifyToken.verifyJWT,
+  (req, res, next) => {
+    createCorreo(req, res);
+  }
+);
 
 
 

@@ -1,5 +1,6 @@
 const db = require("../config/db.js");
 const {sendEmail} = require("../controllers/mail/sendMail.js");
+const {createCorreo} = require("../controllers/Correos.js");
 
 module.exports = {
   //CREAR
@@ -175,7 +176,7 @@ module.exports = {
               }
               Nombre = result[0]?.nombre;
               correo = result[0]?.CorreoElectronico;
-            
+              Puesto = result[0]?.Puesto;
             console.log("Estado:" + Estado);
           if(Estado=="En Captura")
           d = {
@@ -183,7 +184,7 @@ module.exports = {
             subject: "¡Meta Anual llenada con éxito!",
             nombre: Nombre,
             mensaje: "Tu Meta Anual ha sido llenada con éxito, a continuación debe de ser validada por un usuario validador.",
-            
+            puesto: Puesto,
           };else
           if(Estado=="En Autorización")
             d = {
@@ -191,16 +192,17 @@ module.exports = {
               subject: "¡Meta Anual validada con éxito!",
               nombre: Nombre,
               mensaje: "Tu Meta Anual ha sido validada con éxito, a continuación debe de ser autorizada por un usuario autorizador.",
-              
+              puesto: Puesto,
             };else
             d = {
               to: "jasobrado@cecapmex.com",
               subject: "¡Meta Anual autorizada con éxito!",
               nombre: Nombre,
               mensaje: "Tu Meta Anual ha sido autorizada con éxito, igualmente, se ha creado una Ficha Técnica a partir de la misma.",
-              
+              puesto: Puesto,
             } 
           sendEmail(d);
+          createCorreo(d);
         });
           const data = result[0][0];
           // if (data.error) {
