@@ -12,8 +12,8 @@ let objMailer={
   auth: {
     // user: "sistemas.tv",
     // pass: "$ist3m@$tv*",
-    user: process.env.SIEDNL_B_APP_EMAIL_USER,
-    pass: process.env.SIEDNL_B_APP_EMAIL_PASSWORD, 
+    user: process.env.CLASS_B_APP_EMAIL_USER,
+    pass: process.env.CLASS_B_APP_EMAIL_PASSWORD, 
   },
   tls: {
     rejectUnauthorized: false,
@@ -27,7 +27,7 @@ const sendEmail = async (mailData) => {
   const { to, subject, nombre, usuario, contrasena, userid, mensaje } = mailData;
  console.log('objMailer',mailData);
   const mailOptions = {
-    from: process.env.SIEDNL_B_APP_EMAIL_USER,
+    from: process.env.CLASS_B_APP_EMAIL_USER,
     // "sistemas.tesoreria.virtual@nuevoleon.gob.mx",
     to: to,
     subject: subject,

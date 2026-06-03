@@ -1,20 +1,20 @@
 {
     "apps": [
         {
-            "name": "siednl_backend",
+            "name": "class_backend",
             "script": "./index.js",
             "instances": 2,
             "env_qa": {
                 "NODE_ENV": "qa",
-                "SIEDNL_B_APP_DB_HOST": "10.200.4.77",
-                "SIEDNL_B_APP_DB_USER": "root",
-                "SIEDNL_B_APP_DB_DATABASE": "SIEDNL",
-                "SIEDNL_B_APP_DB_PASSWORD": "Cg98Z6222",
-                "SIEDNL_B_APP_PORT": "8000",
-                "SIEDNL_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE568",
-                "SIEDNL_B_APP_TOKEN_HEADER_KEY": "authorization",
-                "SIEDNL_B_APP_EMAIL_USER": "noreply.cecapmex@gmail.com",
-                "SIEDNL_B_APP_EMAIL_PASSWORD": "hpffapcifkvkfuey"
+                "CLASS_B_APP_DB_HOST": "10.200.4.77",
+                "CLASS_B_APP_DB_USER": "root",
+                "CLASS_B_APP_DB_DATABASE": "class_db",
+                "CLASS_B_APP_DB_PASSWORD": "Cg98Z6222",
+                "CLASS_B_APP_PORT": "8000",
+                "CLASS_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE568",
+                "CLASS_B_APP_TOKEN_HEADER_KEY": "authorization",
+                "CLASS_B_APP_EMAIL_USER": "noreply.cecapmex@gmail.com",
+                "CLASS_B_APP_EMAIL_PASSWORD": "hpffapcifkvkfuey"
             }
         }
     ]

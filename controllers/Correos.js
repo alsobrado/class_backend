@@ -11,7 +11,7 @@ module.exports = {
     // const {Remitente, Destinatario, Titulo, Mensaje, Informacion } = req.body;
   
     
-      db.query(`CALL sp_AgregarCorreo('${mailData.nombre}', '${mailData.subject}', '${mailData.mensaje}', '${mailData.puesto}', 'SIEDNL')`, (err, result) => {
+      db.query(`CALL sp_AgregarCorreo('${mailData.nombre}', '${mailData.subject}', '${mailData.mensaje}', '${mailData.puesto}', 'class_db')`, (err, result) => {
         if (err) {
           return res.status(500).send({
             error: err.sqlMessage,

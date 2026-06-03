@@ -7,7 +7,7 @@ const dotenv = require("dotenv");
 dotenv.config();
 
 // set up port
-const PORT = process.env.SIEDNL_B_APP_PORT || 8000;
+const PORT = process.env.CLASS_B_APP_PORT || 8000;
 app.use(express.json());
 app.use(cors());
 // add routes

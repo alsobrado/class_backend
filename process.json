@@ -1,46 +1,45 @@
 {
     "apps": [
         {
-            "name": "siednl_backend",
+            "name": "class_backend",
             "script": "./index.js",
             "instances": 2,
             "env_dev": {
                 "NODE_ENV": "dev",
-                "SIEDNL_B_APP_DB_HOST": "10.200.4.161",
-                "SIEDNL_B_APP_DB_USER": "SIEDNLAdmin",
-                "SIEDNL_B_APP_DB_DATABASE": "SIEDNL",
-                "SIEDNL_B_APP_DB_PASSWORD": "xQRA0xBC87Gs",
-                "SIEDNL_B_APP_PORT": "8000",
-                "SIEDNL_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE433",
-                "SIEDNL_B_APP_TOKEN_HEADER_KEY": "authorization",
-                "SRPU_B_APP_REFRESH_TOKEN_KEY": "4ebd020883285d698c44ec50939c8567",
-                "SIEDNL_B_APP_EMAIL_USER": "noreply.cecapmex@gmail.com",
-                "SIEDNL_B_APP_EMAIL_PASSWORD": "hpffapcifkvkfuey"
+                "CLASS_B_APP_DB_HOST": "10.200.4.161",
+                "CLASS_B_APP_DB_USER": "SIEDNLAdmin",
+                "CLASS_B_APP_DB_DATABASE": "class_db",
+                "CLASS_B_APP_DB_PASSWORD": "xQRA0xBC87Gs",
+                "CLASS_B_APP_PORT": "8000",
+                "CLASS_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE433",
+                "CLASS_B_APP_TOKEN_HEADER_KEY": "authorization",
+                "CLASS_B_APP_EMAIL_USER": "noreply.cecapmex@gmail.com",
+                "CLASS_B_APP_EMAIL_PASSWORD": "hpffapcifkvkfuey"
             },
             "env_qa": {
                 "NODE_ENV": "qa",
-                "SIEDNL_B_APP_DB_HOST": "10.200.4.77",
-                "SIEDNL_B_APP_DB_USER": "root",
-                "SIEDNL_B_APP_DB_DATABASE": "SIEDNL",
-                "SIEDNL_B_APP_DB_PASSWORD": "Cg98Z6222",
-                "SIEDNL_B_APP_PORT": "3000",
-                "SIEDNL_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE568",
-                "SIEDNL_B_APP_TOKEN_HEADER_KEY": "authorization",
-                "SIEDNL_B_APP_EMAIL_USER": "noreply.cecapmex@gmail.com",
-                "SIEDNL_B_APP_EMAIL_PASSWORD": "hpffapcifkvkfuey"
+                "CLASS_B_APP_DB_HOST": "10.200.4.77",
+                "CLASS_B_APP_DB_USER": "root",
+                "CLASS_B_APP_DB_DATABASE": "class_db",
+                "CLASS_B_APP_DB_PASSWORD": "Cg98Z6222",
+                "CLASS_B_APP_PORT": "3000",
+                "CLASS_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE568",
+                "CLASS_B_APP_TOKEN_HEADER_KEY": "authorization",
+                "CLASS_B_APP_EMAIL_USER": "noreply.cecapmex@gmail.com",
+                "CLASS_B_APP_EMAIL_PASSWORD": "hpffapcifkvkfuey"
             },
             "env_prod": {
                 "NODE_ENV": "prod",
-                "SIEDNL_B_APP_DB_HOST": "10.210.26.27",
-                "SIEDNL_B_APP_DB_USER": "SIEDNLAdmin",
-                "SIEDNL_B_APP_DB_DATABASE": "SIEDNL",
-                "SIEDNL_B_APP_DB_PASSWORD": "xQRA0xBC87Gs",
-                "SIEDNL_B_APP_PORT": "7002",
-                "SIEDNL_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE568",
-                "SIEDNL_B_APP_TOKEN_HEADER_KEY": "authorization",
-                "SIEDNL_B_APP_EMAIL_EMAIL": "sistemas.tesoreria.virtual@nuevoleon.gob.mx",
-                "SIEDNL_B_APP_EMAIL_USER": "sistemas.tv",
-                "SIEDNL_B_APP_EMAIL_PASSWORD": "$ist3m@$tv*"
+                "CLASS_B_APP_DB_HOST": "10.210.26.27",
+                "CLASS_B_APP_DB_USER": "SIEDNLAdmin",
+                "CLASS_B_APP_DB_DATABASE": "class_db",
+                "CLASS_B_APP_DB_PASSWORD": "xQRA0xBC87Gs",
+                "CLASS_B_APP_PORT": "7002",
+                "CLASS_B_APP_JWT_SECRET_KEY": "2A95F5CCD11DE255FEE9451BDE568",
+                "CLASS_B_APP_TOKEN_HEADER_KEY": "authorization",
+                "CLASS_B_APP_EMAIL_EMAIL": "sistemas.tesoreria.virtual@nuevoleon.gob.mx",
+                "CLASS_B_APP_EMAIL_USER": "sistemas.tv",
+                "CLASS_B_APP_EMAIL_PASSWORD": "$ist3m@$tv*"
             }
         }
     ]
